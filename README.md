@@ -140,11 +140,13 @@ Change `APP_DISPLAY_NAME` in `Config/App.xcconfig`. The bundle identifier in the
 
 ## Releasing
 
-Not done yet. Before the first release:
+Nothing has been released yet. Before the first release:
 
-1. Run `swift scripts/update-key.swift create` once. Back up `~/.lamlem/sparkle_private_key`: without it, installed copies cannot be updated. Commit the change to `Config/App.xcconfig`.
-2. Choose where release files live. Updates and Homebrew both need public downloads, so a private repository will not work for them.
-3. For a build that opens normally on other Macs, get a Developer ID certificate, then set `SIGN_IDENTITY` and `NOTARY_PROFILE`.
+- Get a Developer ID certificate, then set `SIGN_IDENTITY` and `NOTARY_PROFILE`. Without them, macOS blocks the first launch on other Macs.
+
+The update key was made with `scripts/update-key.swift`. Its private half is in `~/.lamlem/sparkle_private_key`, outside this repository. Without it, installed copies cannot be updated.
+
+Release files go on this repository's GitHub releases, and the cask goes in [homebrew-lamlem](https://github.com/nadermasri/homebrew-lamlem).
 
 For each release, raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the project and run `./release.sh`. It makes the zip, the signed appcast and the Homebrew cask in `build/release`, and prints the publishing commands. It publishes nothing.
 
@@ -155,8 +157,6 @@ brew tap nadermasri/lamlem
 brew trust nadermasri/lamlem
 brew install --cask lamlem
 ```
-
-Until a build has an update key, it has no "Check for Updates" command.
 
 ## Principles
 
