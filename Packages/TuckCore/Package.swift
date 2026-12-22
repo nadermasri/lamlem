@@ -10,6 +10,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "TuckCore"),
+        .executableTarget(name: "watch-demo", dependencies: ["TuckCore"]),
         .target(name: "TuckIntelligence", dependencies: ["TuckCore"]),
         .testTarget(name: "TuckCoreTests", dependencies: ["TuckCore", "TuckIntelligence"])
     ]

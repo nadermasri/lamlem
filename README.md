@@ -8,7 +8,7 @@ A Mac app that organizes folders such as Downloads, Desktop and Screenshots usin
 
 ## Status
 
-Steps 1 and 2 of 12 done: the main window with sample data, and the rule engine with on-device PDF understanding. The engine is not connected to the app yet. It only plans what rules would do and never changes a file.
+Steps 1 to 3 of 12 done: the main window with sample data, the rule engine with on-device PDF understanding, and folder watching. The engine is not connected to the app yet. It reads and plans, and never changes a file.
 
 ## Requirements
 
@@ -77,6 +77,21 @@ A rule can ask what a PDF is (invoice, receipt, bank statement, contract, resume
 - A rule with no conditions matches nothing.
 - Existing files are never replaced: a number is added to the new name.
 - Folders, links and hidden files are ignored.
+
+## Watching folders
+
+To try it on a new temporary folder:
+
+```sh
+cd Packages/TuckCore && swift run watch-demo
+```
+
+- A file is reported after its size and date have not changed for 5 seconds.
+- Partial downloads (.crdownload, .download, .part and similar), empty files, hidden files, links and plain folders are ignored. Only the top level is watched.
+- Each file is reported once, even if renamed later.
+- Files already in the folder when watching starts are not reported. This includes files that arrived while the app was closed.
+- A download that stalls under its final name for more than 5 seconds would look finished.
+- Rules based on age will need a periodic check, which comes with background behavior in Step 9.
 
 ## Renaming
 
