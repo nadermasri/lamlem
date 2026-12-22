@@ -33,6 +33,10 @@ extension HoldReason {
         case .unreadableDocument: String(localized: "Left alone: this PDF could not be read.")
         case .missingValue: String(localized: "Left alone: no company name was found for {vendor}.")
         case .needsFolder(let subject): String(localized: "Belongs to \(subject), but which folder is not clear. Choose one.")
+        case .suggestsFolder(let folder, isNew: true): String(localized: "New folder “\(folder.lastPathComponent)”?")
+        case .suggestsFolder(let folder, isNew: false): String(localized: "Maybe “\(folder.pathComponents.suffix(2).joined(separator: "/"))”?")
+        case .notUnderstood: String(localized: "Left alone: Lamlem could not tell what this is.")
+        case .notChecked: String(localized: "Smart sorting decides this one.")
         case .noPlace: String(localized: "Left alone: none of your folders fits.")
         case .invalidRule: String(localized: "Left alone: the rule is not complete.")
         }

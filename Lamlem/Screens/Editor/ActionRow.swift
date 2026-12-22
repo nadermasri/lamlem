@@ -31,6 +31,13 @@ struct ActionRow: View {
             ListField(label: "Add tags", prompt: "Work, 2026",
                       list: Binding(get: { tags }, set: { action = .addTags($0) }))
         case .moveToTrash: Text("Move to Trash")
+        case .sortByContent(let sorting):
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: LamlemCore.Action.sortByContent(sorting).phrase(base: model.base).startingUppercase)
+                Text("Change this with Smart sorting in the toolbar.")
+                    .font(TypeStyle.caption)
+                    .foregroundStyle(.secondary)
+            }
         case .file(let system):
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("File into my folders in \(Destination.path(of: system.root, in: model.base))")

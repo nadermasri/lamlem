@@ -17,6 +17,8 @@ struct ReviewBar: View {
                 .disabled(selected.isEmpty)
             Spacer()
             Group {
+                Button("Accept") { Task { await review.accept(selected, model: model) } }
+                    .disabled(!review.items.contains { selected.contains($0.id) && $0.suggestion != nil })
                 Button("Leave here") { review.leave(selected) }
                 Button("Move to Trash", systemImage: "trash") {
                     Task { await review.choose(.moveToTrash, for: selected, model: model) }
@@ -39,6 +41,13 @@ struct ReviewChoices: View {
     let urls: Set<URL>
 
     var body: some View {
+        if let suggestion = review.items.first(where: { urls.contains($0.id) })?.suggestion {
+            Button("Accept") { Task { await review.accept(urls, model: model) } }
+            if suggestion.isNew {
+                Button("Name the new folder…") { review.renaming = suggestion.folder }
+            }
+            Divider()
+        }
         Button("Leave here") { review.leave(urls) }
         MoveMenu(review: review, model: model, folder: folder, urls: urls)
         Button("Follow rules") { review.followRules(urls) }

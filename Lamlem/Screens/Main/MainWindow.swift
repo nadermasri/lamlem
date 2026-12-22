@@ -24,6 +24,9 @@ struct MainWindow: View {
                 .toolbar {
                     Button("Starter packs", systemImage: "square.stack.3d.up") { model.isShowingPacks = true }
                         .disabled(model.folders.isEmpty)
+                    Button("Smart sorting", systemImage: "sparkles") { model.choosingSmartFolders = model.selectedFolder }
+                        .help("Let Lamlem look inside each file and pick the folder")
+                        .disabled(model.selectedFolder?.access != .ready)
                     Button("My folders", systemImage: "folder.badge.gearshape") { model.filing = model.selectedFolder }
                         .help("Tell Lamlem how you organize your files")
                         .disabled(model.selectedFolder?.access != .ready)
@@ -43,6 +46,7 @@ struct MainWindow: View {
         .sheet(item: $model.editing) { RuleEditor(model: model, editing: $0) }
         .sheet(item: $model.dryRun) { DryRunView(model: model, rule: $0) }
         .sheet(item: $model.sorting) { ReviewView(model: model, folder: $0) }
+        .sheet(item: $model.choosingSmartFolders) { SmartSetup(model: model, folder: $0) }
         .sheet(item: $model.filing) { FilingSetup(model: model, folder: $0) }
         .sheet(isPresented: $model.isShowingPacks) { PacksSheet(model: model) }
         .sheet(isPresented: $model.isShowingWelcome) { WelcomeView(model: model) }

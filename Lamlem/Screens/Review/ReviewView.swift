@@ -10,6 +10,7 @@ struct ReviewView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var review = Review()
     @State private var isSorting = false
+    @State private var newName = ""
     @State private var previewed: URL?
     @State private var lastTouched: URL?
     @FocusState private var isGalleryFocused: Bool
@@ -31,6 +32,13 @@ struct ReviewView: View {
         .disabled(isSorting)
         .frame(width: 860, height: 640)
         .quickLookPreview($previewed, in: review.shown.map(\.url))
+        .alert("Name the new folder", isPresented: Binding(get: { review.renaming != nil }, set: { if !$0 { review.renaming = nil } }),
+               presenting: review.renaming) { folder in
+            TextField("Name", text: $newName)
+            Button("Use this name") { Task { await review.rename(folder, to: newName, model: model) } }
+            Button("Cancel", role: .cancel) {}
+        }
+        .onChange(of: review.renaming) { _, folder in newName = folder?.lastPathComponent ?? "" }
         .task {
             isGalleryFocused = true
             await review.load(folder.id, from: model)
@@ -79,6 +87,8 @@ struct ReviewView: View {
                             review.toggle(item.id)
                         } quickLook: {
                             previewed = item.id
+                        } accept: {
+                            Task { await review.accept([item.id], model: model) }
                         }
                         .contextMenu {
                             Button("Quick Look") { previewed = item.id }
@@ -119,6 +129,7 @@ struct ReviewView: View {
                 isSorting = true
                 Task {
                     await model.sort(review.changes, in: folder.id)
+                    model.learn(review.lessons)
                     dismiss()
                 }
             }
@@ -133,6 +144,7 @@ private extension Review.Filter {
         switch self {
         case .all: "All files"
         case .changing: "Will change"
+        case .asking: "Needs your OK"
         case .staying: "Staying"
         }
     }

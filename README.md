@@ -57,6 +57,18 @@ See what was tidied today, undo any of the last three changes, or pause for 15 m
 ### At home on your Mac
 Light and dark mode, keyboard shortcuts, and English, French and Arabic, including right-to-left layout.
 
+### Smart sorting
+*Coming in the next version.*
+
+`Screenshot 47.png` could be a lecture slide, a receipt or a boarding pass. Smart sorting looks inside the file and picks the folder that fits, down to the course and the kind of file.
+
+- **Sure?** The file moves, and you can undo it.
+- **Not sure?** The file stays, and **Sort now** shows its best guess for you to accept or change.
+- **Nothing fits?** It suggests a new folder, such as Recipes. You can rename it, and it is only made if you agree.
+- **It remembers** where you put files yourself, and treats similar ones the same way.
+
+It uses Apple's model on your Mac, so nothing is uploaded. It can be wrong, and rules for exact things such as invoices still go first. It does not recognize who is in a photo.
+
 ### Your own folders
 Already keep folders by semester, course and type, such as `School/Fall 2026/CS 201/Lectures`? Show Lamlem the main folder. It works out what each level means, you correct anything it got wrong, and new files go to the right place. It looks for the course code or name in the file's name and, for PDFs, in the text. If it isn't sure, the file stays and you choose.
 
@@ -97,7 +109,7 @@ Ready-made rules, so you don't have to start from a blank page. Each pack shows 
 ## Requirements
 
 - macOS 14 or newer. So far it has only been tested on macOS 27.
-- Recognizing documents by their contents needs macOS 26 or newer with Apple Intelligence turned on. Everything else works without it.
+- Recognizing documents by their contents and Smart sorting need macOS 26 or newer with Apple Intelligence turned on. Smart sorting understands pictures best on macOS 27. Everything else works without it.
 
 ## Install
 

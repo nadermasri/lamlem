@@ -14,7 +14,7 @@ extension Planner {
         var reservations = Reservations()
         let rule = Rule.byHand(name: "", action: action)
         let builder = StepBuilder(file: file, content: FileContent(file: file, classifier: nil), timeZone: timeZone,
-                                  allowed: allowed, folders: folders)
+                                  allowed: allowed, folders: folders, smart: nil, isPreview: false)
         let outcome: FilePlan.Outcome
         do throws(HoldError) {
             outcome = .planned(ruleID: rule.id, steps: try await builder.steps(for: [action], reservations: &reservations))

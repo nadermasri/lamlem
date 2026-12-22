@@ -7,13 +7,18 @@ public struct Planner: Sendable {
     let timeZone: TimeZone
     let allowed: AllowedFolders
     let folders = FolderIndex()
+    let smart: SmartFiler?
+    let isPreview: Bool
 
     public init(classifier: (any DocumentClassifying)? = nil, now: Date = .now, timeZone: TimeZone = .current,
-                allowed: AllowedFolders = .all) {
+                allowed: AllowedFolders = .all, chooser: (any FolderChoosing)? = nil,
+                learned: LearnedChoices = LearnedChoices(), isPreview: Bool = false) {
         self.classifier = classifier
         self.now = now
         self.timeZone = timeZone
         self.allowed = allowed
+        smart = chooser.map { SmartFiler(chooser: $0, learned: learned) }
+        self.isPreview = isPreview
     }
 
     public func plan(folder: URL, rules: [Rule]) async throws -> [FilePlan] {
@@ -38,21 +43,30 @@ public struct Planner: Sendable {
         let content = FileContent(file: file, classifier: classifier)
         let evaluator = ConditionEvaluator(file: file, content: content, now: now)
 
-        for rule in rules where rule.isEnabled {
+        // A course without a clear folder is held, unless looking inside the file settles it.
+        var held: FilePlan?
+        for rule in rules where rule.isEnabled && (held == nil || rule.isSmart) {
             do throws(HoldError) {
                 guard try await evaluator.matches(rule) else { continue }
                 var claimed = reservations
                 let builder = StepBuilder(file: file, content: content, timeZone: timeZone, allowed: allowed,
-                                          folders: folders)
+                                          folders: folders, smart: smart, isPreview: isPreview)
                 let steps = try await builder.steps(for: rule.actions, reservations: &claimed)
                 reservations = claimed
-                return FilePlan(file: file.url, identity: identity, outcome: .planned(ruleID: rule.id, steps: steps))
+                return FilePlan(file: file.url, identity: identity, outcome: .planned(ruleID: rule.id, steps: steps),
+                                about: await content.about)
             } catch {
                 // Not about any of the user's courses, so the other rules may have it.
                 if error.reason == .noPlace { continue }
-                return FilePlan(file: file.url, identity: identity, outcome: .held(ruleID: rule.id, reason: error.reason))
+                let plan = FilePlan(file: file.url, identity: identity, outcome: .held(ruleID: rule.id, reason: error.reason),
+                                    about: await content.about)
+                if case .needsFolder = error.reason {
+                    held = plan
+                    continue
+                }
+                return plan
             }
         }
-        return FilePlan(file: file.url, identity: identity, outcome: .noMatch)
+        return held ?? FilePlan(file: file.url, identity: identity, outcome: .noMatch)
     }
 }

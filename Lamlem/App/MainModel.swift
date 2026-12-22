@@ -41,6 +41,8 @@ final class MainModel {
     var isShowingWelcome = false
     var sorting: WatchedFolder?
     var filing: WatchedFolder?
+    var choosingSmartFolders: WatchedFolder?
+    var learned = LearnedChoices()
     var filingChoices: [String: [FilingGroup]] = [:]
     var removing: WatchedFolder?
     var problem: Problem?
@@ -95,6 +97,8 @@ final class MainModel {
                 loadLibrary()
             }
             self.workspace = workspace
+            // Without it, nothing is lost but the examples.
+            if mode != .preview { learned = (try? workspace.learned.load()) ?? LearnedChoices() }
             activity.allowed = { [weak self] in self?.library?.allowed ?? .all }
             activity.allow = { [weak self] in await self?.allowDestination($0) }
             await activity.use(workspace)
@@ -203,7 +207,7 @@ final class MainModel {
 
     var isShowingSheet: Bool {
         editing != nil || dryRun != nil || deleting != nil || isShowingPacks || isShowingWelcome
-            || sorting != nil || filing != nil || removing != nil
+            || sorting != nil || filing != nil || choosingSmartFolders != nil || removing != nil
     }
 
     var selectedFolder: WatchedFolder? {
@@ -251,8 +255,8 @@ final class MainModel {
         return saved
     }
 
-    /// Goes ahead of other rules, since the user's own folders are the more exact place.
-    func saveFiling(_ rule: Rule, in folderID: String) -> Bool {
+    /// For rules that pick a folder themselves. A new one goes where it does not take files from exact rules.
+    func savePlacing(_ rule: Rule, in folderID: String) -> Bool {
         let saved = change(folderID) { rules in
             if let index = rules.firstIndex(where: { $0.id == rule.id }) {
                 rules[index] = rule
@@ -265,7 +269,10 @@ final class MainModel {
     }
 
     private static func adding(_ new: [Rule], to rules: [Rule]) -> [Rule] {
-        new.first?.filingSystem != nil ? new + rules : StarterPack.adding(new, to: rules)
+        guard let first = new.first else { return rules }
+        if first.filingSystem != nil { return new + rules }
+        if first.isSmart { return Rule.adding(smart: first, to: rules) }
+        return StarterPack.adding(new, to: rules)
     }
 
     func turnOn(_ pack: StarterPack, rules new: [Rule], in folderID: String) {
@@ -357,7 +364,9 @@ final class MainModel {
         let new = tested.filter { rule in !rules.contains { $0.id == rule.id } }
         rules = Self.adding(new, to: rules)
         let ids = Set(tested.map(\.id))
-        let plans = try? await Planner(classifier: workspace.classifier).plan(folder: folder.url, rules: rules)
+        // Looking inside every file takes too long here, so files a smart rule would look at are left out.
+        let planner = Planner(classifier: workspace.classifier, isPreview: workspace.chooser != nil)
+        let plans = try? await planner.plan(folder: folder.url, rules: rules)
         return (plans ?? []).filter { $0.ruleID.map(ids.contains) ?? false }
     }
 

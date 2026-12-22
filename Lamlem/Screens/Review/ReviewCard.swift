@@ -7,6 +7,7 @@ struct ReviewCard: View {
     let base: URL
     let toggle: () -> Void
     let quickLook: () -> Void
+    let accept: () -> Void
 
     var body: some View {
         Button(action: toggle) {
@@ -43,6 +44,14 @@ struct ReviewCard: View {
                 .help("Quick Look")
                 .padding(Spacing.xs)
         }
+        .overlay(alignment: .bottom) {
+            if let suggestion = item.suggestion {
+                Button("Accept", action: accept)
+                    .controlSize(.mini)
+                    .help(Destination.path(of: suggestion.folder, in: base))
+                    .padding(.bottom, Spacing.xxs)
+            }
+        }
     }
 
     @ViewBuilder
@@ -61,6 +70,12 @@ struct ReviewCard: View {
                 }
                 .foregroundStyle(item.goesToTrash ? AnyShapeStyle(.red) : AnyShapeStyle(.tint))
                 .help(steps.map { $0.phrase(base: base) }.formatted(.list(type: .and)).startingUppercase)
+            case .held(_, let reason) where item.suggestion != nil:
+                Text(reason.note)
+                    .foregroundStyle(Palette.suggestion)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .frame(maxHeight: .infinity, alignment: .top)
             case .held(_, let reason): Text(reason.note).foregroundStyle(.orange).help(reason.note)
             default: Text("Stays here").foregroundStyle(.secondary)
             }

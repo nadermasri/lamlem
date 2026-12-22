@@ -23,6 +23,12 @@ final class Review {
             return plan
         }
 
+        /// A folder the user is asked about.
+        var suggestion: (folder: URL, isNew: Bool)? {
+            guard !isLeft, choice == nil, case .held(_, .suggestsFolder(let folder, let isNew)) = plan?.outcome else { return nil }
+            return (folder, isNew)
+        }
+
         var goesToTrash: Bool {
             guard case .planned(_, let steps) = change?.outcome else { return false }
             return steps.contains { if case .moveToTrash = $0 { true } else { false } }
@@ -30,7 +36,7 @@ final class Review {
     }
 
     enum Filter: CaseIterable, Identifiable {
-        case all, changing, staying
+        case all, changing, asking, staying
 
         var id: Self { self }
     }
@@ -40,6 +46,8 @@ final class Review {
     var filter = Filter.all
     var search = ""
     var selection: Set<URL> = []
+    /// A suggested new folder that is getting another name.
+    var renaming: URL?
     private(set) var recentFolders: [URL] = []
 
     var changes: [FilePlan] { items.compactMap(\.change) }
@@ -51,7 +59,8 @@ final class Review {
             let fits = switch filter {
             case .all: true
             case .changing: item.change != nil
-            case .staying: item.change == nil
+            case .asking: item.suggestion != nil
+            case .staying: item.change == nil && item.suggestion == nil
             }
             return fits && (search.isEmpty || item.url.lastPathComponent.localizedStandardContains(search))
         }
@@ -96,6 +105,31 @@ final class Review {
                 $0.isLeft = false
                 $0.choice = plan
             }
+        }
+    }
+
+    func accept(_ urls: Set<URL>, model: MainModel) async {
+        let accepted = items.filter { urls.contains($0.id) }.compactMap { item in item.suggestion.map { (item.id, $0.folder) } }
+        for (url, folder) in accepted { await choose(.move(to: folder), for: [url], model: model) }
+    }
+
+    /// Every file that was meant for the new folder follows it to the new name.
+    func rename(_ folder: URL, to name: String, model: MainModel) async {
+        var name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacing("/", with: "-").replacing(":", with: "-")
+        while name.hasPrefix(".") { name.removeFirst() }
+        guard !name.isEmpty, name.utf8.count <= 200 else { return }
+        let target = folder.deletingLastPathComponent().appending(path: name, directoryHint: .isDirectory)
+        await choose(.move(to: target), for: Set(items.filter { $0.suggestion?.folder == folder }.map(\.id)), model: model)
+    }
+
+    /// Where the user put files themselves, for next time.
+    var lessons: [(about: String, folder: URL)] {
+        items.compactMap { item in
+            guard let choice = item.choice, item.change != nil, case .planned(_, let steps) = choice.outcome,
+                  case .move(_, let target) = steps.last else { return nil }
+            let about = item.plan?.about ?? item.url.deletingPathExtension().lastPathComponent
+            return (about, target.deletingLastPathComponent())
         }
     }
 

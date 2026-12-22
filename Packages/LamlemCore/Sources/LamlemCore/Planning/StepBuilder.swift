@@ -6,6 +6,8 @@ struct StepBuilder {
     let timeZone: TimeZone
     let allowed: AllowedFolders
     let folders: FolderIndex
+    let smart: SmartFiler?
+    let isPreview: Bool
 
     func steps(for actions: [Action], reservations: inout Reservations) async throws(HoldError) -> [PlannedStep] {
         guard !actions.isEmpty else { throw HoldError(reason: .invalidRule) }
@@ -25,7 +27,13 @@ struct StepBuilder {
                     current = target
                 }
             case .file(let system):
-                let folder = try await place(in: system)
+                let target = try destination(in: try await place(in: system), for: current, reservations: &reservations)
+                if target != current {
+                    steps.append(.move(from: current, to: target))
+                    current = target
+                }
+            case .sortByContent(let sorting):
+                let folder = try await place(byContent: sorting)
                 let target = try destination(in: folder, for: current, reservations: &reservations)
                 if target != current {
                     steps.append(.move(from: current, to: target))

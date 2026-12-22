@@ -26,6 +26,8 @@ public struct FilingSystem: Codable, Sendable, Equatable {
 public struct FolderTree: Sendable, Equatable {
     public static let maxDepth = 5
     private static let limit = 5_000
+    /// Folders that tools fill, not people.
+    private static let ignored: Set<String> = ["node_modules", "build", "dist", "DerivedData", "Pods", "venv", "__pycache__"]
 
     public var paths: [[String]]
 
@@ -43,7 +45,8 @@ public struct FolderTree: Sendable, Equatable {
                 options: [.skipsHiddenFiles])) ?? []
             for child in children.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
                 let values = try? child.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey, .isSymbolicLinkKey])
-                guard values?.isDirectory == true, values?.isPackage != true, values?.isSymbolicLink != true
+                guard values?.isDirectory == true, values?.isPackage != true, values?.isSymbolicLink != true,
+                      !ignored.contains(child.lastPathComponent)
                 else { continue }
                 let next = path + [child.lastPathComponent]
                 paths.append(next)

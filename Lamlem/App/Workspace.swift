@@ -13,6 +13,8 @@ struct Workspace {
     let trash: any Trashing
     let store: RuleStore
     let classifier: (any DocumentClassifying)?
+    let chooser: (any FolderChoosing)?
+    let learned: LearnedChoicesStore
 
     init(base: URL, isSample: Bool, log: URL, rules: URL, trash: any Trashing) throws {
         self.base = base
@@ -23,6 +25,8 @@ struct Workspace {
         executor = Executor(log: self.log, trash: trash)
         store = RuleStore(url: rules)
         classifier = Intelligence.makeClassifier().map(CachingClassifier.init)
+        chooser = Intelligence.makeFolderChooser().map(CachingFolderChooser.init)
+        learned = LearnedChoicesStore(url: rules.deletingLastPathComponent().appending(path: "learned.json"))
     }
 
     /// Works on the user's own folders.

@@ -35,6 +35,15 @@ struct PlanList: View {
     }
 
     var body: some View {
+        if rules.contains(where: \.isSmart) {
+            Text("Open Sort now to see where each file would go.")
+                .foregroundStyle(.secondary)
+        } else {
+            list
+        }
+    }
+
+    private var list: some View {
         Group {
             if let plans {
                 if plans.isEmpty, !isChecking {

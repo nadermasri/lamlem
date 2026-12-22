@@ -27,4 +27,15 @@ public enum Intelligence {
         guard #available(macOS 26.0, *), status == .available else { return nil }
         return OnDeviceClassifier()
     }
+
+    public static func makeFolderChooser() -> (any FolderChoosing)? {
+        guard #available(macOS 26.0, *), status == .available else { return nil }
+        return OnDeviceFolderChooser()
+    }
+
+    /// Looking at pictures needs a newer model than reading text.
+    public static var canSeePictures: Bool {
+        guard #available(macOS 27.0, *), status == .available else { return false }
+        return SystemLanguageModel.default.capabilities.contains(.vision)
+    }
 }

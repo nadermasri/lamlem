@@ -20,6 +20,11 @@ public enum HoldReason: Sendable, Equatable {
     case needsFolder(subject: String)
     /// None of the user's own folders fits.
     case noPlace
+    /// A folder that may fit. A new one is only made once the user agrees.
+    case suggestsFolder(URL, isNew: Bool)
+    case notUnderstood
+    /// Looking inside takes too long for this preview.
+    case notChecked
 }
 
 public struct FilePlan: Sendable, Equatable {
@@ -33,4 +38,6 @@ public struct FilePlan: Sendable, Equatable {
     /// The file as it was when planned, so a later change is noticed before acting.
     public var identity: FileIdentity?
     public var outcome: Outcome
+    /// What the file is about, if the model looked at it.
+    public var about: String?
 }

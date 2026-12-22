@@ -29,6 +29,8 @@ public struct AllowedFolders: Sendable, Equatable {
                 if !contains(folder), !missing.contains(folder) { missing.append(folder) }
             case .file(let system):
                 if !contains(system.root), !missing.contains(system.root) { missing.append(system.root) }
+            case .sortByContent(let sorting):
+                missing += sorting.roots.filter { !contains($0) && !missing.contains($0) }
             case .rename, .addTags, .moveToTrash: break
             }
         }

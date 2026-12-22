@@ -68,11 +68,11 @@ extension MainModel {
         }
     }
 
-    /// What sorting the files already in the folder would do. Changes nothing.
+    /// What sorting the files already in the folder would do, without looking inside for a smart rule. Changes nothing.
     func plansForSorting(_ folderID: String) async -> [FilePlan] {
         guard let workspace, let folder = readyFolder(folderID) else { return [] }
         let placed = PlacedFiles(records: await workspace.log.records, includingUndone: false)
-        let plans = try? await planner(in: workspace).plan(folder: folder.url, rules: folder.rules)
+        let plans = try? await planner(in: workspace, isPreview: true).plan(folder: folder.url, rules: folder.rules)
         return (plans ?? []).filter { plan in
             switch plan.outcome {
             case .noMatch: false
@@ -99,8 +99,9 @@ extension MainModel {
         await activity.refresh()
     }
 
-    func planner(in workspace: Workspace) -> Planner {
-        Planner(classifier: workspace.classifier, allowed: library?.allowed ?? .all)
+    func planner(in workspace: Workspace, isPreview: Bool = false) -> Planner {
+        Planner(classifier: workspace.classifier, allowed: library?.allowed ?? .all, chooser: workspace.chooser,
+                learned: learned, isPreview: isPreview && workspace.chooser != nil)
     }
 
     func readyFolder(_ id: String) -> WatchedFolder? {

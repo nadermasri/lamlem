@@ -21,6 +21,9 @@ enum SampleFiles {
         try pdf("cs201 midterm 2024.pdf", "CS 201 Data Structures\nMidterm Exam\nAnswer all questions.", in: downloads)
         try pdf("CS 201 stuff.pdf", "CS 201 Data Structures\nPlease keep this.", in: downloads)
         try picture("Screenshot 3.png", in: downloads)
+        try picture("Screenshot 4.png", ["Hash tables", "Collisions: chaining, open addressing", "Slide 12"], in: downloads)
+        try pdf("download (3).pdf", "Chocolate cake\n200 g flour, 3 eggs, 100 g cocoa\nBake for 35 minutes.", in: downloads)
+        try pdf("(1).pdf", "Hotel booking confirmation\nParis, 3 nights, breakfast included\nCheck in 4 July", in: downloads)
         try pdf("cafe.pdf", "RECEIPT\nCorner Cafe\nDate: 2026-12-17\nTotal paid: 14.50\nThank you", in: downloads)
         for name in ["Viewer-3.0.dmg", "report.txt", "project.zip", "birthday.mov"] { try text(name, in: downloads) }
         try text("meeting notes.txt", in: workspace.folder("Desktop"))
@@ -36,11 +39,22 @@ enum SampleFiles {
                      "Fall 2026/MATH 218 Linear Algebra/Lectures", "Fall 2026/MATH 218 Linear Algebra/Assignments"] {
             try FileManager.default.createDirectory(at: workspace.folder("School/" + path), withIntermediateDirectories: true)
         }
+        for path in ["Documents/Travel", "Pictures/Nature", "Pictures/Family"] {
+            try FileManager.default.createDirectory(at: workspace.folder(path), withIntermediateDirectories: true)
+        }
     }
 
-    private static func picture(_ name: String, in folder: URL) throws {
+    /// Colors, or lines of text as in a screenshot of a document.
+    private static func picture(_ name: String, _ lines: [String] = [], in folder: URL) throws {
         let image = NSImage(size: NSSize(width: 320, height: 200), flipped: false) { frame in
-            NSGradient(starting: .systemTeal, ending: .systemIndigo)?.draw(in: frame, angle: 45)
+            guard !lines.isEmpty else {
+                NSGradient(starting: .systemTeal, ending: .systemIndigo)?.draw(in: frame, angle: 45)
+                return true
+            }
+            NSColor.white.setFill()
+            frame.fill()
+            (lines.joined(separator: "\n\n") as NSString).draw(
+                in: frame.insetBy(dx: 16, dy: 16), withAttributes: [.font: NSFont.systemFont(ofSize: 16), .foregroundColor: NSColor.black])
             return true
         }
         guard let tiff = image.tiffRepresentation,

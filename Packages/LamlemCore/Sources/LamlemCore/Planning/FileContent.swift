@@ -6,6 +6,7 @@ actor FileContent {
     private let classifier: (any DocumentClassifying)?
     private var cachedText: String?
     private var cachedInsight: DocumentInsight?
+    private(set) var about: String?
 
     init(file: FileInfo, classifier: (any DocumentClassifying)?) {
         self.file = file
@@ -21,6 +22,10 @@ actor FileContent {
         } catch {
             throw HoldError(reason: .unreadableDocument)
         }
+    }
+
+    func describe(as about: String?) {
+        self.about = about
     }
 
     func insight() async throws(HoldError) -> DocumentInsight {

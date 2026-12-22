@@ -9,4 +9,6 @@ public enum Action: Codable, Sendable, Equatable {
     case moveToTrash
     /// Picks the folder that fits inside the user's own folders.
     case file(FilingSystem)
+    /// Picks a folder by looking at what is in the file.
+    case sortByContent(SmartSorting)
 }

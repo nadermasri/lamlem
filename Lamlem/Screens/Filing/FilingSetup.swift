@@ -106,7 +106,7 @@ struct FilingSetup: View {
                 .keyboardShortcut(.cancelAction)
             Button("Use these folders") {
                 guard let system else { return }
-                if model.saveFiling(model.rule(filingInto: system, in: folder.id), in: folder.id) { dismiss() }
+                if model.savePlacing(model.rule(filingInto: system, in: folder.id), in: folder.id) { dismiss() }
             }
             .keyboardShortcut(.defaultAction)
             .disabled(system?.isComplete != true)

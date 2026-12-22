@@ -25,7 +25,14 @@ struct FolderHeader: View {
             } else {
                 FolderProblem(model: model, folder: folder)
             }
-            if model.shouldAskAboutFiling(folder) {
+            if model.shouldOfferSmartSorting(folder) {
+                SuggestionBanner(message: "Lamlem can look inside each file and pick the right folder for it.",
+                                 action: "Set up") {
+                    model.choosingSmartFolders = folder
+                } dismiss: {
+                    model.stopOfferingSmartSorting(folder)
+                }
+            } else if model.shouldAskAboutFiling(folder) {
                 SuggestionBanner(message: "Do you already sort files into your own folders, such as courses or projects?",
                                  action: "Set up") {
                     model.filing = folder

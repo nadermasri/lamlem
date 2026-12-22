@@ -28,7 +28,7 @@ extension MainModel {
     func shouldAskAboutFiling(_ folder: WatchedFolder) -> Bool {
         folder.access == .ready && folder.url.lastPathComponent == "Downloads"
             && !(preferences.dismissedSuggestions[folder.id] ?? []).contains(Self.filingKey)
-            && !folders.contains { filingRule(in: $0.id) != nil }
+            && !folders.contains { filingRule(in: $0.id) != nil || smartRule(in: $0.id) != nil }
     }
 
     func stopAskingAboutFiling(_ folder: WatchedFolder) {
