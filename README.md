@@ -6,7 +6,7 @@ A Mac app that organizes folders such as Downloads, Desktop and Screenshots usin
 
 ## Status
 
-Steps 1 to 4 of 12 done: the main window with sample data, the rule engine with on-device PDF understanding, folder watching, and safe actions with a log. The engine is not connected to the app yet, so the app itself does not touch files.
+Steps 1 to 5 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, and undo with an Activity screen. Folders and rules in the window are still sample data. Activity and Undo run the real engine on throwaway files in the app's own temporary folder, recreated at each launch.
 
 ## Requirements
 
@@ -102,6 +102,15 @@ cd Packages/LamlemCore && swift run watch-demo
 - Missing destination folders are created.
 
 Each change is written to a log (one JSON object per line) before it happens, and completed afterwards with the file's real location. If the log cannot be written, the change is not made. An entry that was started but never completed means the app stopped midway.
+
+## Undo
+
+- One change or a whole run can be undone. Command-Z undoes the latest change that can be.
+- Changes to the same file are undone newest first.
+- Undo never replaces a file. If the original name is taken, a number is added.
+- Undoing a copy puts the copy in the Trash, unless it was edited since. Undoing tags removes only the tags that were added.
+- If the file was moved, deleted or replaced since, nothing is changed and the reason is shown. Saving a file from some apps replaces it, which counts as replaced.
+- Not yet tested: restoring from the real Trash inside the sandboxed app. This is due in Step 10 with permissions.
 
 ## Renaming
 

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MainWindow: View {
     @Bindable var model: MainModel
+    let activity: ActivityModel
 
     var body: some View {
         NavigationSplitView {
@@ -11,16 +12,18 @@ struct MainWindow: View {
             detail
                 .frame(minWidth: 400)
                 .navigationTitle(Text(verbatim: AppInfo.displayName))
-                .inspector(isPresented: $model.isInspectorShown) {
+                .inspector(isPresented: $model.isInspectorVisible) {
                     RuleInspector(rule: model.selectedRule)
                         .inspectorColumnWidth(min: 260, ideal: 300, max: 400)
                 }
                 .toolbar {
                     Button("New rule", systemImage: "plus") {}
                         .keyboardShortcut("n")
+                        .disabled(model.selectedFolder == nil)
                     Button("Show or hide inspector", systemImage: "sidebar.trailing") {
                         model.isInspectorShown.toggle()
                     }
+                    .disabled(model.selectedFolder == nil)
                 }
         }
         .frame(minWidth: 900, minHeight: 520)
@@ -30,18 +33,10 @@ struct MainWindow: View {
     private var detail: some View {
         if let folder = model.selectedFolder {
             RuleListView(model: model, folder: folder)
-        } else if model.sidebarSelection == .undo {
-            ContentUnavailableView(
-                "Nothing to undo",
-                systemImage: "arrow.uturn.backward.circle",
-                description: Text("Every change Lamlem makes will be listed here.")
-            )
         } else {
-            ContentUnavailableView(
-                "No activity yet",
-                systemImage: "clock",
-                description: Text("Sorted files will appear here, grouped by day.")
-            )
+            let undoableOnly = model.sidebarSelection == .undo
+            ActivityView(model: activity, undoableOnly: undoableOnly)
+                .id(undoableOnly)
         }
     }
 }

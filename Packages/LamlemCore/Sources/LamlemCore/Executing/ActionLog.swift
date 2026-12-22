@@ -6,6 +6,9 @@ public actor ActionLog {
         case started(ActionRecord)
         case finished(id: UUID, destination: URL?, identity: FileIdentity?)
         case failed(id: UUID, failure: ActionFailure)
+        case undoStarted(id: UUID)
+        case undoFinished(id: UUID, restoration: ActionRecord.Restoration)
+        case undoFailed(id: UUID)
     }
 
     public private(set) var records: [ActionRecord] = []
@@ -52,6 +55,18 @@ public actor ActionLog {
         try append(.failed(id: id, failure: failure))
     }
 
+    func startUndo(_ id: UUID) throws {
+        try append(.undoStarted(id: id))
+    }
+
+    func finishUndo(_ id: UUID, _ restoration: ActionRecord.Restoration) throws {
+        try append(.undoFinished(id: id, restoration: restoration))
+    }
+
+    func failUndo(_ id: UUID) throws {
+        try append(.undoFailed(id: id))
+    }
+
     private func append(_ event: Event) throws {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
@@ -73,6 +88,15 @@ public actor ActionLog {
         case .failed(let id, let failure):
             guard let position = positions[id] else { return }
             records[position].status = .failed(failure)
+        case .undoStarted(let id):
+            guard let position = positions[id] else { return }
+            records[position].status = .undoing
+        case .undoFinished(let id, let restoration):
+            guard let position = positions[id] else { return }
+            records[position].status = .undone(restoration)
+        case .undoFailed(let id):
+            guard let position = positions[id] else { return }
+            records[position].status = .done
         }
     }
 }

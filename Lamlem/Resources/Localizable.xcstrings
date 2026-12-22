@@ -17,6 +17,170 @@
         }
       }
     },
+    "%lld changes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld change"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld changes"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld modification"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld modifications"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا تغييرات"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيير واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغييران"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تغييرات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تغييرًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld تغيير"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld changes can be undone": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld change can be undone"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld changes can be undone"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld modification peut être annulée"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld modifications peuvent être annulées"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا توجد تغييرات يمكن التراجع عنها"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يمكن التراجع عن تغيير واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يمكن التراجع عن تغييرين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يمكن التراجع عن %lld تغييرات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يمكن التراجع عن %lld تغييرًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يمكن التراجع عن %lld تغيير"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld files tucked away today": {
       "localizations": {
         "en": {
@@ -147,6 +311,22 @@
         }
       }
     },
+    "Copied to %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copié vers %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نُسخ إلى %@"
+          }
+        }
+      }
+    },
     "Create rule": {
       "localizations": {
         "fr": {
@@ -175,6 +355,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "سطح المكتب"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
           }
         }
       }
@@ -291,6 +487,22 @@
         }
       }
     },
+    "Lamlem stopped before this finished. Check the file yourself.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lamlem s’est arrêté avant la fin. Vérifiez le fichier vous-même."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقف Lamlem قبل اكتمال هذا التغيير. تحقق من الملف بنفسك."
+          }
+        }
+      }
+    },
     "Library": {
       "localizations": {
         "fr": {
@@ -367,6 +579,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "نقل إلى سلة المهملات"
+          }
+        }
+      }
+    },
+    "Moved to %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacé vers %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نُقل إلى %@"
+          }
+        }
+      }
+    },
+    "Moved to the Trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placé dans la corbeille"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نُقل إلى سلة المهملات"
           }
         }
       }
@@ -531,6 +775,86 @@
         }
       }
     },
+    "Not done: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non effectué : %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم: %@"
+          }
+        }
+      }
+    },
+    "Not done: Lamlem does not have permission.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non effectué : Lamlem n’a pas l’autorisation."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم: لا يملك Lamlem الإذن."
+          }
+        }
+      }
+    },
+    "Not done: the disk is full.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non effectué : le disque est plein."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم: القرص ممتلئ."
+          }
+        }
+      }
+    },
+    "Not done: the file had changed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non effectué : le fichier avait changé."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم: تغيّر الملف."
+          }
+        }
+      }
+    },
+    "Not done: the file was gone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non effectué : le fichier avait disparu."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم: الملف لم يعد موجودًا."
+          }
+        }
+      }
+    },
     "Nothing to undo": {
       "localizations": {
         "fr": {
@@ -643,6 +967,38 @@
         }
       }
     },
+    "Renamed to %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renommé en %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُعيدت تسميته إلى %@"
+          }
+        }
+      }
+    },
+    "Sample files. Undo works on them, not on your own files.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers d’exemple. L’annulation agit sur eux, pas sur vos fichiers."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملفات تجريبية. يعمل التراجع عليها وليس على ملفاتك."
+          }
+        }
+      }
+    },
     "Screenshots": {
       "localizations": {
         "fr": {
@@ -691,6 +1047,22 @@
         }
       }
     },
+    "Some changes could not be undone. Activity shows why.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certaines modifications n’ont pas pu être annulées. Activité indique pourquoi."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر التراجع عن بعض التغييرات. يوضح النشاط السبب."
+          }
+        }
+      }
+    },
     "Sorted files will appear here, grouped by day.": {
       "localizations": {
         "fr": {
@@ -703,6 +1075,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "ستظهر هنا الملفات المرتبة مجمعة حسب اليوم."
+          }
+        }
+      }
+    },
+    "Tagged %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag ajouté : %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُضيف الوسم %@"
+          }
+        }
+      }
+    },
+    "The Trash did not say where this file went.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La corbeille n’a pas indiqué où se trouve ce fichier."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تحدد سلة المهملات مكان هذا الملف."
+          }
+        }
+      }
+    },
+    "The activity log could not be used, so nothing was changed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le journal d’activité est inutilisable, rien n’a donc été modifié."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر استخدام سجل النشاط، لذلك لم يتغير شيء."
           }
         }
       }
@@ -723,6 +1143,38 @@
         }
       }
     },
+    "This file has changed or been replaced since.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier a été modifié ou remplacé depuis."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّر هذا الملف أو استُبدل منذ ذلك الحين."
+          }
+        }
+      }
+    },
+    "This file has since been moved or deleted.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier a été déplacé ou supprimé depuis."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نُقل هذا الملف أو حُذف منذ ذلك الحين."
+          }
+        }
+      }
+    },
     "Tidy old files": {
       "localizations": {
         "fr": {
@@ -735,6 +1187,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ترتيب الملفات القديمة"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd’hui"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم"
           }
         }
       }
@@ -755,6 +1223,86 @@
         }
       }
     },
+    "Undo last change": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler la dernière modification"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التراجع عن آخر تغيير"
+          }
+        }
+      }
+    },
+    "Undo the later change to this file first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulez d’abord la modification suivante de ce fichier."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تراجع أولًا عن التغيير اللاحق لهذا الملف."
+          }
+        }
+      }
+    },
+    "Undo this run": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler ce passage"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التراجع عن هذه المجموعة"
+          }
+        }
+      }
+    },
+    "Undone": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulé"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التراجع"
+          }
+        }
+      }
+    },
+    "Undone, now named %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulé, renommé en %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التراجع، والاسم الآن %@"
+          }
+        }
+      }
+    },
     "Watching": {
       "localizations": {
         "fr": {
@@ -767,6 +1315,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "قيد المراقبة"
+          }
+        }
+      }
+    },
+    "Yesterday": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أمس"
           }
         }
       }

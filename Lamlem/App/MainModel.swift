@@ -22,6 +22,11 @@ final class MainModel {
         selectedRuleID = folders.first { $0.id == folderID }?.rules.first?.id
     }
 
+    var isInspectorVisible: Bool {
+        get { isInspectorShown && selectedFolder != nil }
+        set { if selectedFolder != nil { isInspectorShown = newValue } }
+    }
+
     var selectedFolder: SampleFolder? {
         guard case .folder(let id) = sidebarSelection else { return nil }
         return folders.first { $0.id == id }

@@ -15,9 +15,15 @@ public actor Executor {
     private let log: ActionLog
     private let trash: any Trashing
     private let mover: FileMover
+    private let now: @Sendable () -> Date
 
-    public init(log: ActionLog, trash: any Trashing = SystemTrash()) {
+    public init(
+        log: ActionLog,
+        trash: any Trashing = SystemTrash(),
+        now: @escaping @Sendable () -> Date = { .now }
+    ) {
         self.log = log
+        self.now = now
         self.trash = trash
         mover = FileMover(trash: trash)
     }
@@ -81,7 +87,7 @@ public actor Executor {
     /// Returns nil when there is nothing to change.
     private func makeRecord(for step: PlannedStep, source: URL, run: Run) throws -> ActionRecord? {
         var record = ActionRecord(
-            id: UUID(), runID: run.id, date: .now, ruleID: run.ruleID, ruleName: run.ruleName,
+            id: UUID(), runID: run.id, date: now(), ruleID: run.ruleID, ruleName: run.ruleName,
             operation: .move, source: source, destination: nil,
             identity: FileIdentity.of(source), previousTags: nil, newTags: nil, status: .started)
 

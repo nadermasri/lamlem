@@ -11,6 +11,16 @@ public struct ActionRecord: Identifiable, Codable, Sendable, Equatable {
         case started
         case done
         case failed(ActionFailure)
+        /// Written before undoing. If it stays, the app stopped midway and the result is unknown.
+        case undoing
+        case undone(Restoration)
+    }
+
+    /// Where the file ended up when the action was undone.
+    public struct Restoration: Codable, Sendable, Equatable {
+        public var date: Date
+        public var url: URL?
+        public var identity: FileIdentity?
     }
 
     public var id: UUID

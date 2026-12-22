@@ -7,6 +7,11 @@ public struct FileIdentity: Codable, Sendable, Equatable {
     public var size: Int64
     public var modified: TimeInterval
 
+    /// True for the same file even if its contents were edited in place.
+    func isSameFile(as other: FileIdentity) -> Bool {
+        device == other.device && inode == other.inode
+    }
+
     public static func of(_ url: URL) -> FileIdentity? {
         var info = stat()
         guard lstat(url.path, &info) == 0 else { return nil }

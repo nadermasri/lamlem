@@ -2,52 +2,6 @@ import Foundation
 import Testing
 @testable import LamlemCore
 
-/// Stands in for the Trash inside the test's own folder.
-private struct FolderTrash: Trashing {
-    let folder: URL
-
-    func trash(_ url: URL) throws -> URL? {
-        let target = folder.appending(path: UUID().uuidString + "-" + url.lastPathComponent)
-        try FileManager.default.moveItem(at: url, to: target)
-        return target
-    }
-}
-
-private struct Setup {
-    let temp = try! TempFolder()
-    let inbox: URL
-    let docs: URL
-    let log: ActionLog
-    let executor: Executor
-
-    init() throws {
-        inbox = try temp.folder("Inbox")
-        docs = temp.url.appending(path: "Docs", directoryHint: .isDirectory)
-        log = try ActionLog(url: temp.url.appending(path: "log/actions.jsonl"))
-        executor = Executor(log: log, trash: FolderTrash(folder: try temp.folder("Trash")))
-    }
-
-    func add(_ name: String, _ text: String = "hello") throws -> URL {
-        let url = inbox.appending(path: name)
-        try Data(text.utf8).write(to: url)
-        return url
-    }
-
-    func rule(_ actions: [LamlemCore.Action]) -> Rule {
-        Rule(name: "Test rule", conditions: [.kind(.document)], actions: actions)
-    }
-
-    func run(_ actions: [LamlemCore.Action], mode: Executor.Mode = .live,
-             beforeRunning: () throws -> Void = {}) async throws -> RunReport {
-        let rules = [rule(actions)]
-        let plans = try await Planner().plan(folder: inbox, rules: rules)
-        try beforeRunning()
-        return try await executor.run(plans, rules: rules, mode: mode)
-    }
-}
-
-private func read(_ url: URL) throws -> String { try String(contentsOf: url, encoding: .utf8) }
-
 @Suite struct ExecutorTests {
     @Test func dryRunChangesAndLogsNothing() async throws {
         let setup = try Setup()
