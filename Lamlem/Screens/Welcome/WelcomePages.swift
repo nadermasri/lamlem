@@ -17,27 +17,6 @@ struct WelcomeIntro: View {
     }
 }
 
-struct WelcomeFolders: View {
-    let model: MainModel
-
-    var body: some View {
-        WelcomePage(title: "Which folders should Lamlem watch?", message: "You can change this later.") {
-            WelcomeSymbol(name: "folder")
-        } content: {
-            ForEach(model.folders) { folder in
-                Toggle(isOn: Binding(get: { model.isWatched(folder.id) },
-                                     set: { model.setWatched(folder.id, $0) })) {
-                    Label(folder.name, systemImage: folder.symbol)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .toggleStyle(.switch)
-                .padding(Spacing.s)
-                .background(Palette.cardFill, in: RoundedRectangle(cornerRadius: Radius.medium))
-            }
-        }
-    }
-}
-
 struct WelcomeAccess: View {
     var body: some View {
         WelcomePage(title: "macOS keeps your folders private",
@@ -45,12 +24,52 @@ struct WelcomeAccess: View {
             WelcomeSymbol(name: "lock.shield")
         } content: {
             WelcomePoint(symbol: "hand.raised", title: "You choose each folder",
-                         text: "macOS will ask you to pick the folders to watch, and the folders files are moved into.")
-            WelcomePoint(symbol: "desktopcomputer", title: "Files stay on this Mac",
-                         text: "Lamlem has no account and no server. What is in your files is never sent anywhere.")
-            WelcomePoint(symbol: "info.circle", title: "Not in this version yet",
-                         text: "For now Lamlem works on its own sample files, so macOS will not ask you anything.")
+                         text: "A macOS window opens with the folder already selected. Click Allow to let Lamlem use it.")
+            WelcomePoint(symbol: "folder.badge.questionmark", title: "Destinations need it too",
+                         text: "When a rule moves files into a new place, Lamlem asks for that folder first.")
+            WelcomePoint(symbol: "gearshape", title: "You can take it back",
+                         text: "Settings lists every folder Lamlem can use, and lets you remove any of them.")
         }
+    }
+}
+
+struct WelcomeFolders: View {
+    let model: MainModel
+
+    var body: some View {
+        WelcomePage(title: "Which folders should Lamlem watch?",
+                    message: "Only new files are sorted. What is there now stays put.") {
+            WelcomeSymbol(name: "folder")
+        } content: {
+            ForEach(["Downloads", "Desktop"], id: \.self) { name in
+                let url = model.base.appending(path: name, directoryHint: .isDirectory)
+                if !model.isWatching(url) {
+                    row(FileManager.default.displayName(atPath: url.path), symbol: "folder") {
+                        Button("Choose…") { Task { await model.addFolder(startingAt: url) } }
+                    }
+                }
+            }
+            ForEach(model.folders) { folder in
+                row(folder.name, symbol: folder.symbol) {
+                    Label("Watching", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            if model.library != nil {
+                Button("Add another folder") { Task { await model.addFolder() } }
+                    .buttonStyle(.link)
+            }
+        }
+    }
+
+    private func row(_ name: String, symbol: String, @ViewBuilder trailing: () -> some View) -> some View {
+        HStack {
+            Label { Text(verbatim: name) } icon: { Image(systemName: symbol) }
+            Spacer()
+            trailing()
+        }
+        .padding(Spacing.s)
+        .background(Palette.cardFill, in: RoundedRectangle(cornerRadius: Radius.medium))
     }
 }
 
@@ -68,7 +87,12 @@ struct WelcomePacks: View {
             }
             .padding(Spacing.m)
             Divider()
-            PacksView(model: model)
+            if model.folders.isEmpty {
+                ContentUnavailableView("Add a folder first", systemImage: "folder.badge.plus",
+                                       description: Text("Go back to choose one, or do it later."))
+            } else {
+                PacksView(model: model)
+            }
         }
     }
 }

@@ -4,9 +4,9 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 7 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, and starter packs with the welcome screens. Updates and Homebrew packaging are set up, but nothing has been released.
+Steps 1 to 7 and 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, and access to real folders. Updates and Homebrew packaging are set up, but nothing has been released.
 
-The app works on sample files in its own container, recreated at each launch. Rules you make are kept. Your own folders come with folder access in Step 10.
+The app works on folders the user picks. Previews use sample files, recreated each time.
 
 ## Requirements
 
@@ -83,7 +83,7 @@ A rule can ask what a PDF is (invoice, receipt, bank statement, contract, resume
 - Drag rules to reorder them, or use Option-Command-Up and Down.
 - The preview shows the files a rule would act on now. Files taken by a rule higher in the list are not shown.
 - "Describe it" fills in the editor from a short English sentence. It looks for keywords and does not use AI.
-- Folders are typed as paths inside the sample files for now. A folder picker comes with folder access.
+- Folders can be typed as paths inside the home folder, or chosen with the folder picker.
 - Rules are saved in one JSON file in the app's container. If it cannot be read, it is kept under another name.
 
 ## Starter packs and welcome screens
@@ -91,7 +91,16 @@ A rule can ask what a PDF is (invoice, receipt, bank statement, contract, resume
 - A new install has no rules. The packs are defined in `StarterPack.swift` and add ordinary rules to a folder.
 - Rules already in a folder come first and win. The screenshot rules always go ahead of the photo rules, since a screenshot is also an image.
 - Without Apple Intelligence, packs recognize documents by words in the file name.
-- The welcome screens show once. Help > Welcome to Lamlem opens them again. To force them: `open -n Lamlem.app --args -hasFinishedWelcome NO`.
+- The welcome screens show once. Help > Welcome to Lamlem opens them again. To force them: `open -n Lamlem.app --args -hasFinishedSetup NO`.
+
+## Folder access
+
+- Folders come from the system's folder picker. `FolderLibrary` keeps a security-scoped bookmark for each one in `folders.json`, in the app's container, readable only by the user.
+- `AllowedFolders` is the single check for what may be used. The planner holds a file if its destination is not allowed, and new files held that way are tried again once it is.
+- Only files that arrive while the app is open are sorted. **Sort now** covers the rest, and runs exactly the plans it showed.
+- Files that Lamlem placed itself, by a rule or an undo, are never treated as new (`PlacedFiles`).
+- Undo from the Trash works in the sandbox, also after a relaunch. Tested on macOS 27 only.
+- To work on sample files instead, in a debug build: `open -n Lamlem.app --args -sampleFiles YES`.
 
 ## Watching folders
 
@@ -127,7 +136,7 @@ Each change is written to a log (one JSON object per line) before it happens, an
 - Undo never replaces a file. If the original name is taken, a number is added.
 - Undoing a copy puts the copy in the Trash, unless it was edited since. Undoing tags removes only the tags that were added.
 - If the file was moved, deleted or replaced since, nothing is changed and the reason is shown. Saving a file from some apps replaces it, which counts as replaced.
-- Not yet tested: restoring from the real Trash inside the sandboxed app. This is due in Step 10 with permissions.
+- Restoring from the real Trash inside the sandboxed app was tested by hand on macOS 27. The automated tests use a stand-in folder.
 
 ## Renaming
 

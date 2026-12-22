@@ -5,6 +5,7 @@ struct ActivityRow: View {
     let record: ActionRecord
     let problem: UndoProblem?
     let undo: () async -> Void
+    let allow: (URL) async -> Void
 
     var body: some View {
         HStack(spacing: Spacing.s) {
@@ -33,7 +34,15 @@ struct ActivityRow: View {
 
     @ViewBuilder
     private var trailing: some View {
-        if let problem {
+        if case .folderNotAllowed(let folder) = problem {
+            VStack(alignment: .trailing, spacing: Spacing.xxs) {
+                Text(record.note(for: .folderNotAllowed(folder)))
+                    .font(TypeStyle.caption)
+                    .foregroundStyle(.secondary)
+                Button("Allow…") { Task { await allow(folder) } }
+                    .controlSize(.small)
+            }
+        } else if let problem {
             Text(record.note(for: problem))
                 .font(TypeStyle.caption)
                 .foregroundStyle(.secondary)

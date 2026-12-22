@@ -8,9 +8,10 @@ struct WatchedFolder: Identifiable {
     }
 
     let id: String
-    let name: LocalizedStringKey
+    let name: String
     let symbol: String
     let url: URL
-    var rules: [Rule]
+    var access = FolderLibrary.Access.ready
+    var rules: [Rule] = []
     var suggestion: Suggestion?
 }

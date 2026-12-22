@@ -40,6 +40,7 @@ struct PackDetail: View {
                     }
                 }
                 Section("Files it matches now") {
+                    AccessNotice(model: model, rules: shownRules)
                     PlanList(model: model, rules: shownRules, folderID: folderID)
                 }
             }
@@ -59,7 +60,7 @@ struct PackDetail: View {
     private var footer: some View {
         HStack {
             Picker("Folder", selection: $folderID) {
-                ForEach(model.watchedFolders) { Text($0.name).tag($0.id) }
+                ForEach(model.folders) { Text(verbatim: $0.name).tag($0.id) }
             }
             .fixedSize()
             Spacer()

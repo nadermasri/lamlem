@@ -10,6 +10,8 @@ public enum PlannedStep: Sendable, Equatable {
 
 /// Why a file matched, or might match, a rule but is being left alone.
 public enum HoldReason: Sendable, Equatable {
+    /// The rule moves files into a folder the user has not allowed.
+    case folderNotAllowed(URL)
     case intelligenceUnavailable
     case unreadableDocument
     case missingValue(token: String)

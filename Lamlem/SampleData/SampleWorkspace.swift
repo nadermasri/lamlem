@@ -1,18 +1,9 @@
 import Foundation
 import LamlemCore
-import LamlemIntelligence
 
-/// Sample folders inside the app's own container, rebuilt at each launch. Saved rules are kept.
-/// Replaced by the user's folders once folder access is in place.
-struct Workspace {
-    let root: URL
-    let log: ActionLog
-    let undoer: Undoer
-    let store: RuleStore
-    let classifier: (any DocumentClassifying)?
-
-    private let trash: SampleTrash
-
+/// Sample folders inside the app's own container, rebuilt each time. Used by previews and,
+/// in debug builds, with the launch argument `-sampleFiles YES`.
+extension Workspace {
     /// Stands in for the Trash, so samples never land in the real one.
     private struct SampleTrash: Trashing {
         let folder: URL
@@ -24,31 +15,40 @@ struct Workspace {
         }
     }
 
-    init(isPreview: Bool) throws {
+    static func sample(isPreview: Bool) throws -> Workspace {
         let files = FileManager.default
-        let support = try files.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                    appropriateFor: nil, create: true)
         let home = isPreview
             ? files.temporaryDirectory.appending(path: "Preview-\(UUID().uuidString)", directoryHint: .isDirectory)
-            : support.appending(path: "Lamlem", directoryHint: .isDirectory)
-        root = home.appending(path: "Sample files", directoryHint: .isDirectory)
+            : try supportFolder()
+        let root = home.appending(path: "Sample files", directoryHint: .isDirectory)
         // Only ever the folder this app made for its own samples.
         if files.fileExists(atPath: root.path) { try files.removeItem(at: root) }
-
-        let bin = root.appending(path: "Trash", directoryHint: .isDirectory)
         for name in ["Trash", "Downloads", "Desktop", "Screenshots"] {
             try files.createDirectory(at: root.appending(path: name, directoryHint: .isDirectory),
                                       withIntermediateDirectories: true)
         }
-        trash = SampleTrash(folder: bin)
-        log = try ActionLog(url: root.appending(path: "actions.jsonl"))
-        undoer = Undoer(log: log, trash: trash)
-        store = RuleStore(url: home.appending(path: "rules.json"))
-        classifier = Intelligence.makeClassifier().map(CachingClassifier.init)
+        return try Workspace(
+            base: root, isSample: true, log: root.appending(path: "actions.jsonl"),
+            rules: home.appending(path: "rules.json"),
+            trash: SampleTrash(folder: root.appending(path: "Trash", directoryHint: .isDirectory)))
     }
 
     func folder(_ path: String) -> URL {
-        root.appending(path: path, directoryHint: .isDirectory)
+        base.appending(path: path, directoryHint: .isDirectory)
+    }
+
+    func sampleFolders(_ defaults: SampleRules) -> [WatchedFolder] {
+        [
+            WatchedFolder(
+                id: "downloads", name: String(localized: "Downloads"), symbol: "arrow.down.circle",
+                url: folder("Downloads"), rules: [defaults.invoices, defaults.installers, defaults.photos],
+                suggestion: .init(message: "You often download slides named “Lecture”. Keep them together?",
+                                  rule: defaults.lectures)),
+            WatchedFolder(id: "desktop", name: String(localized: "Desktop"), symbol: "menubar.dock.rectangle",
+                          url: folder("Desktop"), rules: [defaults.oldFiles]),
+            WatchedFolder(id: "screenshots", name: String(localized: "Screenshots"), symbol: "camera.viewfinder",
+                          url: folder("Screenshots"))
+        ]
     }
 
     func seed(_ defaults: SampleRules) async throws {
@@ -56,7 +56,7 @@ struct Workspace {
         try await sort("Desktop", [defaults.oldFiles], daysAgo: 1)
         // One file that moved on by itself, to show what undo says about it.
         try FileManager.default.moveItem(
-            at: folder("Documents/Archive").appending(path: "todo.txt"), to: root.appending(path: "todo.txt"))
+            at: folder("Documents/Archive").appending(path: "todo.txt"), to: base.appending(path: "todo.txt"))
         try await sort("Downloads", [defaults.invoices, defaults.installers], daysAgo: 0)
         try SampleFiles.addWaiting(to: self)
     }

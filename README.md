@@ -18,7 +18,7 @@ You see what a rule will do before it runs, and you can undo it after.
 
 </div>
 
-> **Lamlem is still being built and has no release yet.** Today it works on its own sample files, so you can try everything safely. Working on your own folders is coming.
+> **Lamlem is still being built and has no release yet.** It now works on folders you choose, but it is early. If you try it, start with a folder you don't mind it rearranging.
 
 ## Features
 
@@ -30,6 +30,9 @@ Type *move PDF invoices to Documents/Invoices and rename them with the date*, an
 
 ### It can tell an invoice from a receipt
 A file called `scan0007.pdf` says nothing about what it is. On Macs with Apple Intelligence, Lamlem can read the document and recognize invoices, receipts, bank statements, contracts, resumes, lecture slides, assignments and research papers. It all happens on your Mac. It can be wrong sometimes, which is why there is a preview.
+
+### New files, sorted as they arrive
+Pick a folder such as Downloads and Lamlem sorts what lands there while the app is open. Files that were already there stay put, unless you click **Sort now** and agree to the list it shows.
 
 ### No surprises
 - **Live preview**: see which files a rule matches, and what would happen to each, while you write it.
@@ -60,7 +63,7 @@ Ready-made rules, so you don't have to start from a blank page. Each pack shows 
 
 - No account, no server, no analytics.
 - Your files and what is in them never leave your Mac.
-- Lamlem can only open the folders you give it.
+- Lamlem can only open the folders you give it, and Settings lets you take any of them back.
 - The only thing it goes online for is app updates, which are signed. It checks by itself only if you agree.
 
 ## Requirements
@@ -88,8 +91,8 @@ To try it now, open `Lamlem.xcodeproj` in Xcode and press Command-R.
 
 ## FAQ
 
-**Will it touch my files right now?**<br>
-No. This version only uses sample files that it makes for itself.
+**Will it touch the files I already have?**<br>
+Not by itself. Lamlem only sorts files that arrive while it is open, in folders you added, by rules you turned on. For older files there is **Sort now**, which shows the full list and waits for your OK.
 
 **What if a rule does something I didn't want?**<br>
 Press Command-Z, or open Activity and undo that change or the whole run. If a file has been moved or replaced since, Lamlem leaves it alone and tells you why.

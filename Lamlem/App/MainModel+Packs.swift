@@ -7,7 +7,7 @@ extension MainModel {
     }
 
     func isOn(_ pack: StarterPack) -> Bool {
-        watchedFolders.contains { isOn(pack, in: $0.id) }
+        folders.contains { isOn(pack, in: $0.id) }
     }
 
     func isOn(_ pack: StarterPack, in folderID: String) -> Bool {
@@ -16,9 +16,9 @@ extension MainModel {
 
     /// Where the pack is already on, or else where such files usually are.
     func startingFolderID(for pack: StarterPack) -> String {
-        let watched = watchedFolders.map(\.id)
-        return watched.first { isOn(pack, in: $0) }
-            ?? watched.first { $0 == pack.usualFolderID }
-            ?? watched.first ?? ""
+        let folder = folders.first { isOn(pack, in: $0.id) }
+            ?? folders.first { $0.url.lastPathComponent == pack.usualFolder }
+            ?? folders.first
+        return folder?.id ?? ""
     }
 }

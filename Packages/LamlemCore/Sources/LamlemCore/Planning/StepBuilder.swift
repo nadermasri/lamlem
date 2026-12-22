@@ -4,6 +4,7 @@ struct StepBuilder {
     let file: FileInfo
     let content: FileContent
     let timeZone: TimeZone
+    let allowed: AllowedFolders
 
     func steps(for actions: [Action], reservations: inout Reservations) async throws(HoldError) -> [PlannedStep] {
         guard !actions.isEmpty else { throw HoldError(reason: .invalidRule) }
@@ -50,6 +51,7 @@ struct StepBuilder {
         if folder.standardizedFileURL.path == source.deletingLastPathComponent().standardizedFileURL.path {
             return source
         }
+        guard allowed.contains(folder) else { throw HoldError(reason: .folderNotAllowed(folder)) }
         let base = source.deletingPathExtension().lastPathComponent
         let ext = source.pathExtension
         var target = FileNaming.url(in: folder, base: base, fileExtension: ext)

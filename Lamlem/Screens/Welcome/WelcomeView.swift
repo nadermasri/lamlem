@@ -2,7 +2,7 @@ import SwiftUI
 
 struct WelcomeView: View {
     private enum Page: Int, CaseIterable {
-        case intro, folders, access, packs
+        case intro, access, folders, packs
     }
 
     let model: MainModel
@@ -49,7 +49,6 @@ struct WelcomeView: View {
             } else {
                 Button("Continue") { go(by: 1) }
                     .keyboardShortcut(.defaultAction)
-                    .disabled(model.watchedFolders.isEmpty)
             }
         }
         .overlay {

@@ -5,17 +5,24 @@ public struct Planner: Sendable {
     private let classifier: (any DocumentClassifying)?
     private let now: Date
     private let timeZone: TimeZone
+    private let allowed: AllowedFolders
 
-    public init(classifier: (any DocumentClassifying)? = nil, now: Date = .now, timeZone: TimeZone = .current) {
+    public init(classifier: (any DocumentClassifying)? = nil, now: Date = .now, timeZone: TimeZone = .current,
+                allowed: AllowedFolders = .all) {
         self.classifier = classifier
         self.now = now
         self.timeZone = timeZone
+        self.allowed = allowed
     }
 
     public func plan(folder: URL, rules: [Rule]) async throws -> [FilePlan] {
+        try await plan(files: FileInspector.files(in: folder), rules: rules)
+    }
+
+    public func plan(files: [URL], rules: [Rule]) async throws -> [FilePlan] {
         var reservations = Reservations()
         var plans: [FilePlan] = []
-        for url in try FileInspector.files(in: folder) {
+        for url in files {
             try Task.checkCancellation()
             guard let file = FileInspector.inspect(url) else { continue }
             plans.append(await plan(file: file, rules: rules, reservations: &reservations))
@@ -34,7 +41,7 @@ public struct Planner: Sendable {
             do throws(HoldError) {
                 guard try await evaluator.matches(rule) else { continue }
                 var claimed = reservations
-                let builder = StepBuilder(file: file, content: content, timeZone: timeZone)
+                let builder = StepBuilder(file: file, content: content, timeZone: timeZone, allowed: allowed)
                 let steps = try await builder.steps(for: rule.actions, reservations: &claimed)
                 reservations = claimed
                 return FilePlan(file: file.url, identity: identity, outcome: .planned(ruleID: rule.id, steps: steps))

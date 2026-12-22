@@ -33,7 +33,7 @@ extension StarterPack {
     }
 
     /// Where macOS usually puts these files.
-    var usualFolderID: String { self == .screenshots ? "desktop" : "downloads" }
+    var usualFolder: String { self == .screenshots ? "Desktop" : "Downloads" }
 }
 
 extension StarterPack.RuleName {

@@ -22,6 +22,8 @@ struct ActivityView: View {
                                 ForEach(run.records) { record in
                                     ActivityRow(record: record, problem: model.problems[record.id]) {
                                         await model.undo(change: record.id)
+                                    } allow: {
+                                        await model.allow($0)
                                     }
                                 }
                             }

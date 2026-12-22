@@ -2,42 +2,42 @@
 import SwiftUI
 
 #Preview("Main window, light") {
-    MainWindow(model: MainModel(isPreview: true))
+    MainWindow(model: MainModel())
         .frame(width: 1100, height: 700)
         .preferredColorScheme(.light)
 }
 
 #Preview("Main window, dark") {
-    MainWindow(model: MainModel(isPreview: true))
+    MainWindow(model: MainModel())
         .frame(width: 1100, height: 700)
         .preferredColorScheme(.dark)
 }
 
 #Preview("Arabic, right to left") {
-    MainWindow(model: MainModel(isPreview: true))
+    MainWindow(model: MainModel())
         .frame(width: 1100, height: 700)
         .environment(\.locale, Locale(identifier: "ar"))
         .environment(\.layoutDirection, .rightToLeft)
 }
 
 #Preview("French") {
-    MainWindow(model: MainModel(isPreview: true))
+    MainWindow(model: MainModel())
         .frame(width: 1100, height: 700)
         .environment(\.locale, Locale(identifier: "fr"))
 }
 
 #Preview("Empty folder") {
-    MainWindow(model: MainModel(selection: .folder("screenshots"), isPreview: true))
+    MainWindow(model: MainModel(selection: .folder("screenshots")))
         .frame(width: 1100, height: 700)
 }
 
 #Preview("Activity") {
-    MainWindow(model: MainModel(selection: .activity, isPreview: true))
+    MainWindow(model: MainModel(selection: .activity))
         .frame(width: 1100, height: 700)
 }
 
 #Preview("Undo, Arabic") {
-    MainWindow(model: MainModel(selection: .undo, isPreview: true))
+    MainWindow(model: MainModel(selection: .undo))
         .frame(width: 1100, height: 700)
         .environment(\.locale, Locale(identifier: "ar"))
         .environment(\.layoutDirection, .rightToLeft)
@@ -53,7 +53,7 @@ import SwiftUI
 
 private struct PacksPreview<Content: View>: View {
     @ViewBuilder let content: (MainModel) -> Content
-    @State private var model = MainModel(isPreview: true)
+    @State private var model = MainModel()
 
     var body: some View {
         Group {
@@ -68,7 +68,7 @@ private struct PacksPreview<Content: View>: View {
 }
 
 private struct EditorPreview: View {
-    @State private var model = MainModel(isPreview: true)
+    @State private var model = MainModel()
 
     var body: some View {
         Group {

@@ -55,7 +55,7 @@ struct RuleEditor: View {
             }
             Section("Then") {
                 ForEach($draft.actions) { $line in
-                    ActionRow(action: $line.value, base: model.base) {
+                    ActionRow(action: $line.value, model: model) {
                         draft.actions.removeAll { $0.id == line.id }
                     }
                 }
@@ -73,6 +73,7 @@ struct RuleEditor: View {
     private var preview: some View {
         List {
             Section("Preview") {
+                AccessNotice(model: model, rules: [draft.rule])
                 PlanList(model: model, rules: [draft.rule], folderID: editing.folderID)
             }
         }

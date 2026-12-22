@@ -15,12 +15,20 @@ final class ActivityModel {
     /// Goes up whenever files may have moved.
     private(set) var revision = 0
     var notice: Notice?
+    /// Folders the app may use, which can change at any time.
+    @ObservationIgnored var allowed: () -> AllowedFolders = { .all }
+    @ObservationIgnored var allow: (URL) async -> Void = { _ in }
 
     private var workspace: Workspace?
 
     /// Can be undone now, or once a later change to the same file is undone.
     var reversible: [ActionRecord] {
-        records.filter { [nil, .laterChangeFirst].contains(problems[$0.id]) }
+        records.filter {
+            switch problems[$0.id] {
+            case nil, .laterChangeFirst, .folderNotAllowed: true
+            default: false
+            }
+        }
     }
 
     var latestUndoable: ActionRecord? { records.last { problems[$0.id] == nil } }
@@ -41,6 +49,14 @@ final class ActivityModel {
         self.workspace = workspace
         await refresh()
     }
+
+    /// Previews have to look again.
+    func filesArrived() {
+        revision += 1
+    }
+
+    /// Samples are not the user's own files, and the window says so.
+    var isSample: Bool { workspace?.isSample ?? false }
 
     func undo(change id: UUID) async {
         await perform { try await $0.undo(change: id) }
@@ -67,10 +83,14 @@ final class ActivityModel {
         await refresh()
     }
 
-    private func refresh() async {
+    func refresh() async {
         guard let workspace else { return }
         let latest = await workspace.log.records
-        let reasons = await workspace.undoer.problems()
+        var reasons = await workspace.undoer.problems()
+        let allowed = allowed()
+        for record in latest where reasons[record.id] == nil {
+            reasons[record.id] = record.folderMissingForUndo(allowed).map(UndoProblem.folderNotAllowed)
+        }
         records = latest
         problems = reasons
         revision += 1

@@ -18,6 +18,8 @@ extension PlannedStep {
 extension HoldReason {
     var note: String {
         switch self {
+        case .folderNotAllowed(let folder):
+            String(localized: "Waiting: Lamlem has no access to “\(folder.lastPathComponent)” yet.")
         case .intelligenceUnavailable:
             String(localized: "Left alone: Apple Intelligence is needed to read this document.")
         case .unreadableDocument: String(localized: "Left alone: this PDF could not be read.")

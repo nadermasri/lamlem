@@ -10,9 +10,12 @@ struct RuleCommands: Commands {
             Button("New rule") { model.newRule() }
                 .keyboardShortcut("n")
                 .disabled(model.selectedFolder == nil || model.isShowingSheet)
+            Button("Add folder") { Task { await model.addFolder() } }
+                .keyboardShortcut("o")
+                .disabled(model.library == nil || model.isShowingSheet)
             Button("Starter packs") { model.isShowingPacks = true }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
-                .disabled(model.watchedFolders.isEmpty || model.isShowingSheet)
+                .disabled(model.folders.isEmpty || model.isShowingSheet)
         }
         CommandGroup(replacing: .help) {
             Button("Welcome to Lamlem") { model.isShowingWelcome = true }

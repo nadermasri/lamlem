@@ -19,7 +19,11 @@ final class MainModel {
     }
 
     enum Problem {
-        case rulesNotSaved, rulesNotRead, notReady
+        case rulesNotSaved, rulesNotRead, notReady, logNotSaved, folderNotSaved, wrongFolder, foldersNotRead
+    }
+
+    enum Mode {
+        case real, sample, preview
     }
 
     let activity = ActivityModel()
@@ -34,16 +38,24 @@ final class MainModel {
     var deleting: Rule?
     var isShowingPacks = false
     var isShowingWelcome = false
+    var sorting: WatchedFolder?
+    var removing: WatchedFolder?
     var problem: Problem?
 
-    private let isPreview: Bool
-    private var workspace: Workspace?
+    private(set) var library: FolderLibrary?
+    private(set) var workspace: Workspace?
+
+    private let mode: Mode
+    private let sorter = FolderSorter()
+    /// New files held back until a destination is allowed.
+    var waitingFiles: [String: Set<URL>] = [:]
+    private var savedRules: [String: [Rule]] = [:]
     private var preferences: Preferences
 
-    init(selection: SidebarItem = .folder("downloads"), isPreview: Bool = false) {
+    init(selection: SidebarItem? = nil, mode: Mode = .preview) {
         sidebarSelection = selection
-        self.isPreview = isPreview
-        preferences = Preferences(isPreview: isPreview)
+        self.mode = mode
+        preferences = Preferences(isPreview: mode == .preview)
     }
 
     // MARK: Loading
@@ -51,44 +63,88 @@ final class MainModel {
     func load() async {
         guard workspace == nil else { return }
         do {
-            let workspace = try Workspace(isPreview: isPreview)
+            let workspace = switch mode {
+            case .real: try Workspace.real()
+            case .sample: try Workspace.sample(isPreview: false)
+            case .preview: try Workspace.sample(isPreview: true)
+            }
+            if mode != .preview { loadRules(from: workspace) }
+            if workspace.isSample {
+                let defaults = SampleRules(workspace: workspace)
+                folders = workspace.sampleFolders(defaults)
+                if mode == .sample {
+                    for index in folders.indices { folders[index].rules = savedRules[folders[index].id] ?? [] }
+                }
+                try await workspace.seed(defaults)
+            } else {
+                loadLibrary()
+            }
             self.workspace = workspace
-            let defaults = SampleRules(workspace: workspace)
-            folders = Self.folders(in: workspace, defaults: defaults)
-            loadRules(from: workspace)
-            selectWatchedFolder()
-            selectedRuleID = selectedFolder?.rules.first?.id
-            try await workspace.seed(defaults)
+            activity.allowed = { [weak self] in self?.library?.allowed ?? .all }
+            activity.allow = { [weak self] in await self?.allowDestination($0) }
             await activity.use(workspace)
+            foldersChanged()
             isShowingWelcome = !preferences.hasFinishedWelcome
         } catch {
             problem = .notReady
         }
     }
 
-    private static func folders(in workspace: Workspace, defaults: SampleRules) -> [WatchedFolder] {
-        [
-            WatchedFolder(
-                id: "downloads", name: "Downloads", symbol: "arrow.down.circle", url: workspace.folder("Downloads"),
-                rules: [defaults.invoices, defaults.installers, defaults.photos],
-                suggestion: .init(message: "You often download slides named “Lecture”. Keep them together?",
-                                  rule: defaults.lectures)),
-            WatchedFolder(id: "desktop", name: "Desktop", symbol: "menubar.dock.rectangle",
-                          url: workspace.folder("Desktop"), rules: [defaults.oldFiles]),
-            WatchedFolder(id: "screenshots", name: "Screenshots", symbol: "camera.viewfinder",
-                          url: workspace.folder("Screenshots"), rules: [])
-        ]
-    }
-
-    /// A new install has no rules. Previews keep the sample ones.
     private func loadRules(from workspace: Workspace) {
-        guard !isPreview else { return }
-        for index in folders.indices { folders[index].rules = [] }
         do {
-            guard let saved = try workspace.store.load() else { return }
-            for index in folders.indices { folders[index].rules = saved[folders[index].id] ?? [] }
+            savedRules = try workspace.store.load() ?? [:]
         } catch {
             problem = .rulesNotRead
+        }
+    }
+
+    private func loadLibrary() {
+        guard let support = try? Workspace.supportFolder() else { return }
+        let library = FolderLibrary(store: GrantStore(url: support.appending(path: "folders.json")))
+        do { try library.load() } catch { problem = .foldersNotRead }
+        self.library = library
+    }
+
+    /// Brings the window and the watchers in line with the folders that can be used.
+    func foldersChanged() {
+        if let library {
+            folders = library.entries.filter(\.grant.isWatched).map { entry in
+                let id = entry.id.uuidString
+                return WatchedFolder(
+                    id: id, name: FileManager.default.displayName(atPath: entry.url.path),
+                    symbol: symbol(for: entry.url), url: entry.url, access: entry.access,
+                    rules: savedRules[id] ?? [])
+            }
+            sorter.watch(folders.filter { $0.access == .ready }) { [weak self] files, id in
+                await self?.sortNew(files, in: id)
+            } onUnavailable: { [weak self] in
+                self?.refreshFolders()
+            }
+            Task { await activity.refresh() }
+        }
+        if sidebarSelection == nil || isSelectionGone {
+            sidebarSelection = folders.first.map { .folder($0.id) }
+        }
+        if selectedRule == nil { selectedRuleID = selectedFolder?.rules.first?.id }
+    }
+
+    /// Folders can come and go while the app is in the background, for example on an external disk.
+    func refreshFolders() {
+        guard let library else { return }
+        library.refresh()
+        foldersChanged()
+    }
+
+    private var isSelectionGone: Bool {
+        guard case .folder = sidebarSelection else { return false }
+        return selectedFolder == nil
+    }
+
+    private func symbol(for url: URL) -> String {
+        switch Destination.path(of: url, in: base) {
+        case "Downloads": "arrow.down.circle"
+        case "Desktop": "menubar.dock.rectangle"
+        default: "folder"
         }
     }
 
@@ -101,6 +157,7 @@ final class MainModel {
 
     var isShowingSheet: Bool {
         editing != nil || dryRun != nil || deleting != nil || isShowingPacks || isShowingWelcome
+            || sorting != nil || removing != nil
     }
 
     var selectedFolder: WatchedFolder? {
@@ -113,35 +170,12 @@ final class MainModel {
     }
 
     /// Paths in rules are shown and typed relative to this folder.
-    var base: URL { workspace?.root ?? FileManager.default.homeDirectoryForCurrentUser }
+    var base: URL { workspace?.base ?? FileManager.default.homeDirectoryForCurrentUser }
 
     var canReadDocuments: Bool { workspace?.classifier != nil }
 
-    // MARK: Watched folders
-
-    var watchedFolders: [WatchedFolder] { folders.filter { isWatched($0.id) } }
-
-    func isWatched(_ folderID: String) -> Bool {
-        !preferences.unwatchedFolders.contains(folderID)
-    }
-
-    func setWatched(_ folderID: String, _ isWatched: Bool) {
-        if isWatched {
-            preferences.unwatchedFolders.remove(folderID)
-        } else {
-            preferences.unwatchedFolders.insert(folderID)
-        }
-        selectWatchedFolder()
-    }
-
     func finishWelcome() {
         preferences.hasFinishedWelcome = true
-    }
-
-    private func selectWatchedFolder() {
-        if case .folder(let id) = sidebarSelection, isWatched(id) { return }
-        if sidebarSelection == .activity || sidebarSelection == .undo { return }
-        sidebarSelection = watchedFolders.first.map { .folder($0.id) } ?? .activity
     }
 
     // MARK: Editing rules
@@ -209,6 +243,19 @@ final class MainModel {
         if selectedRule == nil { selectedRuleID = selectedFolder?.rules.first?.id }
     }
 
+    /// Forgets the rules of a folder that was removed.
+    func deleteRules(in folderID: String) {
+        guard let workspace, savedRules[folderID] != nil else { return }
+        var remaining = savedRules
+        remaining[folderID] = nil
+        do {
+            try workspace.store.save(remaining)
+            savedRules = remaining
+        } catch {
+            problem = .rulesNotSaved
+        }
+    }
+
     private func changeSelected(_ body: (inout [Rule]) -> Void) {
         if let id = selectedFolder?.id { _ = change(id, body) }
     }
@@ -219,7 +266,10 @@ final class MainModel {
         var changed = folders
         body(&changed[index].rules)
         do {
-            try workspace.store.save(Dictionary(uniqueKeysWithValues: changed.map { ($0.id, $0.rules) }))
+            var all = savedRules
+            all[folderID] = changed[index].rules
+            try workspace.store.save(all)
+            savedRules = all
             folders = changed
             return true
         } catch {

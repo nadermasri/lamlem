@@ -12,9 +12,11 @@ struct ActivityHeader: View {
             Text("\(model.reversible.count) changes can be undone")
                 .font(TypeStyle.secondary)
                 .foregroundStyle(.secondary)
-            Label("Sample files. Undo works on them, not on your own files.", systemImage: "info.circle")
-                .font(TypeStyle.caption)
-                .foregroundStyle(.secondary)
+            if model.isSample {
+                Label("Sample files. Undo works on them, not on your own files.", systemImage: "info.circle")
+                    .font(TypeStyle.caption)
+                    .foregroundStyle(.secondary)
+            }
             if let notice = model.notice {
                 HStack {
                     Label(text(for: notice), systemImage: "exclamationmark.triangle")

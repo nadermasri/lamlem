@@ -37,6 +37,7 @@ extension ActionRecord {
         case .fileMissing: "This file has since been moved or deleted."
         case .fileChanged: "This file has changed or been replaced since."
         case .laterChangeFirst: "Undo the later change to this file first."
+        case .folderNotAllowed(let folder): "Lamlem has no access to “\(folder.lastPathComponent)”."
         case .locationUnknown: "The Trash did not say where this file went."
         case .alreadyUndone: undoneNote
         case .failed(let failure): failure.note
