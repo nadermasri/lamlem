@@ -47,8 +47,14 @@ final class MainModel {
 
     private let mode: Mode
     private let sorter = FolderSorter()
-    /// New files held back until a destination is allowed.
-    var waitingFiles: [String: Set<URL>] = [:]
+    var waiting = WaitingFiles()
+    private var savedWaiting = WaitingFiles()
+    private var waitingStore: WaitingStore?
+    var retry: Task<Void, Never>?
+    var retryAgain = false
+    private var ageTimer: Task<Void, Never>?
+    private(set) var isLoading = false
+    var pauseTimer: Task<Void, Never>?
     private var savedRules: [String: [Rule]] = [:]
     private var preferences: Preferences
 
@@ -61,7 +67,9 @@ final class MainModel {
     // MARK: Loading
 
     func load() async {
-        guard workspace == nil else { return }
+        guard workspace == nil, !isLoading else { return }
+        isLoading = true
+        defer { isLoading = false }
         do {
             let workspace = switch mode {
             case .real: try Workspace.real()
@@ -84,9 +92,31 @@ final class MainModel {
             activity.allow = { [weak self] in await self?.allowDestination($0) }
             await activity.use(workspace)
             foldersChanged()
+            setPause(until: preferences.pausedUntil)
+            if mode != .preview { checkAgesHourly() }
             isShowingWelcome = !preferences.hasFinishedWelcome
         } catch {
             problem = .notReady
+        }
+    }
+
+    func saveWaiting() {
+        guard waiting != savedWaiting, let waitingStore else { return }
+        do {
+            try waitingStore.save(waiting)
+            savedWaiting = waiting
+        } catch {
+            problem = .rulesNotSaved
+        }
+    }
+
+    /// Rules such as "older than 14 days" need another look as files age. Rare and flexible, to save power.
+    private func checkAgesHourly() {
+        ageTimer = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(3600), tolerance: .seconds(300), clock: .continuous)
+                self?.sortWaiting()
+            }
         }
     }
 
@@ -103,6 +133,11 @@ final class MainModel {
         let library = FolderLibrary(store: GrantStore(url: support.appending(path: "folders.json")))
         do { try library.load() } catch { problem = .foldersNotRead }
         self.library = library
+        let store = WaitingStore(url: support.appending(path: "waiting.json"))
+        // A damaged list only means those files wait for Sort now.
+        savedWaiting = (try? store.load()) ?? WaitingFiles()
+        waiting = savedWaiting
+        waitingStore = store
     }
 
     /// Brings the window and the watchers in line with the folders that can be used.
@@ -299,7 +334,16 @@ final class MainModel {
         return (plans ?? []).filter { $0.ruleID.map(ids.contains) ?? false }
     }
 
+    var pausedUntil: Date? {
+        get { preferences.pausedUntil }
+        set { preferences.pausedUntil = newValue }
+    }
+
     // MARK: Counts
+
+    var filesToday: Int {
+        activity.filesByRule(since: Calendar.current.startOfDay(for: .now)).values.reduce(0, +)
+    }
 
     func filesThisWeek(_ rule: Rule) -> Int {
         activity.filesByRule(since: .now.addingTimeInterval(-7 * 86_400))[rule.id] ?? 0

@@ -5,27 +5,65 @@ extension MainModel {
     /// Sorts files that just arrived. Files Lamlem put there itself are left alone.
     func sortNew(_ files: [URL], in folderID: String) async {
         activity.filesArrived()
-        guard let workspace else { return }
-        while let folder = readyFolder(folderID), folder.rules.contains(where: \.isEnabled) {
-            let placed = PlacedFiles(records: await workspace.log.records)
-            let new = files.filter { !placed.contains($0) }
-            guard !new.isEmpty, let plans = try? await planner(in: workspace).plan(files: new, rules: folder.rules)
-            else { return }
-            // Reading documents takes a while. If the rules or folders changed meanwhile, start over.
-            guard let latest = readyFolder(folderID), latest.rules == folder.rules, allowsAll(plans) else { continue }
-            await run(plans, rules: folder.rules, in: workspace)
-            let held = plans.filter(\.isWaitingForAccess).map(\.file)
-            if !held.isEmpty { waitingFiles[folderID, default: []].formUnion(held) }
-            return
+        await sort(files, in: folderID, ageRules: nil)
+        saveWaiting()
+    }
+
+    /// Tries again with new files held back by a pause, their age or a destination that was not allowed.
+    func sortWaiting() {
+        retryAgain = true
+        guard retry == nil else { return }
+        retry = Task {
+            while retryAgain {
+                retryAgain = false
+                await retryWaiting()
+            }
+            retry = nil
         }
     }
 
-    /// Tries again with new files that were held back because a destination was not allowed.
-    func sortWaiting() {
-        let waiting = waitingFiles
-        waitingFiles = [:]
-        for (folderID, files) in waiting {
-            Task { await sortNew(files.sorted { $0.path < $1.path }, in: folderID) }
+    private func retryWaiting() async {
+        guard workspace != nil, !isPaused, !waiting.entries.isEmpty else { return }
+        waiting.keepFolders(Set(folders.map(\.id)))
+        for folder in folders where folder.access == .ready {
+            waiting.tidy(folder.id, rules: folder.rules)
+            let entries = waiting.entries.filter { $0.folderID == folder.id }
+            for (ageRules, group) in Dictionary(grouping: entries, by: \.ageRules) {
+                await sort(group.map(\.url).sorted { $0.path < $1.path }, in: folder.id, ageRules: ageRules)
+            }
+        }
+        saveWaiting()
+    }
+
+    private func sort(_ files: [URL], in folderID: String, ageRules: Set<UUID>?) async {
+        guard let workspace else { return }
+        while !isPaused, let folder = readyFolder(folderID), folder.rules.contains(where: \.isEnabled) {
+            let placed = PlacedFiles(records: await workspace.log.records)
+            let new = files.filter { !placed.contains($0) }
+            let planner = planner(in: workspace)
+            guard var plans = try? await planner.plan(files: new, rules: folder.rules),
+                  let aging = try? await planner.waitingForAge(
+                    plans.filter { $0.outcome == .noMatch }.map(\.file), rules: folder.rules)
+            else { return }
+            if let ageRules { plans = plans.filter { $0.ruleID.map(ageRules.contains) ?? false } }
+            // Reading documents takes a while. If the rules or folders changed meanwhile, start over.
+            guard !isPaused, let latest = readyFolder(folderID), latest.rules == folder.rules, allowsAll(plans)
+            else { continue }
+            await run(plans, rules: folder.rules, in: workspace)
+
+            waiting.remove(files, in: folderID)
+            waiting.add(plans.filter(\.isWaitingForAccess).map(\.file), in: folderID, ageRules: ageRules)
+            for (file, rules) in aging {
+                let rules = ageRules.map(rules.intersection) ?? rules
+                if !rules.isEmpty { waiting.add([file], in: folderID, ageRules: rules) }
+            }
+            return
+        }
+        // Files waiting for their age keep waiting while their rule is off.
+        if isPaused || ageRules != nil {
+            waiting.add(files, in: folderID, ageRules: ageRules)
+        } else {
+            waiting.remove(files, in: folderID)
         }
     }
 

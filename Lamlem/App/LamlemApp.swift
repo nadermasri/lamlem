@@ -2,8 +2,17 @@ import SwiftUI
 
 @main
 struct LamlemApp: App {
-    @State private var model = MainModel(mode: Self.mode)
+    @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+    @State private var model: MainModel
     @State private var updater = Updater()
+    @State private var loginItem = LoginItem()
+
+    /// Loads here rather than in a window, since at login there is none.
+    init() {
+        let model = MainModel(mode: Self.mode)
+        _model = State(initialValue: model)
+        Task { await model.load() }
+    }
 
     private static var mode: MainModel.Mode {
         #if DEBUG
@@ -13,7 +22,7 @@ struct LamlemApp: App {
     }
 
     var body: some Scene {
-        Window(Text(verbatim: AppInfo.displayName), id: "main") {
+        Window(Text(verbatim: AppInfo.displayName), id: MainWindow.id) {
             MainWindow(model: model)
         }
         .defaultSize(width: 1100, height: 700)
@@ -25,7 +34,13 @@ struct LamlemApp: App {
             UpdateCommands(updater: updater)
         }
         Settings {
-            SettingsView(model: model)
+            SettingsView(model: model, loginItem: loginItem)
         }
+        MenuBarExtra {
+            MenuBarView(model: model)
+        } label: {
+            MenuBarIcon(model: model, delegate: delegate)
+        }
+        .menuBarExtraStyle(.window)
     }
 }

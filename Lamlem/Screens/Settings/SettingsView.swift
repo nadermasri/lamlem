@@ -1,13 +1,15 @@
 import LamlemCore
 import SwiftUI
 
-/// Every folder Lamlem can use, with a way to take each one back.
+/// Opening at login, and every folder Lamlem can use with a way to take each one back.
 struct SettingsView: View {
     let model: MainModel
+    let loginItem: LoginItem
 
     var body: some View {
         let entries = model.library?.entries ?? []
         Form {
+            LoginSection(loginItem: loginItem)
             section("Folders Lamlem watches", entries.filter(\.grant.isWatched),
                     empty: "None yet. Add one from the main window.")
             section("Folders files are moved into", entries.filter { !$0.grant.isWatched },
@@ -17,8 +19,8 @@ struct SettingsView: View {
                 .foregroundStyle(.secondary)
         }
         .formStyle(.grouped)
-        .frame(width: 560, height: 420)
-        .task { await model.load() }
+        .frame(width: 560, height: 520)
+        .onAppear { loginItem.refresh() }
     }
 
     private func section(
@@ -30,6 +32,32 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             ForEach(entries) { FolderAccessRow(model: model, entry: $0) }
+        }
+    }
+}
+
+private struct LoginSection: View {
+    let loginItem: LoginItem
+
+    var body: some View {
+        Section {
+            Toggle("Open Lamlem at login", isOn: Binding(
+                get: { [.on, .needsApproval].contains(loginItem.state) },
+                set: { loginItem.set($0) }))
+            if loginItem.state == .needsApproval {
+                HStack {
+                    Text("macOS needs you to allow this in System Settings.")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Button("Open System Settings") { loginItem.openSystemSettings() }
+                }
+            } else if loginItem.state == .failed {
+                Text("macOS did not allow this. Try moving Lamlem to the Applications folder.")
+                    .foregroundStyle(.secondary)
+            }
+        } footer: {
+            Text("Lamlem keeps sorting from the menu bar when its window is closed.")
+                .font(TypeStyle.caption)
+                .foregroundStyle(.secondary)
         }
     }
 }

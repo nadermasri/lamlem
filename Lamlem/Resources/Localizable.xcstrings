@@ -1369,6 +1369,38 @@
         }
       }
     },
+    "For 1 hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendant 1 heure"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لمدة ساعة"
+          }
+        }
+      }
+    },
+    "For 15 minutes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendant 15 minutes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لمدة 15 دقيقة"
+          }
+        }
+      }
+    },
     "From website": {
       "localizations": {
         "fr": {
@@ -1669,6 +1701,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا يملك Lamlem إذنًا لـ «%@»."
+          }
+        }
+      }
+    },
+    "Lamlem keeps sorting from the menu bar when its window is closed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lamlem continue de ranger depuis la barre des menus quand sa fenêtre est fermée."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يواصل Lamlem الترتيب من شريط القوائم عند إغلاق نافذته."
           }
         }
       }
@@ -2073,6 +2121,22 @@
         }
       }
     },
+    "New files wait, and are sorted when the pause ends.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouveaux fichiers attendent et sont rangés à la fin de la pause."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتظر الملفات الجديدة وتُرتَّب عند انتهاء الإيقاف المؤقت."
+          }
+        }
+      }
+    },
     "New rule": {
       "localizations": {
         "fr": {
@@ -2457,6 +2521,54 @@
         }
       }
     },
+    "Open Lamlem": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Lamlem"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح Lamlem"
+          }
+        }
+      }
+    },
+    "Open Lamlem at login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Lamlem à l’ouverture de session"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح Lamlem عند تسجيل الدخول"
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Réglages Système"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح إعدادات النظام"
+          }
+        }
+      }
+    },
     "PDF": {
       "localizations": {
         "fr": {
@@ -2485,6 +2597,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "نص PDF يحتوي على"
+          }
+        }
+      }
+    },
+    "Pause sorting": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre le rangement"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف الترتيب مؤقتًا"
+          }
+        }
+      }
+    },
+    "Paused until %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pause jusqu’à %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف مؤقتًا حتى %@"
           }
         }
       }
@@ -2549,6 +2693,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "معاينة"
+          }
+        }
+      }
+    },
+    "Quit Lamlem": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Lamlem"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء Lamlem"
           }
         }
       }
@@ -2729,6 +2889,22 @@
         }
       }
     },
+    "Resume": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استئناف"
+          }
+        }
+      }
+    },
     "Rule": {
       "localizations": {
         "fr": {
@@ -2821,6 +2997,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "حدد قاعدة لمعرفة ما تفعله."
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
           }
         }
       }
@@ -2969,6 +3161,22 @@
         }
       }
     },
+    "Some folders need your attention": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains dossiers demandent votre attention"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعض المجلدات تحتاج إلى انتباهك"
+          }
+        }
+      }
+    },
     "Sort %lld files": {
       "localizations": {
         "en": {
@@ -3095,6 +3303,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ستظهر هنا الملفات المرتبة مجمعة حسب اليوم."
+          }
+        }
+      }
+    },
+    "Sorted files will appear here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers rangés apparaîtront ici."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستظهر الملفات المرتبة هنا."
           }
         }
       }
@@ -3547,6 +3771,22 @@
         }
       }
     },
+    "Until tomorrow": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu’à demain"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حتى الغد"
+          }
+        }
+      }
+    },
     "Videos": {
       "localizations": {
         "fr": {
@@ -3591,6 +3831,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "قيد المراقبة"
+          }
+        }
+      }
+    },
+    "Watching %lld folders": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Watching %lld folder"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Watching %lld folders"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dossier surveillé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dossiers surveillés"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا مجلدات قيد المراقبة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "مراقبة مجلد واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "مراقبة مجلدين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "مراقبة %lld مجلدات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "مراقبة %lld مجلدًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "مراقبة %lld مجلد"
+                }
+              }
+            }
           }
         }
       }
@@ -4535,6 +4857,22 @@
         }
       }
     },
+    "macOS did not allow this. Try moving Lamlem to the Applications folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS ne l’a pas permis. Essayez de déplacer Lamlem dans le dossier Applications."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يسمح macOS بذلك. جرّب نقل Lamlem إلى مجلد التطبيقات."
+          }
+        }
+      }
+    },
     "macOS keeps your folders private": {
       "localizations": {
         "fr": {
@@ -4547,6 +4885,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "يحمي macOS خصوصية مجلداتك"
+          }
+        }
+      }
+    },
+    "macOS needs you to allow this in System Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS vous demande de l’autoriser dans Réglages Système."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يطلب macOS أن تسمح بذلك في إعدادات النظام."
           }
         }
       }

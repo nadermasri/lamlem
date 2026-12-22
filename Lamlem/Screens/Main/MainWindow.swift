@@ -2,11 +2,16 @@ import LamlemCore
 import SwiftUI
 
 struct MainWindow: View {
+    static let id = "main"
+
     @Bindable var model: MainModel
 
     var body: some View {
         NavigationSplitView {
             SidebarView(model: model)
+                .safeAreaInset(edge: .bottom) {
+                    if model.isPaused { PauseControl(model: model).padding(Spacing.s) }
+                }
                 .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 280)
         } detail: {
             detail

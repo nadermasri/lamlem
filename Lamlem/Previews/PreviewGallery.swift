@@ -47,6 +47,10 @@ import SwiftUI
     PacksPreview { PacksSheet(model: $0) }
 }
 
+#Preview("Menu bar") {
+    PacksPreview { MenuBarView(model: $0) }
+}
+
 #Preview("Welcome") {
     PacksPreview { WelcomeView(model: $0) }
 }

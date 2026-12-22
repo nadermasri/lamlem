@@ -2,9 +2,9 @@ import Foundation
 
 /// Works out what rules would do. It never changes anything on disk, so a plan is a dry run.
 public struct Planner: Sendable {
-    private let classifier: (any DocumentClassifying)?
+    let classifier: (any DocumentClassifying)?
     private let now: Date
-    private let timeZone: TimeZone
+    let timeZone: TimeZone
     private let allowed: AllowedFolders
 
     public init(classifier: (any DocumentClassifying)? = nil, now: Date = .now, timeZone: TimeZone = .current,

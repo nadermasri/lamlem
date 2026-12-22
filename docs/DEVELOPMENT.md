@@ -4,7 +4,7 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 7 and 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, and access to real folders. Updates and Homebrew packaging are set up, but nothing has been released.
+Steps 1 to 7, 9 and 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, and the menu bar. Updates and Homebrew packaging are set up, but nothing has been released.
 
 The app works on folders the user picks. Previews use sample files, recreated each time.
 
@@ -35,7 +35,7 @@ open build/Build/Products/Debug/Lamlem.app
 | `Lamlem/DesignSystem/` | Spacing, radius, color, type and motion tokens |
 | `Lamlem/Resources/` | Asset catalog and String Catalog (English, French, Arabic) |
 | `Lamlem/SampleData/` | Sample files, folders and starting rules |
-| `Lamlem/Screens/` | Main window, inspector, rule editor, starter packs, welcome and Activity |
+| `Lamlem/Screens/` | Main window, inspector, rule editor, starter packs, welcome, Activity and the menu bar |
 | `Lamlem/Text/` | Rules, plans, packs and activity in plain language |
 | `Lamlem/Previews/` | Preview gallery |
 
@@ -97,7 +97,7 @@ A rule can ask what a PDF is (invoice, receipt, bank statement, contract, resume
 
 - Folders come from the system's folder picker. `FolderLibrary` keeps a security-scoped bookmark for each one in `folders.json`, in the app's container, readable only by the user.
 - `AllowedFolders` is the single check for what may be used. The planner holds a file if its destination is not allowed, and new files held that way are tried again once it is.
-- Only files that arrive while the app is open are sorted. **Sort now** covers the rest, and runs exactly the plans it showed.
+- Only files that arrive while the app is running are sorted. **Sort now** covers the rest, and runs exactly the plans it showed.
 - Files that Lamlem placed itself, by a rule or an undo, are never treated as new (`PlacedFiles`).
 - Undo from the Trash works in the sandbox, also after a relaunch. Tested on macOS 27 only.
 - To work on sample files instead, in a debug build: `open -n Lamlem.app --args -sampleFiles YES`.
@@ -115,7 +115,16 @@ cd Packages/LamlemCore && swift run watch-demo
 - Each file is reported once, even if renamed later.
 - Files already in the folder when watching starts are not reported. This includes files that arrived while the app was closed.
 - A download that stalls under its final name for more than 5 seconds would look finished.
-- Rules based on age will need a periodic check, which comes with background behavior in Step 9.
+
+## Running in the background
+
+- Closing the window leaves the app in the menu bar, without a Dock icon (`AppDelegate`). Opening the app again brings the window back.
+- **Open Lamlem at login** is off by default and uses `SMAppService`. A launch at login opens no window.
+- Folder changes come from macOS (FSEvents), so nothing polls while folders are quiet.
+- New files that cannot be sorted yet are kept in `waiting.json` in the app's container, so they survive a quit: files that arrived during a pause, files whose destination is not allowed, and files that a rule will take once they are older.
+- Waiting files are tried again at launch, when a pause ends, when a folder is allowed, and about once an hour.
+- A file waiting for its age can only be taken by an age rule that was on when it arrived. Files that were already in the folder still need **Sort now**.
+- Files that arrive while the app is not running are not noticed. **Sort now** covers them.
 
 ## Changing files safely
 

@@ -12,13 +12,24 @@ You see what a rule will do before it runs, and you can undo it after.
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)](#requirements)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-2dd4bf)](LICENSE)
 
-[Features](#features) · [Starter packs](#starter-packs) · [Privacy](#privacy) · [Install](#install) · [FAQ](#faq)
+[How it works](#how-it-works) · [Features](#features) · [Starter packs](#starter-packs) · [Privacy](#privacy) · [Install](#install) · [FAQ](#faq)
 
 <img src="docs/images/rules.jpg" width="880" alt="Lamlem showing the rules for the Downloads folder, with a preview of the files they match">
 
 </div>
 
 > **Lamlem is still being built and has no release yet.** It now works on folders you choose, but it is early. If you try it, start with a folder you don't mind it rearranging.
+
+## How it works
+
+Think of Lamlem as someone standing next to your Downloads folder with a list of instructions you wrote.
+
+1. **A file lands in the folder.** Lamlem waits until it has finished downloading.
+2. **It goes down your rules from the top.** Is it a PDF? Is it from this website? Is it an invoice? The first rule that fits wins, and the rest are skipped.
+3. **It does what that rule says**: move, copy, rename, tag, or send to the Trash.
+4. **It writes down what it did**, so you can undo it.
+
+If no rule fits, or Lamlem can't tell, the file stays where it is.
 
 ## Features
 
@@ -32,7 +43,10 @@ Type *move PDF invoices to Documents/Invoices and rename them with the date*, an
 A file called `scan0007.pdf` says nothing about what it is. On Macs with Apple Intelligence, Lamlem can read the document and recognize invoices, receipts, bank statements, contracts, resumes, lecture slides, assignments and research papers. It all happens on your Mac. It can be wrong sometimes, which is why there is a preview.
 
 ### New files, sorted as they arrive
-Pick a folder such as Downloads and Lamlem sorts what lands there while the app is open. Files that were already there stay put, unless you click **Sort now** and agree to the list it shows.
+Pick a folder such as Downloads and Lamlem sorts what lands there. You can close the window: it keeps working from the menu bar, and can open by itself when you log in. Files that were already there stay put, unless you click **Sort now** and agree to the list it shows.
+
+### In your menu bar
+See what was tidied today, undo any of the last three changes, or pause for 15 minutes, an hour or until tomorrow. Files that arrive during a pause are sorted when it ends.
 
 ### No surprises
 - **Live preview**: see which files a rule matches, and what would happen to each, while you write it.
@@ -92,10 +106,13 @@ To try it now, open `Lamlem.xcodeproj` in Xcode and press Command-R.
 ## FAQ
 
 **Will it touch the files I already have?**<br>
-Not by itself. Lamlem only sorts files that arrive while it is open, in folders you added, by rules you turned on. For older files there is **Sort now**, which shows the full list and waits for your OK.
+Not by itself. Lamlem only sorts files that arrive while it is running, in folders you added, by rules you turned on. For older files there is **Sort now**, which shows the full list and waits for your OK.
 
 **What if a rule does something I didn't want?**<br>
 Press Command-Z, or open Activity and undo that change or the whole run. If a file has been moved or replaced since, Lamlem leaves it alone and tells you why.
+
+**Does closing the window stop it?**<br>
+No, it stays in the menu bar. Quit it from there to stop sorting.
 
 **What if two rules match the same file?**<br>
 The one higher in the list wins. Drag rules to change their order.

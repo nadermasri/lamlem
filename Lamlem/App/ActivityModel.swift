@@ -58,6 +58,14 @@ final class ActivityModel {
     /// Samples are not the user's own files, and the window says so.
     var isSample: Bool { workspace?.isSample ?? false }
 
+    /// Newest first. Changes that never happened are left out.
+    func latest(_ count: Int) -> [ActionRecord] {
+        let happened = records.reversed().lazy.filter { record in
+            if case .failed = record.status { false } else { true }
+        }
+        return Array(happened.prefix(count))
+    }
+
     func undo(change id: UUID) async {
         await perform { try await $0.undo(change: id) }
     }
