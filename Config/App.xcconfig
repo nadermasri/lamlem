@@ -6,7 +6,7 @@ PRODUCT_BUNDLE_IDENTIFIER = app.lamlem.mac
 
 // Public half of the update signing key. Filled in by scripts/update-key.swift.
 // While it is empty the app has no updater.
-UPDATE_PUBLIC_KEY =
+UPDATE_PUBLIC_KEY = U1KGOElpLmeuRLd4wR5yTF9fx/tklWZU7yc4i1bmMvc=
 
 // The empty $() keeps the slashes from starting a comment.
 UPDATE_FEED_URL = https:/$()/github.com/nadermasri/lamlem/releases/latest/download/appcast.xml
