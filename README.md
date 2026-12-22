@@ -58,8 +58,6 @@ See what was tidied today, undo any of the last three changes, or pause for 15 m
 Light and dark mode, keyboard shortcuts, and English, French and Arabic, including right-to-left layout.
 
 ### Smart sorting
-*Coming in the next version.*
-
 `Screenshot 47.png` could be a lecture slide, a receipt or a boarding pass. Smart sorting looks inside the file and picks the folder that fits, down to the course and the kind of file.
 
 - **Sure?** The file moves, and you can undo it.
