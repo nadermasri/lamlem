@@ -152,6 +152,7 @@ Once published, installing will look like this:
 
 ```sh
 brew tap nadermasri/lamlem
+brew trust nadermasri/lamlem
 brew install --cask lamlem
 ```
 
@@ -163,3 +164,11 @@ Until a build has an update key, it has no "Check for Updates" command.
 - Local by default: no account, no server, no analytics. Update checks download a file from GitHub, and are automatic only if you agree.
 - One third-party dependency: Sparkle 2.11.0, for updates.
 - Document contents are only read by on-device AI.
+
+## License
+
+Copyright (C) 2026 Nader Al Masri
+
+Lamlem is free software, released under the [GNU General Public License v3.0](LICENSE). You can use, study, change and share it. If you share a changed version, it has to stay open source under the same license.
+
+Updates use [Sparkle](https://sparkle-project.org). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

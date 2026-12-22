@@ -10,6 +10,7 @@ xcodebuild -project Lamlem.xcodeproj -scheme Lamlem -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath "$DERIVED" -quiet build
 rm -rf "$APP"
 ditto "$DERIVED/Build/Products/Release/Lamlem.app" "$APP"
+cp LICENSE "$APP/Contents/Resources/LICENSE.txt"
 cp THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/ThirdPartyNotices.txt"
 
 IDENTITY="${SIGN_IDENTITY:-Lamlem Local Signing}"
