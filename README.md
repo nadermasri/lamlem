@@ -57,13 +57,11 @@ See what was tidied today, undo any of the last three changes, or pause for 15 m
 ### At home on your Mac
 Light and dark mode, keyboard shortcuts, and English, French and Arabic, including right-to-left layout.
 
-## Coming in the next version
-
 ### Your own folders
 Already keep folders by semester, course and type, such as `School/Fall 2026/CS 201/Lectures`? Show Lamlem the main folder. It works out what each level means, you correct anything it got wrong, and new files go to the right place. It looks for the course code or name in the file's name and, for PDFs, in the text. If it isn't sure, the file stays and you choose.
 
 ### See before you sort
-**Sort now** becomes a gallery with a picture of every file and where it will go. Press Space to look inside one, so `Screenshot 47.png` is no longer a mystery. For any file you can choose something else: leave it, move it to another folder, or send it to the Trash.
+**Sort now** is a gallery with a picture of every file and where it will go. Press Space to look inside one, so `Screenshot 47.png` is no longer a mystery. For any file you can choose something else: leave it, move it to another folder, or send it to the Trash.
 
 ### Suggestions
 
