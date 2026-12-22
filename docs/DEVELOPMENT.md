@@ -4,7 +4,7 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 7, 9 and 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, and the menu bar. Updates and Homebrew packaging are set up, but nothing has been released.
+Steps 1 to 7, 9 and 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, and the menu bar. Version 0.1.0 is the first release, on GitHub and Homebrew. It is not notarized.
 
 The app works on folders the user picks. Previews use sample files, recreated each time.
 
@@ -163,9 +163,9 @@ Change `APP_DISPLAY_NAME` in `Config/App.xcconfig`. The bundle identifier in the
 
 ## Releasing
 
-Nothing has been released yet. Before the first release:
+Releases are ad-hoc signed until there is an Apple Developer account. Then:
 
-- Get a Developer ID certificate, then set `SIGN_IDENTITY` and `NOTARY_PROFILE`. Without them, macOS blocks the first launch on other Macs.
+- Get a Developer ID certificate and set `SIGN_IDENTITY` and `NOTARY_PROFILE`. Without them, macOS blocks the first launch on other Macs.
 
 The update key was made with `scripts/update-key.swift`. Its private half is in `~/.lamlem/sparkle_private_key`, outside this repository. Without it, installed copies cannot be updated.
 
@@ -173,7 +173,7 @@ Release files go on this repository's GitHub releases, and the cask goes in [hom
 
 For each release, raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the project and run `./release.sh`. It makes the zip, the signed appcast and the Homebrew cask in `build/release`, and prints the publishing commands. It publishes nothing.
 
-Once published, installing will look like this:
+To install:
 
 ```sh
 brew tap nadermasri/lamlem

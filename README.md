@@ -18,7 +18,7 @@ You see what a rule will do before it runs, and you can undo it after.
 
 </div>
 
-> **Lamlem is still being built and has no release yet.** It now works on folders you choose, but it is early. If you try it, start with a folder you don't mind it rearranging.
+> **This is an early version.** Start with a folder you don't mind it rearranging. The French and Arabic still need a check by native speakers.
 
 ## How it works
 
@@ -87,7 +87,7 @@ Ready-made rules, so you don't have to start from a blank page. Each pack shows 
 
 ## Install
 
-There is nothing to download yet. Once the first release is out, you will be able to install it with [Homebrew](https://brew.sh):
+With [Homebrew](https://brew.sh):
 
 ```bash
 brew tap nadermasri/lamlem
@@ -101,7 +101,15 @@ brew trust nadermasri/lamlem
 brew install --cask lamlem
 ```
 
-To try it now, open `Lamlem.xcodeproj` in Xcode and press Command-R.
+Or download the zip from the [latest release](https://github.com/nadermasri/lamlem/releases/latest) and drag Lamlem to Applications.
+
+### Opening it the first time
+
+Lamlem is not notarized by Apple yet, so macOS blocks it at first:
+
+1. Open Lamlem, and close the warning.
+2. Go to **System Settings > Privacy & Security** and scroll down.
+3. Click **Open Anyway** next to the message about Lamlem.
 
 ## FAQ
 
