@@ -1,0 +1,10 @@
+import Foundation
+
+public enum Action: Codable, Sendable, Equatable {
+    case move(to: URL)
+    case copy(to: URL)
+    /// Tokens: {name} {date} {vendor} {counter}. The extension is kept.
+    case rename(template: String)
+    case addTags([String])
+    case moveToTrash
+}

@@ -1,0 +1,46 @@
+import Foundation
+
+/// Works out what rules would do. It never changes anything on disk, so a plan is a dry run.
+public struct Planner: Sendable {
+    private let classifier: (any DocumentClassifying)?
+    private let now: Date
+    private let timeZone: TimeZone
+
+    public init(classifier: (any DocumentClassifying)? = nil, now: Date = .now, timeZone: TimeZone = .current) {
+        self.classifier = classifier
+        self.now = now
+        self.timeZone = timeZone
+    }
+
+    public func plan(folder: URL, rules: [Rule]) async throws -> [FilePlan] {
+        var reservations = Reservations()
+        var plans: [FilePlan] = []
+        for url in try FileInspector.files(in: folder) {
+            try Task.checkCancellation()
+            guard let file = FileInspector.inspect(url) else { continue }
+            plans.append(await plan(file: file, rules: rules, reservations: &reservations))
+        }
+        return plans
+    }
+
+    /// The first enabled rule that matches wins. A rule that cannot decide holds the file,
+    /// so a broader rule further down never moves it by mistake.
+    public func plan(file: FileInfo, rules: [Rule], reservations: inout Reservations) async -> FilePlan {
+        let content = FileContent(file: file, classifier: classifier)
+        let evaluator = ConditionEvaluator(file: file, content: content, now: now)
+
+        for rule in rules where rule.isEnabled {
+            do throws(HoldError) {
+                guard try await evaluator.matches(rule) else { continue }
+                var claimed = reservations
+                let builder = StepBuilder(file: file, content: content, timeZone: timeZone)
+                let steps = try await builder.steps(for: rule.actions, reservations: &claimed)
+                reservations = claimed
+                return FilePlan(file: file.url, outcome: .planned(ruleID: rule.id, steps: steps))
+            } catch {
+                return FilePlan(file: file.url, outcome: .held(ruleID: rule.id, reason: error.reason))
+            }
+        }
+        return FilePlan(file: file.url, outcome: .noMatch)
+    }
+}

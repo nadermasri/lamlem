@@ -1,0 +1,28 @@
+import Foundation
+
+public enum PlannedStep: Sendable, Equatable {
+    case move(from: URL, to: URL)
+    case copy(from: URL, to: URL)
+    case rename(from: URL, to: URL)
+    case addTags([String], to: URL)
+    case moveToTrash(URL)
+}
+
+/// Why a file matched, or might match, a rule but is being left alone.
+public enum HoldReason: Sendable, Equatable {
+    case intelligenceUnavailable
+    case unreadableDocument
+    case missingValue(token: String)
+    case invalidRule
+}
+
+public struct FilePlan: Sendable, Equatable {
+    public enum Outcome: Sendable, Equatable {
+        case noMatch
+        case planned(ruleID: UUID, steps: [PlannedStep])
+        case held(ruleID: UUID, reason: HoldReason)
+    }
+
+    public var file: URL
+    public var outcome: Outcome
+}
