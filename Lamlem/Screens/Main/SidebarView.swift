@@ -6,7 +6,7 @@ struct SidebarView: View {
     var body: some View {
         List(selection: $model.sidebarSelection) {
             Section("Watching") {
-                ForEach(model.folders) { folder in
+                ForEach(model.watchedFolders) { folder in
                     Label(folder.name, systemImage: folder.symbol)
                         .tag(SidebarItem.folder(folder.id))
                 }

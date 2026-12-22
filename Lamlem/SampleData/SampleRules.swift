@@ -1,7 +1,7 @@
 import Foundation
 import LamlemCore
 
-/// The rules a new sample workspace starts with. Fixed ids link them to the sample activity.
+/// The rules behind the sample activity, also shown in previews.
 struct SampleRules {
     let invoices: Rule
     let installers: Rule

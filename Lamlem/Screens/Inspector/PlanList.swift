@@ -1,10 +1,10 @@
 import LamlemCore
 import SwiftUI
 
-/// The files a rule matches right now and what would happen to each. Updates as the rule changes.
+/// The files some rules match right now and what would happen to each. Updates as the rules change.
 struct PlanList: View {
     let model: MainModel
-    let rule: Rule
+    let rules: [Rule]
     let folderID: String
     var onChange: ([FilePlan]) -> Void = { _ in }
 
@@ -13,15 +13,20 @@ struct PlanList: View {
 
     /// Everything that affects the result. The name does not.
     private struct Key: Equatable {
-        var rule: Rule
+        var tested: [Rule]
+        var folderID: String
         var order: [UUID]
         var others: [Bool]
         var records: Int
 
         @MainActor
-        init(_ rule: Rule, _ model: MainModel, _ folderID: String) {
-            self.rule = rule.tidied
-            self.rule.name = ""
+        init(_ tested: [Rule], _ model: MainModel, _ folderID: String) {
+            self.tested = tested.map { rule in
+                var rule = rule.tidied
+                rule.name = ""
+                return rule
+            }
+            self.folderID = folderID
             let rules = model.folders.first { $0.id == folderID }?.rules ?? []
             order = rules.map(\.id)
             others = rules.map(\.isEnabled)
@@ -44,12 +49,12 @@ struct PlanList: View {
                     .accessibilityLabel("Checking files")
             }
         }
-        .task(id: Key(rule, model, folderID)) {
+        .task(id: Key(rules, model, folderID)) {
             isChecking = true
             // Waits for a pause in typing.
             try? await Task.sleep(for: .milliseconds(250))
             guard !Task.isCancelled else { return }
-            let latest = await model.plans(for: rule, in: folderID)
+            let latest = await model.plans(for: rules, in: folderID)
             guard !Task.isCancelled else { return }
             plans = latest
             isChecking = false

@@ -73,7 +73,7 @@ struct RuleEditor: View {
     private var preview: some View {
         List {
             Section("Preview") {
-                PlanList(model: model, rule: draft.rule, folderID: editing.folderID)
+                PlanList(model: model, rules: [draft.rule], folderID: editing.folderID)
             }
         }
         .listStyle(.inset)

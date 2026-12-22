@@ -10,6 +10,7 @@ struct RuleDraft {
 
     let id: UUID
     let isEnabled: Bool
+    let pack: StarterPack?
     var name: String
     var matchMode: Rule.MatchMode
     var conditions: [Line<Condition>]
@@ -18,6 +19,7 @@ struct RuleDraft {
     init(_ rule: Rule) {
         id = rule.id
         isEnabled = rule.isEnabled
+        pack = rule.pack
         name = rule.name
         matchMode = rule.matchMode
         conditions = rule.conditions.map { Line(value: $0) }
@@ -26,7 +28,7 @@ struct RuleDraft {
 
     var rule: Rule {
         Rule(id: id, name: name, isEnabled: isEnabled, matchMode: matchMode,
-             conditions: conditions.map(\.value), actions: actions.map(\.value)).tidied
+             conditions: conditions.map(\.value), actions: actions.map(\.value), pack: pack).tidied
     }
 
     mutating func fill(from described: Rule) {

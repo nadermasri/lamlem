@@ -43,6 +43,26 @@ import SwiftUI
         .environment(\.layoutDirection, .rightToLeft)
 }
 
+#Preview("Starter packs") {
+    PacksPreview { PacksSheet(model: $0) }
+}
+
+#Preview("Welcome") {
+    PacksPreview { WelcomeView(model: $0) }
+}
+
+private struct PacksPreview<Content: View>: View {
+    @ViewBuilder let content: (MainModel) -> Content
+    @State private var model = MainModel(isPreview: true)
+
+    var body: some View {
+        Group {
+            if !model.folders.isEmpty { content(model) }
+        }
+        .task { await model.load() }
+    }
+}
+
 #Preview("Rule editor") {
     EditorPreview()
 }

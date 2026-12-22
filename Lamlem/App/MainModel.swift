@@ -32,14 +32,18 @@ final class MainModel {
     var editing: Editing?
     var dryRun: Rule?
     var deleting: Rule?
+    var isShowingPacks = false
+    var isShowingWelcome = false
     var problem: Problem?
 
     private let isPreview: Bool
     private var workspace: Workspace?
+    private var preferences: Preferences
 
     init(selection: SidebarItem = .folder("downloads"), isPreview: Bool = false) {
         sidebarSelection = selection
         self.isPreview = isPreview
+        preferences = Preferences(isPreview: isPreview)
     }
 
     // MARK: Loading
@@ -52,9 +56,11 @@ final class MainModel {
             let defaults = SampleRules(workspace: workspace)
             folders = Self.folders(in: workspace, defaults: defaults)
             loadRules(from: workspace)
+            selectWatchedFolder()
             selectedRuleID = selectedFolder?.rules.first?.id
             try await workspace.seed(defaults)
             await activity.use(workspace)
+            isShowingWelcome = !preferences.hasFinishedWelcome
         } catch {
             problem = .notReady
         }
@@ -74,7 +80,10 @@ final class MainModel {
         ]
     }
 
+    /// A new install has no rules. Previews keep the sample ones.
     private func loadRules(from workspace: Workspace) {
+        guard !isPreview else { return }
+        for index in folders.indices { folders[index].rules = [] }
         do {
             guard let saved = try workspace.store.load() else { return }
             for index in folders.indices { folders[index].rules = saved[folders[index].id] ?? [] }
@@ -90,7 +99,9 @@ final class MainModel {
         set { if selectedFolder != nil { isInspectorShown = newValue } }
     }
 
-    var isShowingSheet: Bool { editing != nil || dryRun != nil || deleting != nil }
+    var isShowingSheet: Bool {
+        editing != nil || dryRun != nil || deleting != nil || isShowingPacks || isShowingWelcome
+    }
 
     var selectedFolder: WatchedFolder? {
         guard case .folder(let id) = sidebarSelection else { return nil }
@@ -105,6 +116,33 @@ final class MainModel {
     var base: URL { workspace?.root ?? FileManager.default.homeDirectoryForCurrentUser }
 
     var canReadDocuments: Bool { workspace?.classifier != nil }
+
+    // MARK: Watched folders
+
+    var watchedFolders: [WatchedFolder] { folders.filter { isWatched($0.id) } }
+
+    func isWatched(_ folderID: String) -> Bool {
+        !preferences.unwatchedFolders.contains(folderID)
+    }
+
+    func setWatched(_ folderID: String, _ isWatched: Bool) {
+        if isWatched {
+            preferences.unwatchedFolders.remove(folderID)
+        } else {
+            preferences.unwatchedFolders.insert(folderID)
+        }
+        selectWatchedFolder()
+    }
+
+    func finishWelcome() {
+        preferences.hasFinishedWelcome = true
+    }
+
+    private func selectWatchedFolder() {
+        if case .folder(let id) = sidebarSelection, isWatched(id) { return }
+        if sidebarSelection == .activity || sidebarSelection == .undo { return }
+        sidebarSelection = watchedFolders.first.map { .folder($0.id) } ?? .activity
+    }
 
     // MARK: Editing rules
 
@@ -134,6 +172,12 @@ final class MainModel {
             }
         }
         return saved
+    }
+
+    func turnOn(_ pack: StarterPack, rules new: [Rule], in folderID: String) {
+        guard !isOn(pack, in: folderID) else { return }
+        _ = change(folderID) { $0 = StarterPack.adding(new, to: $0) }
+        if selectedRule == nil { selectedRuleID = selectedFolder?.rules.first?.id }
     }
 
     func setRule(_ id: UUID, isOn: Bool) {
@@ -186,19 +230,23 @@ final class MainModel {
 
     // MARK: Previewing
 
-    /// What a rule would do now, given the rules above it. Changes nothing.
-    func plans(for rule: Rule, in folderID: String) async -> [FilePlan] {
+    /// What rules would do now, given the folder's other rules. Changes nothing.
+    func plans(for tested: [Rule], in folderID: String) async -> [FilePlan] {
         guard let workspace, let folder = folders.first(where: { $0.id == folderID }) else { return [] }
-        var tested = rule.tidied
-        tested.isEnabled = true
-        var rules = folder.rules
-        if let index = rules.firstIndex(where: { $0.id == rule.id }) {
-            rules[index] = tested
-        } else {
-            rules.append(tested)
+        let tested = tested.map { rule in
+            var rule = rule.tidied
+            rule.isEnabled = true
+            return rule
         }
+        var rules = folder.rules
+        for rule in tested {
+            if let index = rules.firstIndex(where: { $0.id == rule.id }) { rules[index] = rule }
+        }
+        let new = tested.filter { rule in !rules.contains { $0.id == rule.id } }
+        rules = StarterPack.adding(new, to: rules)
+        let ids = Set(tested.map(\.id))
         let plans = try? await Planner(classifier: workspace.classifier).plan(folder: folder.url, rules: rules)
-        return (plans ?? []).filter { $0.ruleID == rule.id }
+        return (plans ?? []).filter { $0.ruleID.map(ids.contains) ?? false }
     }
 
     // MARK: Counts

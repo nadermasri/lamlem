@@ -20,7 +20,7 @@ struct DryRunView: View {
             }
             if let folder = model.selectedFolder {
                 List {
-                    PlanList(model: model, rule: rule, folderID: folder.id) { plans in
+                    PlanList(model: model, rules: [rule], folderID: folder.id) { plans in
                         count = plans.count { if case .planned(_, let steps) = $0.outcome { !steps.isEmpty } else { false } }
                     }
                 }

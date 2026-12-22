@@ -14,7 +14,7 @@ struct RuleListView: View {
                 } description: {
                     Text("A rule tells Lamlem where new files in this folder belong.")
                 } actions: {
-                    Button("New rule") { model.newRule() }
+                    Button("Browse starter packs") { model.isShowingPacks = true }
                         .buttonStyle(.borderedProminent)
                 }
                 .frame(maxHeight: .infinity)

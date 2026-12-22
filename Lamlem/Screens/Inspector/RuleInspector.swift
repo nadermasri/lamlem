@@ -18,7 +18,7 @@ struct RuleInspector: View {
                     }
                 }
                 Section("Preview") {
-                    PlanList(model: model, rule: rule, folderID: folder.id)
+                    PlanList(model: model, rules: [rule], folderID: folder.id)
                 }
                 HStack {
                     Button("Edit rule") { model.edit(rule) }

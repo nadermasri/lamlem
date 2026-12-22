@@ -16,10 +16,12 @@ enum SampleFiles {
         """, in: downloads)
         try pdf("Lecture 7.pdf", "CS 201 Data Structures\nLecture 7: Binary Search Trees\nOutline: insertion, deletion",
                 in: downloads)
-        for name in ["Viewer-3.0.dmg", "beach.jpg", "report.txt"] { try text(name, in: downloads) }
+        try pdf("cafe.pdf", "RECEIPT\nCorner Cafe\nDate: 2026-12-17\nTotal paid: 14.50\nThank you", in: downloads)
+        for name in ["Viewer-3.0.dmg", "beach.jpg", "report.txt", "project.zip", "birthday.mov"] { try text(name, in: downloads) }
         try text("meeting notes.txt", in: workspace.folder("Desktop"))
-        let shot = try text("Screenshot 1.png", in: workspace.folder("Screenshots"))
-        try markAsScreenshot(shot)
+        for (name, folder) in [("Screenshot 1.png", "Screenshots"), ("Screenshot 2.png", "Desktop")] {
+            try markAsScreenshot(text(name, in: workspace.folder(folder)))
+        }
     }
 
     @discardableResult

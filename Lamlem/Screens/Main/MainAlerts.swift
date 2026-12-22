@@ -19,7 +19,7 @@ struct MainAlerts: ViewModifier {
 
     private var title: LocalizedStringKey {
         switch model.problem {
-        case .rulesNotRead: "Your saved rules could not be read. The file was kept, and the starting rules are shown."
+        case .rulesNotRead: "Your saved rules could not be read. The file was kept under another name."
         case .notReady: "Lamlem could not prepare its sample files."
         case .rulesNotSaved, nil: "The change could not be saved."
         }

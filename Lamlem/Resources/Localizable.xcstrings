@@ -329,6 +329,22 @@
         }
       }
     },
+    "%lld of %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur %2$lld"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من %2$lld"
+          }
+        }
+      }
+    },
     "%lld this week": {
       "localizations": {
         "fr": {
@@ -505,6 +521,70 @@
         }
       }
     },
+    "Archives": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأرشيفات"
+          }
+        }
+      }
+    },
+    "Assignments": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devoirs"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الواجبات"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجوع"
+          }
+        }
+      }
+    },
+    "Browse starter packs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcourir les packs de départ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفح الحزم الجاهزة"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "fr": {
@@ -565,6 +645,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "جارٍ فحص الملفات"
+          }
+        }
+      }
+    },
+    "Clears out old installers and files away archives.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fait le ménage dans les vieux installateurs et range les archives."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تزيل برامج التثبيت القديمة وترتب الأرشيفات."
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
           }
         }
       }
@@ -841,6 +953,38 @@
         }
       }
     },
+    "Every change is listed. Files are never deleted, only moved to the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque modification est listée. Les fichiers ne sont jamais supprimés, seulement placés dans la corbeille."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل تغيير مسجَّل. لا تُحذف الملفات نهائيًا، بل تُنقل إلى سلة المهملات فقط."
+          }
+        }
+      }
+    },
+    "Every rule shows which files it matches before it is turned on.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque règle montre les fichiers concernés avant d’être activée."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعرض كل قاعدة الملفات التي تطابقها قبل تشغيلها."
+          }
+        }
+      }
+    },
     "Extension": {
       "localizations": {
         "fr": {
@@ -853,6 +997,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "الامتداد"
+          }
+        }
+      }
+    },
+    "Files bills and receipts by date.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Range les factures et les reçus par date."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترتب الفواتير والإيصالات حسب التاريخ."
+          }
+        }
+      }
+    },
+    "Files it matches now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers concernés maintenant"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملفات المطابقة الآن"
+          }
+        }
+      }
+    },
+    "Files stay on this Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers restent sur ce Mac"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى الملفات على هذا الـ Mac"
           }
         }
       }
@@ -905,6 +1097,38 @@
         }
       }
     },
+    "Folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجلد"
+          }
+        }
+      }
+    },
+    "For now Lamlem works on its own sample files, so macOS will not ask you anything.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour l’instant, Lamlem utilise ses propres fichiers d’exemple : macOS ne vous demandera rien."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل Lamlem حاليًا على ملفاته التجريبية، لذا لن يسألك macOS عن شيء."
+          }
+        }
+      }
+    },
     "From website": {
       "localizations": {
         "fr": {
@@ -917,6 +1141,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "من موقع"
+          }
+        }
+      }
+    },
+    "Gathers screenshots in one place.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rassemble les captures d’écran au même endroit."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجمع لقطات الشاشة في مكان واحد."
           }
         }
       }
@@ -1001,6 +1241,22 @@
         }
       }
     },
+    "Installers and archives": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installateurs et archives"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برامج التثبيت والأرشيفات"
+          }
+        }
+      }
+    },
     "Invoices": {
       "localizations": {
         "fr": {
@@ -1013,6 +1269,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "الفواتير"
+          }
+        }
+      }
+    },
+    "Invoices and receipts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Factures et reçus"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفواتير والإيصالات"
           }
         }
       }
@@ -1049,6 +1321,22 @@
         }
       }
     },
+    "Lamlem can only open the folders you give it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lamlem ne peut ouvrir que les dossiers que vous lui confiez."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يستطيع Lamlem فتح سوى المجلدات التي تتيحها له."
+          }
+        }
+      }
+    },
     "Lamlem could not prepare its sample files.": {
       "localizations": {
         "fr": {
@@ -1061,6 +1349,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "تعذر على Lamlem تجهيز ملفاته التجريبية."
+          }
+        }
+      }
+    },
+    "Lamlem has no account and no server. What is in your files is never sent anywhere.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lamlem n’a ni compte ni serveur. Le contenu de vos fichiers n’est jamais envoyé."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس في Lamlem حساب ولا خادم. لا يُرسل محتوى ملفاتك إلى أي مكان."
           }
         }
       }
@@ -1321,6 +1625,22 @@
         }
       }
     },
+    "Move, rename, copy or tag files by name, kind, age or what a PDF says.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacez, renommez, copiez ou taguez selon le nom, le type, l’âge ou le contenu d’un PDF."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقل الملفات أو أعد تسميتها أو انسخها أو أضف وسومًا حسب الاسم أو النوع أو العمر أو محتوى PDF."
+          }
+        }
+      }
+    },
     "Moved to %@": {
       "localizations": {
         "fr": {
@@ -1349,6 +1669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "نُقل إلى سلة المهملات"
+          }
+        }
+      }
+    },
+    "Moves photos and videos out of the way.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Range les photos et les vidéos à part."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنقل الصور والفيديوهات إلى مكانها."
           }
         }
       }
@@ -1397,6 +1733,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "الاسم يطابق النمط"
+          }
+        }
+      }
+    },
+    "New files find their place, by rules you choose.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouveaux fichiers trouvent leur place, selon vos règles."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجد الملفات الجديدة مكانها وفق قواعد تختارها."
           }
         }
       }
@@ -1577,6 +1929,22 @@
         }
       }
     },
+    "Not in this version yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore dans cette version"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس في هذا الإصدار بعد"
+          }
+        }
+      }
+    },
     "Nothing to undo": {
       "localizations": {
         "fr": {
@@ -1621,6 +1989,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "أقدم من"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفعّلة"
           }
         }
       }
@@ -1673,6 +2057,38 @@
         }
       }
     },
+    "Photos and videos": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos et vidéos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصور والفيديوهات"
+          }
+        }
+      }
+    },
+    "Pick starter packs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez des packs de départ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر حزمًا جاهزة"
+          }
+        }
+      }
+    },
     "Preview": {
       "localizations": {
         "fr": {
@@ -1685,6 +2101,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "معاينة"
+          }
+        }
+      }
+    },
+    "Ready-made rules. You can change or delete them later, or skip this.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des règles prêtes à l’emploi. Vous pourrez les modifier ou les supprimer, ou passer cette étape."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قواعد جاهزة. يمكنك تعديلها أو حذفها لاحقًا، أو تخطي هذه الخطوة."
+          }
+        }
+      }
+    },
+    "Receipts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reçus"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإيصالات"
           }
         }
       }
@@ -1769,6 +2217,22 @@
         }
       }
     },
+    "Research papers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Articles de recherche"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأوراق البحثية"
+          }
+        }
+      }
+    },
     "Rule": {
       "localizations": {
         "fr": {
@@ -1829,6 +2293,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "لقطات الشاشة"
+          }
+        }
+      }
+    },
+    "Select a pack to see what it does.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un pack pour voir ce qu’il fait."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر حزمة لترى ما تفعله."
           }
         }
       }
@@ -1913,6 +2393,22 @@
         }
       }
     },
+    "Skip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطٍ"
+          }
+        }
+      }
+    },
     "Smaller than": {
       "localizations": {
         "fr": {
@@ -1961,6 +2457,22 @@
         }
       }
     },
+    "Sorts lecture slides, assignments and papers.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trie les diapos de cours, les devoirs et les articles."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترتب شرائح المحاضرات والواجبات والأوراق البحثية."
+          }
+        }
+      }
+    },
     "Source link contains": {
       "localizations": {
         "fr": {
@@ -1973,6 +2485,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "رابط المصدر يحتوي على"
+          }
+        }
+      }
+    },
+    "Starter packs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packs de départ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحزم الجاهزة"
+          }
+        }
+      }
+    },
+    "Student": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étudiant"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطالب"
           }
         }
       }
@@ -2185,6 +2729,22 @@
         }
       }
     },
+    "Turn on": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل"
+          }
+        }
+      }
+    },
     "Undo": {
       "localizations": {
         "fr": {
@@ -2281,6 +2841,22 @@
         }
       }
     },
+    "Videos": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidéos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفيديوهات"
+          }
+        }
+      }
+    },
     "Watching": {
       "localizations": {
         "fr": {
@@ -2293,6 +2869,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "قيد المراقبة"
+          }
+        }
+      }
+    },
+    "Welcome to Lamlem": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue dans Lamlem"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرحبًا بك في Lamlem"
+          }
+        }
+      }
+    },
+    "Which folders should Lamlem watch?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quels dossiers Lamlem doit-il surveiller ?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما المجلدات التي يراقبها Lamlem؟"
           }
         }
       }
@@ -2329,6 +2937,70 @@
         }
       }
     },
+    "You can change this later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pourrez changer cela plus tard."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك تغيير ذلك لاحقًا."
+          }
+        }
+      }
+    },
+    "You can undo it": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez annuler"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك التراجع"
+          }
+        }
+      }
+    },
+    "You choose each folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous choisissez chaque dossier"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت تختار كل مجلد"
+          }
+        }
+      }
+    },
+    "You make the rules": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous fixez les règles"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت تضع القواعد"
+          }
+        }
+      }
+    },
     "You often download slides named “Lecture”. Keep them together?": {
       "localizations": {
         "fr": {
@@ -2345,18 +3017,34 @@
         }
       }
     },
-    "Your saved rules could not be read. The file was kept, and the starting rules are shown.": {
+    "You see it first": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos règles enregistrées sont illisibles. Le fichier a été conservé et les règles de départ sont affichées."
+            "value": "Vous voyez avant"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تعذرت قراءة قواعدك المحفوظة. احتُفظ بالملف وتظهر القواعد الأولية."
+            "value": "ترى النتيجة أولًا"
+          }
+        }
+      }
+    },
+    "Your saved rules could not be read. The file was kept under another name.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos règles enregistrées sont illisibles. Le fichier a été conservé sous un autre nom."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة قواعدك المحفوظة. احتُفظ بالملف باسم آخر."
           }
         }
       }
@@ -3089,6 +3777,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "شرائح محاضرة"
+          }
+        }
+      }
+    },
+    "macOS keeps your folders private": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS protège vos dossiers"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحمي macOS خصوصية مجلداتك"
+          }
+        }
+      }
+    },
+    "macOS will ask you to pick the folders to watch, and the folders files are moved into.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS vous demandera de choisir les dossiers à surveiller et ceux où ranger les fichiers."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيطلب منك macOS اختيار المجلدات المراقَبة والمجلدات التي تُنقل إليها الملفات."
           }
         }
       }

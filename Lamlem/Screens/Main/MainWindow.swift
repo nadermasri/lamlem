@@ -17,6 +17,8 @@ struct MainWindow: View {
                         .inspectorColumnWidth(min: 260, ideal: 300, max: 400)
                 }
                 .toolbar {
+                    Button("Starter packs", systemImage: "square.stack.3d.up") { model.isShowingPacks = true }
+                        .disabled(model.watchedFolders.isEmpty)
                     Button("New rule", systemImage: "plus") { model.newRule() }
                         .disabled(model.selectedFolder == nil)
                     Button("Show or hide inspector", systemImage: "sidebar.trailing") {
@@ -29,6 +31,8 @@ struct MainWindow: View {
         .task { await model.load() }
         .sheet(item: $model.editing) { RuleEditor(model: model, editing: $0) }
         .sheet(item: $model.dryRun) { DryRunView(model: model, rule: $0) }
+        .sheet(isPresented: $model.isShowingPacks) { PacksSheet(model: model) }
+        .sheet(isPresented: $model.isShowingWelcome) { WelcomeView(model: model) }
         .modifier(MainAlerts(model: model))
     }
 

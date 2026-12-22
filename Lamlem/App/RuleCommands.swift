@@ -10,6 +10,13 @@ struct RuleCommands: Commands {
             Button("New rule") { model.newRule() }
                 .keyboardShortcut("n")
                 .disabled(model.selectedFolder == nil || model.isShowingSheet)
+            Button("Starter packs") { model.isShowingPacks = true }
+                .keyboardShortcut("n", modifiers: [.command, .shift])
+                .disabled(model.watchedFolders.isEmpty || model.isShowingSheet)
+        }
+        CommandGroup(replacing: .help) {
+            Button("Welcome to Lamlem") { model.isShowingWelcome = true }
+                .disabled(model.isShowingSheet)
         }
         CommandMenu("Rule") {
             let rule = model.isShowingSheet ? nil : model.selectedRule
