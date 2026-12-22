@@ -13,6 +13,7 @@ struct ActivityRow: View {
                 .foregroundStyle(.secondary)
                 .frame(width: Spacing.l)
                 .accessibilityHidden(true)
+            PreviewThumbnail(url: record.currentURL)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: record.source.lastPathComponent)
                     .font(TypeStyle.body)

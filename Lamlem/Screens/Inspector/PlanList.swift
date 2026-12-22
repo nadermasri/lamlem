@@ -68,17 +68,20 @@ struct PlanRow: View {
     let base: URL
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: plan.file.lastPathComponent)
-                .lineLimit(1)
-                .truncationMode(.middle)
-            ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
-                Label(line, systemImage: "arrow.forward")
-                    .font(TypeStyle.secondary)
-                    .foregroundStyle(.secondary)
+        HStack(spacing: Spacing.s) {
+            PreviewThumbnail(url: plan.file)
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: plan.file.lastPathComponent)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                    Label(line, systemImage: "arrow.forward")
+                        .font(TypeStyle.secondary)
+                        .foregroundStyle(.secondary)
+                }
             }
+            .accessibilityElement(children: .combine)
         }
-        .accessibilityElement(children: .combine)
     }
 
     private var lines: [String] {

@@ -27,6 +27,8 @@ public struct AllowedFolders: Sendable, Equatable {
             switch action {
             case .move(let folder), .copy(let folder):
                 if !contains(folder), !missing.contains(folder) { missing.append(folder) }
+            case .file(let system):
+                if !contains(system.root), !missing.contains(system.root) { missing.append(system.root) }
             case .rename, .addTags, .moveToTrash: break
             }
         }

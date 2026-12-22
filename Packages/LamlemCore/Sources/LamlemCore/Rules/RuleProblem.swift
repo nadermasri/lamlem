@@ -66,6 +66,7 @@ private extension Action {
         switch self {
         case .rename(let template): RenameTemplate(template: template).isValid ? nil : .invalidTemplate
         case .addTags(let tags): tags.isEmpty ? .emptyAction : nil
+        case .file(let system): system.isComplete ? nil : .emptyAction
         case .move, .copy, .moveToTrash: nil
         }
     }

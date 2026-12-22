@@ -4,7 +4,7 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Version 0.1.0 is the first release, on GitHub and Homebrew. It is not notarized.
+Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Also done: a gallery for Sort now, file previews, and sorting into the user's own folder structure. Version 0.1.0 is the first release, on GitHub and Homebrew. It is not notarized.
 
 The app works on folders the user picks. Previews use sample files, recreated each time.
 
@@ -168,6 +168,22 @@ Change `APP_DISPLAY_NAME` in `Config/App.xcconfig`. The bundle identifier in the
 - Rules that read documents are not run while looking, to save power. If such a rule's name contains the suggested word, the suggestion is dropped.
 - Searches run in the background after files arrive, rules change or the app comes to the front.
 - The weekly summary is off until it is turned on, because macOS has to ask for permission. **Clean up…** opens the Sort now list, so nothing moves without a look first.
+
+## The user's own folders
+
+**My folders** adds one ordinary rule with the action `.file(FilingSystem)`, ahead of the folder's other rules.
+
+- `FilingSystem.guess` reads folder names (up to 5 levels) and marks each level as a semester or year, a course or project, a kind of file, or something else. The user can change this. One level must be a course or project.
+- `Filer` looks for the course code or name in the file name, then in the PDF text. The kind of file (exams, assignments, lectures and so on) comes from words in English, French and Arabic. On-device AI is asked only if those leave it open and there are at least 200 characters to read.
+- If the course is clear but the folder is not, the file is held and the reason is shown. If no course fits, the next rule gets its turn.
+- It never creates course folders.
+
+## Sort now and previews
+
+- `ReviewView` lists every file at once and fills in the plans one by one, since reading documents takes time. It runs exactly the plans it shows.
+- Choices made by hand are logged under one rule, "Chosen by you", and can be undone like any other change.
+- Thumbnails come from Quick Look (`ThumbnailLoader`) and are kept in memory only.
+- `FolderPicker` opens one picker at a time. In 0.1.0, extra clicks while macOS was slow to show the picker opened more of them, and each froze the app for a minute.
 
 ## Releasing
 

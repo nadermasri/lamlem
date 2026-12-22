@@ -17,15 +17,22 @@ struct FolderHeader: View {
                 }
                 Spacer()
                 Button("Sort now") { model.sorting = folder }
-                    .disabled(folder.access != .ready || !folder.rules.contains(where: \.isEnabled))
-                    .help("Shows what your rules would do with the files already here, then asks.")
+                    .disabled(folder.access != .ready)
+                    .help("Look through the files already here and choose what happens to them.")
             }
             if folder.access == .ready {
                 AccessNotice(model: model, rules: folder.rules.filter(\.isEnabled))
             } else {
                 FolderProblem(model: model, folder: folder)
             }
-            if let suggestion = model.suggestion(for: folder) {
+            if model.shouldAskAboutFiling(folder) {
+                SuggestionBanner(message: "Do you already sort files into your own folders, such as courses or projects?",
+                                 action: "Set up") {
+                    model.filing = folder
+                } dismiss: {
+                    model.stopAskingAboutFiling(folder)
+                }
+            } else if let suggestion = model.suggestion(for: folder) {
                 SuggestionBanner(message: suggestion.message) {
                     model.newRule(from: suggestion.rule(in: model.base, name: suggestion.ruleName))
                 } dismiss: {

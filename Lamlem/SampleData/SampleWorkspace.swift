@@ -57,6 +57,7 @@ extension Workspace {
             at: folder("Documents/Archive").appending(path: "todo.txt"), to: base.appending(path: "todo.txt"))
         try await sort("Downloads", [defaults.invoices, defaults.installers], daysAgo: 0)
         try SampleFiles.addWaiting(to: self)
+        try SampleFiles.addSchool(to: self)
     }
 
     private func sort(_ name: String, _ rules: [Rule], daysAgo: Double) async throws {

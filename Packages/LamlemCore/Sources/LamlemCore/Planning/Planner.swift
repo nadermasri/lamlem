@@ -5,7 +5,8 @@ public struct Planner: Sendable {
     let classifier: (any DocumentClassifying)?
     private let now: Date
     let timeZone: TimeZone
-    private let allowed: AllowedFolders
+    let allowed: AllowedFolders
+    let folders = FolderIndex()
 
     public init(classifier: (any DocumentClassifying)? = nil, now: Date = .now, timeZone: TimeZone = .current,
                 allowed: AllowedFolders = .all) {
@@ -41,11 +42,14 @@ public struct Planner: Sendable {
             do throws(HoldError) {
                 guard try await evaluator.matches(rule) else { continue }
                 var claimed = reservations
-                let builder = StepBuilder(file: file, content: content, timeZone: timeZone, allowed: allowed)
+                let builder = StepBuilder(file: file, content: content, timeZone: timeZone, allowed: allowed,
+                                          folders: folders)
                 let steps = try await builder.steps(for: rule.actions, reservations: &claimed)
                 reservations = claimed
                 return FilePlan(file: file.url, identity: identity, outcome: .planned(ruleID: rule.id, steps: steps))
             } catch {
+                // Not about any of the user's courses, so the other rules may have it.
+                if error.reason == .noPlace { continue }
                 return FilePlan(file: file.url, identity: identity, outcome: .held(ruleID: rule.id, reason: error.reason))
             }
         }

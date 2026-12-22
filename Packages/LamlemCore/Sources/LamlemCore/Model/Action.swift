@@ -7,4 +7,6 @@ public enum Action: Codable, Sendable, Equatable {
     case rename(template: String)
     case addTags([String])
     case moveToTrash
+    /// Picks the folder that fits inside the user's own folders.
+    case file(FilingSystem)
 }

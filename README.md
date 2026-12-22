@@ -43,7 +43,7 @@ Type *move PDF invoices to Documents/Invoices and rename them with the date*, an
 A file called `scan0007.pdf` says nothing about what it is. On Macs with Apple Intelligence, Lamlem can read the document and recognize invoices, receipts, bank statements, contracts, resumes, lecture slides, assignments and research papers. It all happens on your Mac. It can be wrong sometimes, which is why there is a preview.
 
 ### New files, sorted as they arrive
-Pick a folder such as Downloads and Lamlem sorts what lands there. You can close the window: it keeps working from the menu bar, and can open by itself when you log in. Files that were already there stay put, unless you click **Sort now** and agree to the list it shows.
+Pick a folder such as Downloads and Lamlem sorts what lands there. You can close the window: it keeps working from the menu bar, and can open by itself when you log in. Files that were already there stay put, unless you click **Sort now** and agree to what it shows.
 
 ### In your menu bar
 See what was tidied today, undo any of the last three changes, or pause for 15 minutes, an hour or until tomorrow. Files that arrive during a pause are sorted when it ends.
@@ -57,9 +57,15 @@ See what was tidied today, undo any of the last three changes, or pause for 15 m
 ### At home on your Mac
 Light and dark mode, keyboard shortcuts, and English, French and Arabic, including right-to-left layout.
 
-## Suggestions
+## Coming in the next version
 
-*Coming in the next version.*
+### Your own folders
+Already keep folders by semester, course and type, such as `School/Fall 2026/CS 201/Lectures`? Show Lamlem the main folder. It works out what each level means, you correct anything it got wrong, and new files go to the right place. It looks for the course code or name in the file's name and, for PDFs, in the text. If it isn't sure, the file stays and you choose.
+
+### See before you sort
+**Sort now** becomes a gallery with a picture of every file and where it will go. Press Space to look inside one, so `Screenshot 47.png` is no longer a mystery. For any file you can choose something else: leave it, move it to another folder, or send it to the Trash.
+
+### Suggestions
 
 When files pile up, Lamlem offers a rule for them: screenshots, installers older than two weeks, files that share a word in their name, or files from the same website. You see the rule and what it would do before you save it. If you dismiss a suggestion, it does not come back for that folder.
 

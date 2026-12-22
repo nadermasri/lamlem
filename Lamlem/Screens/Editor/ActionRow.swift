@@ -31,6 +31,13 @@ struct ActionRow: View {
             ListField(label: "Add tags", prompt: "Work, 2026",
                       list: Binding(get: { tags }, set: { action = .addTags($0) }))
         case .moveToTrash: Text("Move to Trash")
+        case .file(let system):
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text("File into my folders in \(Destination.path(of: system.root, in: model.base))")
+                Text("Change this with My folders in the toolbar.")
+                    .font(TypeStyle.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }

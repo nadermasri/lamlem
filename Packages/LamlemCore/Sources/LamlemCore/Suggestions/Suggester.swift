@@ -8,7 +8,11 @@ public protocol Suggester: Sendable {
 extension Suggester {
     /// Looks only at files that no rule takes care of, including rules that are turned off.
     public func suggestions(for folder: URL, rules: [Rule], base: URL, now: Date = .now) async throws -> [Suggestion] {
-        let cheap = rules.filter { !$0.conditions.contains(where: \.needsContent) }
+        let cheap = rules.filter { rule in
+            // Filing looks at nearly every file but takes only those that fit.
+            !rule.conditions.contains(where: \.needsContent)
+                && !rule.actions.contains { if case .file = $0 { true } else { false } }
+        }
         var left: [FileInfo] = []
         let urls = try FileInspector.files(in: folder)
         let names = Set(urls.map(\.lastPathComponent))

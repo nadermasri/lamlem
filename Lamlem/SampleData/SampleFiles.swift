@@ -17,12 +17,36 @@ enum SampleFiles {
         for (number, topic) in [(4, "Linked Lists"), (5, "Stacks"), (6, "Queues"), (7, "Binary Search Trees")] {
             try pdf("Lecture \(number).pdf", "CS 201 Data Structures\nLecture \(number): \(topic)", in: downloads)
         }
+        try pdf("scan0012.pdf", "Assignment 2\nMATH 218 Linear Algebra\nDue Friday", in: downloads)
+        try pdf("cs201 midterm 2024.pdf", "CS 201 Data Structures\nMidterm Exam\nAnswer all questions.", in: downloads)
+        try pdf("CS 201 stuff.pdf", "CS 201 Data Structures\nPlease keep this.", in: downloads)
+        try picture("Screenshot 3.png", in: downloads)
         try pdf("cafe.pdf", "RECEIPT\nCorner Cafe\nDate: 2026-12-17\nTotal paid: 14.50\nThank you", in: downloads)
-        for name in ["Viewer-3.0.dmg", "beach.jpg", "report.txt", "project.zip", "birthday.mov"] { try text(name, in: downloads) }
+        for name in ["Viewer-3.0.dmg", "report.txt", "project.zip", "birthday.mov"] { try text(name, in: downloads) }
         try text("meeting notes.txt", in: workspace.folder("Desktop"))
         for (name, folder) in [("Screenshot 1.png", "Screenshots"), ("Screenshot 2.png", "Desktop")] {
             try markAsScreenshot(text(name, in: workspace.folder(folder)))
         }
+    }
+
+    /// Folders like the ones a student keeps, for trying out My folders.
+    static func addSchool(to workspace: Workspace) throws {
+        for path in ["Spring 2026/CS 101/Lectures", "Fall 2026/CS 201 Data Structures/Lectures",
+                     "Fall 2026/CS 201 Data Structures/Sample exams", "Fall 2026/CS 201 Data Structures/Assignments",
+                     "Fall 2026/MATH 218 Linear Algebra/Lectures", "Fall 2026/MATH 218 Linear Algebra/Assignments"] {
+            try FileManager.default.createDirectory(at: workspace.folder("School/" + path), withIntermediateDirectories: true)
+        }
+    }
+
+    private static func picture(_ name: String, in folder: URL) throws {
+        let image = NSImage(size: NSSize(width: 320, height: 200), flipped: false) { frame in
+            NSGradient(starting: .systemTeal, ending: .systemIndigo)?.draw(in: frame, angle: 45)
+            return true
+        }
+        guard let tiff = image.tiffRepresentation,
+              let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:])
+        else { throw CocoaError(.fileWriteUnknown) }
+        try png.write(to: folder.appending(path: name))
     }
 
     @discardableResult

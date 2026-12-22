@@ -40,6 +40,8 @@ final class MainModel {
     var isShowingPacks = false
     var isShowingWelcome = false
     var sorting: WatchedFolder?
+    var filing: WatchedFolder?
+    var filingChoices: [String: [FilingGroup]] = [:]
     var removing: WatchedFolder?
     var problem: Problem?
 
@@ -165,6 +167,7 @@ final class MainModel {
             Task { await activity.refresh() }
         }
         findSuggestions()
+        loadFilingChoices()
         if sidebarSelection == nil || isSelectionGone {
             sidebarSelection = folders.first.map { .folder($0.id) }
         }
@@ -200,7 +203,7 @@ final class MainModel {
 
     var isShowingSheet: Bool {
         editing != nil || dryRun != nil || deleting != nil || isShowingPacks || isShowingWelcome
-            || sorting != nil || removing != nil
+            || sorting != nil || filing != nil || removing != nil
     }
 
     var selectedFolder: WatchedFolder? {
@@ -246,6 +249,23 @@ final class MainModel {
             selectedRuleID = rule.id
         }
         return saved
+    }
+
+    /// Goes ahead of other rules, since the user's own folders are the more exact place.
+    func saveFiling(_ rule: Rule, in folderID: String) -> Bool {
+        let saved = change(folderID) { rules in
+            if let index = rules.firstIndex(where: { $0.id == rule.id }) {
+                rules[index] = rule
+            } else {
+                rules = Self.adding([rule], to: rules)
+            }
+        }
+        if saved { selectedRuleID = rule.id }
+        return saved
+    }
+
+    private static func adding(_ new: [Rule], to rules: [Rule]) -> [Rule] {
+        new.first?.filingSystem != nil ? new + rules : StarterPack.adding(new, to: rules)
     }
 
     func turnOn(_ pack: StarterPack, rules new: [Rule], in folderID: String) {
@@ -312,6 +332,7 @@ final class MainModel {
             savedRules = all
             folders = changed
             findSuggestions()
+            loadFilingChoices()
             return true
         } catch {
             problem = .rulesNotSaved
@@ -334,7 +355,7 @@ final class MainModel {
             if let index = rules.firstIndex(where: { $0.id == rule.id }) { rules[index] = rule }
         }
         let new = tested.filter { rule in !rules.contains { $0.id == rule.id } }
-        rules = StarterPack.adding(new, to: rules)
+        rules = Self.adding(new, to: rules)
         let ids = Set(tested.map(\.id))
         let plans = try? await Planner(classifier: workspace.classifier).plan(folder: folder.url, rules: rules)
         return (plans ?? []).filter { $0.ruleID.map(ids.contains) ?? false }

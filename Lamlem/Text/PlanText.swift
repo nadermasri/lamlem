@@ -13,6 +13,14 @@ extension PlannedStep {
         case .moveToTrash: LamlemCore.Action.moveToTrash.phrase(base: base)
         }
     }
+
+    /// Only the last two folders, for places too narrow for the whole path.
+    func shortPhrase(base: URL) -> String {
+        guard case .move(_, let url) = self else { return phrase(base: base) }
+        let folder = url.deletingLastPathComponent()
+        let isDeep = Destination.path(of: folder, in: base).split(separator: "/").count > 2
+        return phrase(base: isDeep ? folder.deletingLastPathComponent().deletingLastPathComponent() : base)
+    }
 }
 
 extension HoldReason {
@@ -24,6 +32,8 @@ extension HoldReason {
             String(localized: "Left alone: Apple Intelligence is needed to read this document.")
         case .unreadableDocument: String(localized: "Left alone: this PDF could not be read.")
         case .missingValue: String(localized: "Left alone: no company name was found for {vendor}.")
+        case .needsFolder(let subject): String(localized: "Belongs to \(subject), but which folder is not clear. Choose one.")
+        case .noPlace: String(localized: "Left alone: none of your folders fits.")
         case .invalidRule: String(localized: "Left alone: the rule is not complete.")
         }
     }

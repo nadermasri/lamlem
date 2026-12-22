@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SuggestionBanner: View {
     let message: LocalizedStringKey
+    var action: LocalizedStringKey = "Create rule"
     let create: () -> Void
     let dismiss: () -> Void
 
@@ -15,7 +16,7 @@ struct SuggestionBanner: View {
                 .font(TypeStyle.body)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button("Create rule", action: create)
+            Button(action, action: create)
                 .buttonStyle(.borderedProminent)
                 .tint(Palette.suggestion)
             Button("Dismiss suggestion", systemImage: "xmark", action: dismiss)

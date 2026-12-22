@@ -5,6 +5,7 @@ struct StepBuilder {
     let content: FileContent
     let timeZone: TimeZone
     let allowed: AllowedFolders
+    let folders: FolderIndex
 
     func steps(for actions: [Action], reservations: inout Reservations) async throws(HoldError) -> [PlannedStep] {
         guard !actions.isEmpty else { throw HoldError(reason: .invalidRule) }
@@ -18,6 +19,13 @@ struct StepBuilder {
         for action in actions {
             switch action {
             case .move(let folder):
+                let target = try destination(in: folder, for: current, reservations: &reservations)
+                if target != current {
+                    steps.append(.move(from: current, to: target))
+                    current = target
+                }
+            case .file(let system):
+                let folder = try await place(in: system)
                 let target = try destination(in: folder, for: current, reservations: &reservations)
                 if target != current {
                     steps.append(.move(from: current, to: target))
@@ -41,6 +49,25 @@ struct StepBuilder {
             }
         }
         return steps
+    }
+
+    private func place(in system: FilingSystem) async throws(HoldError) -> URL {
+        guard system.isComplete else { throw HoldError(reason: .invalidRule) }
+        guard allowed.contains(system.root) else { throw HoldError(reason: .folderNotAllowed(system.root)) }
+        let filer = Filer(system: system, tree: await folders.tree(of: system.root))
+        let name = file.baseName
+        let text = file.kind == .pdf ? (try? await content.text()) ?? "" : ""
+        var place = filer.place(name: name, text: text, type: nil)
+        // Asking the model is slow, so only when the name and title leave it open.
+        // With only a line or two to read, its answer would be a guess.
+        if case .unsure = place, text.count >= 200, let insight = try? await content.insight() {
+            place = filer.place(name: name, text: text, type: insight.type)
+        }
+        switch place {
+        case .folder(let url): return url
+        case .unsure(let subject): throw HoldError(reason: .needsFolder(subject: subject))
+        case .none: throw HoldError(reason: .noPlace)
+        }
     }
 
     /// Adds " 2", " 3" and so on until the name is free. Existing files are never replaced.

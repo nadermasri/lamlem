@@ -85,7 +85,8 @@ extension MainModel {
     /// Carries out exactly the plans that were shown. Files that changed since are skipped.
     func sort(_ plans: [FilePlan], in folderID: String) async {
         guard let workspace, let folder = readyFolder(folderID), allowsAll(plans) else { return }
-        await run(plans, rules: folder.rules, in: workspace)
+        let byHand = Rule.byHand(name: String(localized: "Chosen by you"))
+        await run(plans, rules: folder.rules + [byHand], in: workspace)
         findSuggestions()
     }
 
@@ -98,11 +99,11 @@ extension MainModel {
         await activity.refresh()
     }
 
-    private func planner(in workspace: Workspace) -> Planner {
+    func planner(in workspace: Workspace) -> Planner {
         Planner(classifier: workspace.classifier, allowed: library?.allowed ?? .all)
     }
 
-    private func readyFolder(_ id: String) -> WatchedFolder? {
+    func readyFolder(_ id: String) -> WatchedFolder? {
         folders.first { $0.id == id && $0.access == .ready }
     }
 

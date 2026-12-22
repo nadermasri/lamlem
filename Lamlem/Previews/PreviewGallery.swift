@@ -47,6 +47,14 @@ import SwiftUI
     PacksPreview { PacksSheet(model: $0) }
 }
 
+#Preview("Gallery") {
+    PacksPreview { ReviewView(model: $0, folder: $0.folders[0]) }
+}
+
+#Preview("My folders") {
+    PacksPreview { FilingSetup(model: $0, folder: $0.folders[0]) }
+}
+
 #Preview("Menu bar") {
     PacksPreview { MenuBarView(model: $0) }
 }

@@ -12,6 +12,12 @@ extension ActionRecord {
         }
     }
 
+    /// Where the file is now, as far as the log knows.
+    var currentURL: URL {
+        if case .undone(let restoration) = status { return restoration.url ?? source }
+        return destination ?? source
+    }
+
     var summary: LocalizedStringKey {
         switch operation {
         case .move: "Moved to \(folderName)"

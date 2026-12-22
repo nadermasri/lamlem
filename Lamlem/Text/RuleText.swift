@@ -58,6 +58,7 @@ extension LamlemCore.Action {
         case .rename(let template): String(localized: "rename to \("\u{2066}\(template)\u{2069}")")
         case .addTags(let tags): String(localized: "tag with \(tags.joined(separator: ", "))")
         case .moveToTrash: String(localized: "move to the Trash")
+        case .file(let system): String(localized: "file into the right folder in \(Destination.path(of: system.root, in: base))")
         }
     }
 
@@ -68,6 +69,7 @@ extension LamlemCore.Action {
         case .rename: "pencil"
         case .addTags: "tag"
         case .moveToTrash: "trash"
+        case .file: "folder.badge.gearshape"
         }
     }
 }

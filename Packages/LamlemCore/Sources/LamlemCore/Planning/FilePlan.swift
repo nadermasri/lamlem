@@ -16,6 +16,10 @@ public enum HoldReason: Sendable, Equatable {
     case unreadableDocument
     case missingValue(token: String)
     case invalidRule
+    /// The file belongs to this course, but not clearly to one of its folders.
+    case needsFolder(subject: String)
+    /// None of the user's own folders fits.
+    case noPlace
 }
 
 public struct FilePlan: Sendable, Equatable {
