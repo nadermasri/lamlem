@@ -37,6 +37,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
+    func showMainWindow() {
+        shouldShowWindow = true
+        showWindowIfNeeded()
+        NSApp.activate()
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 
     /// macOS does not reopen a window that was closed before the app last quit.

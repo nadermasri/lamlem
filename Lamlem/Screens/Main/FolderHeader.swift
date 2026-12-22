@@ -25,8 +25,12 @@ struct FolderHeader: View {
             } else {
                 FolderProblem(model: model, folder: folder)
             }
-            if let suggestion = folder.suggestion {
-                SuggestionBanner(message: suggestion.message) { model.newRule(from: suggestion.rule) }
+            if let suggestion = model.suggestion(for: folder) {
+                SuggestionBanner(message: suggestion.message) {
+                    model.newRule(from: suggestion.rule(in: model.base, name: suggestion.ruleName))
+                } dismiss: {
+                    model.dismiss(suggestion, in: folder)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

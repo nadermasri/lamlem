@@ -6,11 +6,16 @@ struct LamlemApp: App {
     @State private var model: MainModel
     @State private var updater = Updater()
     @State private var loginItem = LoginItem()
+    @State private var notifications: SummaryNotifications
 
     /// Loads here rather than in a window, since at login there is none.
     init() {
         let model = MainModel(mode: Self.mode)
         _model = State(initialValue: model)
+        // Set up before launching ends, so a click on a notification that opens the app is not lost.
+        let notifications = SummaryNotifications()
+        _notifications = State(initialValue: notifications)
+        model.notifications = notifications
         Task { await model.load() }
     }
 
@@ -34,12 +39,12 @@ struct LamlemApp: App {
             UpdateCommands(updater: updater)
         }
         Settings {
-            SettingsView(model: model, loginItem: loginItem)
+            SettingsView(model: model, loginItem: loginItem, notifications: notifications)
         }
         MenuBarExtra {
             MenuBarView(model: model)
         } label: {
-            MenuBarIcon(model: model, delegate: delegate)
+            MenuBarIcon(model: model, delegate: delegate, notifications: notifications)
         }
         .menuBarExtraStyle(.window)
     }

@@ -7,6 +7,7 @@ extension MainModel {
         activity.filesArrived()
         await sort(files, in: folderID, ageRules: nil)
         saveWaiting()
+        findSuggestions()
     }
 
     /// Tries again with new files held back by a pause, their age or a destination that was not allowed.
@@ -85,6 +86,7 @@ extension MainModel {
     func sort(_ plans: [FilePlan], in folderID: String) async {
         guard let workspace, let folder = readyFolder(folderID), allowsAll(plans) else { return }
         await run(plans, rules: folder.rules, in: workspace)
+        findSuggestions()
     }
 
     private func run(_ plans: [FilePlan], rules: [Rule], in workspace: Workspace) async {

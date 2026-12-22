@@ -4,7 +4,7 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 7, 9 and 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, and the menu bar. Version 0.1.0 is the first release, on GitHub and Homebrew. It is not notarized.
+Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Version 0.1.0 is the first release, on GitHub and Homebrew. It is not notarized.
 
 The app works on folders the user picks. Previews use sample files, recreated each time.
 
@@ -160,6 +160,14 @@ Change `APP_DISPLAY_NAME` in `Config/App.xcconfig`. The bundle identifier in the
 - Name patterns that would run practically forever are stopped, and the file is left alone.
 - macOS download warnings (quarantine) stay on files that are moved or copied.
 - Without an Apple Developer ID, `build.sh` has to turn off library validation so Sparkle can load. Developer ID builds keep it on.
+
+## Suggestions
+
+`PatternSuggester` counts what the files without a rule have in common. It needs 5 screenshots, 3 installers older than 14 days, 4 files sharing a word, or 5 files from one website. Another suggester can replace it through the `Suggester` protocol, which passes names, dates and download addresses but no file contents.
+
+- Rules that read documents are not run while looking, to save power. If such a rule's name contains the suggested word, the suggestion is dropped.
+- Searches run in the background after files arrive, rules change or the app comes to the front.
+- The weekly summary is off until it is turned on, because macOS has to ask for permission. **Clean up…** opens the Sort now list, so nothing moves without a look first.
 
 ## Releasing
 

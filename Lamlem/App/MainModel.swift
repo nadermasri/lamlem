@@ -27,6 +27,7 @@ final class MainModel {
     }
 
     let activity = ActivityModel()
+    var notifications: SummaryNotifications?
     private(set) var folders: [WatchedFolder] = []
     var sidebarSelection: SidebarItem? {
         didSet { selectedRuleID = selectedFolder?.rules.first?.id }
@@ -56,7 +57,11 @@ final class MainModel {
     private(set) var isLoading = false
     var pauseTimer: Task<Void, Never>?
     private var savedRules: [String: [Rule]] = [:]
-    private var preferences: Preferences
+    var preferences: Preferences
+    var suggestions: [String: [Suggestion]] = [:]
+    var suggestionSearch: Task<Void, Never>?
+    /// A folder to clean up, asked for before loading was done.
+    var folderToCleanUp: String?
 
     init(selection: SidebarItem? = nil, mode: Mode = .preview) {
         sidebarSelection = selection
@@ -93,8 +98,9 @@ final class MainModel {
             await activity.use(workspace)
             foldersChanged()
             setPause(until: preferences.pausedUntil)
-            if mode != .preview { checkAgesHourly() }
+            if mode != .preview { checkHourly() }
             isShowingWelcome = !preferences.hasFinishedWelcome
+            if let folderToCleanUp { cleanUp(folderToCleanUp) }
         } catch {
             problem = .notReady
         }
@@ -111,9 +117,10 @@ final class MainModel {
     }
 
     /// Rules such as "older than 14 days" need another look as files age. Rare and flexible, to save power.
-    private func checkAgesHourly() {
+    private func checkHourly() {
         ageTimer = Task { [weak self] in
             while !Task.isCancelled {
+                await self?.summarizeIfDue()
                 try? await Task.sleep(for: .seconds(3600), tolerance: .seconds(300), clock: .continuous)
                 self?.sortWaiting()
             }
@@ -157,6 +164,7 @@ final class MainModel {
             }
             Task { await activity.refresh() }
         }
+        findSuggestions()
         if sidebarSelection == nil || isSelectionGone {
             sidebarSelection = folders.first.map { .folder($0.id) }
         }
@@ -236,9 +244,6 @@ final class MainModel {
         }
         if saved {
             selectedRuleID = rule.id
-            if let index = folders.firstIndex(where: { $0.suggestion?.rule.id == rule.id }) {
-                folders[index].suggestion = nil
-            }
         }
         return saved
     }
@@ -306,6 +311,7 @@ final class MainModel {
             try workspace.store.save(all)
             savedRules = all
             folders = changed
+            findSuggestions()
             return true
         } catch {
             problem = .rulesNotSaved

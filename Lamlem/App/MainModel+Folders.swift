@@ -71,6 +71,7 @@ extension MainModel {
         attempt {
             try library?.forget(id)
             deleteRules(in: id.uuidString)
+            preferences.dismissedSuggestions[id.uuidString] = nil
             foldersChanged()
         }
     }

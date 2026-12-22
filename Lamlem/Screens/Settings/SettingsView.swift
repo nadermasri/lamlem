@@ -5,11 +5,13 @@ import SwiftUI
 struct SettingsView: View {
     let model: MainModel
     let loginItem: LoginItem
+    let notifications: SummaryNotifications
 
     var body: some View {
         let entries = model.library?.entries ?? []
         Form {
             LoginSection(loginItem: loginItem)
+            SummarySection(model: model, notifications: notifications)
             section("Folders Lamlem watches", entries.filter(\.grant.isWatched),
                     empty: "None yet. Add one from the main window.")
             section("Folders files are moved into", entries.filter { !$0.grant.isWatched },

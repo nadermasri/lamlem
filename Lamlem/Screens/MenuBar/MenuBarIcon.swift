@@ -4,12 +4,19 @@ import SwiftUI
 struct MenuBarIcon: View {
     let model: MainModel
     let delegate: AppDelegate
+    let notifications: SummaryNotifications
 
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         Image(systemName: model.isPaused ? "pause.circle" : "tray.and.arrow.down")
             .accessibilityLabel(Text(verbatim: AppInfo.displayName))
-            .onAppear { delegate.useMainWindow { openWindow(id: MainWindow.id) } }
+            .onAppear {
+                delegate.useMainWindow { openWindow(id: MainWindow.id) }
+                notifications.onOpen = { folderID in
+                    delegate.showMainWindow()
+                    if let folderID { model.cleanUp(folderID) }
+                }
+            }
     }
 }

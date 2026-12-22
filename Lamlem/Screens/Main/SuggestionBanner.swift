@@ -3,6 +3,7 @@ import SwiftUI
 struct SuggestionBanner: View {
     let message: LocalizedStringKey
     let create: () -> Void
+    let dismiss: () -> Void
 
     var body: some View {
         HStack(spacing: Spacing.s) {
@@ -17,6 +18,10 @@ struct SuggestionBanner: View {
             Button("Create rule", action: create)
                 .buttonStyle(.borderedProminent)
                 .tint(Palette.suggestion)
+            Button("Dismiss suggestion", systemImage: "xmark", action: dismiss)
+                .labelStyle(.iconOnly)
+                .buttonStyle(.borderless)
+                .help("Lamlem won’t suggest this again for this folder.")
         }
         .padding(Spacing.s)
         .background(Palette.suggestionFill, in: RoundedRectangle(cornerRadius: Radius.medium))

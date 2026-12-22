@@ -57,6 +57,16 @@ See what was tidied today, undo any of the last three changes, or pause for 15 m
 ### At home on your Mac
 Light and dark mode, keyboard shortcuts, and English, French and Arabic, including right-to-left layout.
 
+## Suggestions
+
+*Coming in the next version.*
+
+When files pile up, Lamlem offers a rule for them: screenshots, installers older than two weeks, files that share a word in their name, or files from the same website. You see the rule and what it would do before you save it. If you dismiss a suggestion, it does not come back for that folder.
+
+Suggestions only look at file names, dates and download addresses, and all of it stays on your Mac.
+
+You can also turn on a **weekly summary** in Settings: a notification on Mondays with what was sorted and what is ready to clean up.
+
 ## Starter packs
 
 Ready-made rules, so you don't have to start from a blank page. Each pack shows exactly what it will do before you turn it on.

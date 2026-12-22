@@ -14,8 +14,9 @@ enum SampleFiles {
         try pdf("scan0007.pdf", """
         INVOICE No. 0043\nNorthwind Traders Ltd\nDate: 2026-12-18\nAmount due: 420.00\nPlease pay within 30 days.
         """, in: downloads)
-        try pdf("Lecture 7.pdf", "CS 201 Data Structures\nLecture 7: Binary Search Trees\nOutline: insertion, deletion",
-                in: downloads)
+        for (number, topic) in [(4, "Linked Lists"), (5, "Stacks"), (6, "Queues"), (7, "Binary Search Trees")] {
+            try pdf("Lecture \(number).pdf", "CS 201 Data Structures\nLecture \(number): \(topic)", in: downloads)
+        }
         try pdf("cafe.pdf", "RECEIPT\nCorner Cafe\nDate: 2026-12-17\nTotal paid: 14.50\nThank you", in: downloads)
         for name in ["Viewer-3.0.dmg", "beach.jpg", "report.txt", "project.zip", "birthday.mov"] { try text(name, in: downloads) }
         try text("meeting notes.txt", in: workspace.folder("Desktop"))

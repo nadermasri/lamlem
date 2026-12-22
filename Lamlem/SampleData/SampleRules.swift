@@ -7,7 +7,6 @@ struct SampleRules {
     let installers: Rule
     let photos: Rule
     let oldFiles: Rule
-    let lectures: Rule
 
     init(workspace: Workspace) {
         func id(_ number: Int) -> UUID { UUID(uuidString: "00000000-0000-4000-8000-00000000000\(number)")! }
@@ -25,8 +24,5 @@ struct SampleRules {
             id: id(4), name: String(localized: "Tidy old files"),
             conditions: [.olderThan(days: 30, since: .added)],
             actions: [.move(to: workspace.folder("Documents/Archive"))])
-        lectures = Rule(
-            name: String(localized: "Lectures"), conditions: [.nameContains("Lecture")],
-            actions: [.move(to: workspace.folder("Documents/Lectures"))])
     }
 }

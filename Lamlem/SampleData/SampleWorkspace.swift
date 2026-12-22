@@ -41,9 +41,7 @@ extension Workspace {
         [
             WatchedFolder(
                 id: "downloads", name: String(localized: "Downloads"), symbol: "arrow.down.circle",
-                url: folder("Downloads"), rules: [defaults.invoices, defaults.installers, defaults.photos],
-                suggestion: .init(message: "You often download slides named “Lecture”. Keep them together?",
-                                  rule: defaults.lectures)),
+                url: folder("Downloads"), rules: [defaults.invoices, defaults.installers, defaults.photos]),
             WatchedFolder(id: "desktop", name: String(localized: "Desktop"), symbol: "menubar.dock.rectangle",
                           url: folder("Desktop"), rules: [defaults.oldFiles]),
             WatchedFolder(id: "screenshots", name: String(localized: "Screenshots"), symbol: "camera.viewfinder",
