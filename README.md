@@ -1,10 +1,8 @@
-# Tuck
+# Lamlem
 
-<img src="Design/logo.png" width="128" alt="Tuck logo">
+<img src="Design/logo.png" width="128" alt="Lamlem logo">
 
-Tuck your files away.
-
-A Mac app that organizes folders such as Downloads, Desktop and Screenshots using simple rules. "Tuck" is a working name.
+A Mac app that organizes folders such as Downloads, Desktop and Screenshots using simple rules.
 
 ## Status
 
@@ -17,13 +15,13 @@ Steps 1 to 3 of 12 done: the main window with sample data, the rule engine with 
 
 ## Build and run
 
-Open `Tuck.xcodeproj` in Xcode, choose the Tuck scheme and press Command-R.
+Open `Lamlem.xcodeproj` in Xcode, choose the Lamlem scheme and press Command-R.
 
 From Terminal:
 
 ```sh
-xcodebuild -project Tuck.xcodeproj -scheme Tuck -destination 'platform=macOS' -derivedDataPath build build
-open build/Build/Products/Debug/Tuck.app
+xcodebuild -project Lamlem.xcodeproj -scheme Lamlem -destination 'platform=macOS' -derivedDataPath build build
+open build/Build/Products/Debug/Lamlem.app
 ```
 
 ## Layout
@@ -31,23 +29,23 @@ open build/Build/Products/Debug/Tuck.app
 | Path | Contents |
 |---|---|
 | `Config/` | Display name and bundle identifier |
-| `Packages/TuckCore/` | Rule engine (`TuckCore`) and on-device AI (`TuckIntelligence`) |
-| `Tools/`, `Design/` | Icon source script and logo |
-| `Tuck/App/` | App entry point and window state |
-| `Tuck/DesignSystem/` | Spacing, radius, color, type and motion tokens |
-| `Tuck/Resources/` | Asset catalog and String Catalog (English, French, Arabic) |
-| `Tuck/SampleData/` | Placeholder folders and rules |
-| `Tuck/Screens/` | Main window and inspector |
-| `Tuck/Previews/` | Preview gallery |
+| `Packages/LamlemCore/` | Rule engine (`LamlemCore`) and on-device AI (`LamlemIntelligence`) |
+| `Design/` | Logo, the source for the app icon sizes |
+| `Lamlem/App/` | App entry point and window state |
+| `Lamlem/DesignSystem/` | Spacing, radius, color, type and motion tokens |
+| `Lamlem/Resources/` | Asset catalog and String Catalog (English, French, Arabic) |
+| `Lamlem/SampleData/` | Placeholder folders and rules |
+| `Lamlem/Screens/` | Main window and inspector |
+| `Lamlem/Previews/` | Preview gallery |
 
 ## Previewing the design
 
-Open `Tuck/Previews/PreviewGallery.swift` in Xcode and show the canvas (Option-Command-Return). It has light, dark, Arabic, French and empty-folder previews.
+Open `Lamlem/Previews/PreviewGallery.swift` in Xcode and show the canvas (Option-Command-Return). It has light, dark, Arabic, French and empty-folder previews.
 
 To run the built app in Arabic, right to left:
 
 ```sh
-open -n build/Build/Products/Debug/Tuck.app --args -AppleLanguages "(ar)" -AppleTextDirection YES -NSForceRightToLeftWritingDirection YES
+open -n build/Build/Products/Debug/Lamlem.app --args -AppleLanguages "(ar)" -AppleTextDirection YES -NSForceRightToLeftWritingDirection YES
 ```
 
 The French and Arabic strings need review by a native speaker before release.
@@ -55,7 +53,7 @@ The French and Arabic strings need review by a native speaker before release.
 ## Tests
 
 ```sh
-cd Packages/TuckCore && swift test
+cd Packages/LamlemCore && swift test
 ```
 
 Tests only use temporary folders. The tests that call Apple's model are skipped on Macs without Apple Intelligence.
@@ -83,7 +81,7 @@ A rule can ask what a PDF is (invoice, receipt, bank statement, contract, resume
 To try it on a new temporary folder:
 
 ```sh
-cd Packages/TuckCore && swift run watch-demo
+cd Packages/LamlemCore && swift run watch-demo
 ```
 
 - A file is reported after its size and date have not changed for 5 seconds.
