@@ -1,19 +1,28 @@
+import LamlemCore
 import SwiftUI
 
 struct RuleInspector: View {
-    let rule: SampleRule?
+    let model: MainModel
 
     var body: some View {
-        if let rule {
+        if let rule = model.selectedRule, let folder = model.selectedFolder {
             Form {
-                Section("If a file matches") {
-                    ForEach(rule.conditions) { StepRow(step: $0) }
+                Section(rule.matchMode == .all ? "If all of these are true" : "If any of these is true") {
+                    ForEach(Array(rule.conditions.enumerated()), id: \.offset) { _, condition in
+                        Label(condition.phrase.startingUppercase, systemImage: condition.symbol)
+                    }
                 }
                 Section("Then") {
-                    ForEach(rule.actions) { StepRow(step: $0) }
+                    ForEach(Array(rule.actions.enumerated()), id: \.offset) { _, action in
+                        Label(action.phrase(base: model.base).startingUppercase, systemImage: action.symbol)
+                    }
                 }
                 Section("Preview") {
-                    MatchList(matches: rule.matches)
+                    PlanList(model: model, rule: rule, folderID: folder.id)
+                }
+                HStack {
+                    Button("Edit rule") { model.edit(rule) }
+                    Button("Dry run") { model.dryRun = rule }
                 }
             }
             .formStyle(.grouped)

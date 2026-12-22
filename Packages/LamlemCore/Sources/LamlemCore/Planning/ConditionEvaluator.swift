@@ -33,8 +33,10 @@ struct ConditionEvaluator {
         case .nameContains(let text):
             return file.baseName.localizedStandardContains(text)
         case .nameMatches(let pattern):
-            guard let regex = try? Regex(pattern) else { throw HoldError(reason: .invalidRule) }
-            return file.baseName.contains(regex.ignoresCase())
+            guard let matches = try? NamePattern(pattern)?.matches(file.baseName) else {
+                throw HoldError(reason: .invalidRule)
+            }
+            return matches
         case .olderThan(let days, let field):
             return age(field) > Double(days)
         case .newerThan(let days, let field):

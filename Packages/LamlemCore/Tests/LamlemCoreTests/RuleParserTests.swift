@@ -91,5 +91,8 @@ private func folder(_ path: String) -> URL { Destination.url(for: path, in: home
         let records = await setup.log.records
         #expect(Array(ActivityCounts.filesByRule(in: records, since: .distantPast).values) == [2])
         #expect(ActivityCounts.filesByRule(in: records, since: .distantFuture).isEmpty)
+        let folder = try #require(records.first).source.deletingLastPathComponent()
+        #expect(ActivityCounts.files(from: folder, in: records, since: .distantPast) == 2)
+        #expect(ActivityCounts.files(from: setup.docs, in: records, since: .distantPast) == 0)
     }
 }

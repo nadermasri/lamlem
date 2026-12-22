@@ -55,7 +55,7 @@ private extension Condition {
         case .nameContains(let text), .sourceDomain(let text), .sourceURLContains(let text),
              .pdfTextContains(let text): text.isEmpty ? .emptyCondition : nil
         case .nameMatches(let pattern):
-            pattern.isEmpty ? .emptyCondition : (try? Regex(pattern)) == nil ? .invalidPattern : nil
+            pattern.isEmpty ? .emptyCondition : NamePattern(pattern) == nil ? .invalidPattern : nil
         case .kind, .olderThan, .newerThan, .largerThan, .smallerThan, .isScreenshot, .documentType: nil
         }
     }

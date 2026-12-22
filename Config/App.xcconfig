@@ -1,5 +1,12 @@
 // The name shown to people.
 APP_DISPLAY_NAME = Lamlem
 
-// Placeholder identifier. Replace with one from a domain you own before shipping.
-PRODUCT_BUNDLE_IDENTIFIER = com.example.lamlem
+// Cannot change after the first release: updates, saved rules and folder access depend on it.
+PRODUCT_BUNDLE_IDENTIFIER = app.lamlem.mac
+
+// Public half of the update signing key. Filled in by scripts/update-key.swift.
+// While it is empty the app has no updater.
+UPDATE_PUBLIC_KEY =
+
+// The empty $() keeps the slashes from starting a comment.
+UPDATE_FEED_URL = https:/$()/github.com/nadermasri/lamlem/releases/latest/download/appcast.xml

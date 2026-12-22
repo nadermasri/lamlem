@@ -35,7 +35,6 @@ struct ActivityView: View {
             }
         }
         .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: model.records)
-        .task { await model.load() }
     }
 
     private func canUndo(_ run: ActivityRun) -> Bool {

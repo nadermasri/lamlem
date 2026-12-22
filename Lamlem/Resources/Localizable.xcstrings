@@ -1,22 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%@ becomes %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ devient %2$@"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يصبح %1$@ باسم %2$@"
-          }
-        }
-      }
-    },
     "%lld changes": {
       "localizations": {
         "en": {
@@ -263,6 +247,88 @@
         }
       }
     },
+    "%lld files would change. Nothing has been changed.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file would change. Nothing has been changed."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files would change. Nothing has been changed."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier serait modifié. Rien n’a été changé."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers seraient modifiés. Rien n’a été changé."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لن يتغير أي ملف. لم يتغير شيء."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتغير ملف واحد. لم يتغير شيء بعد."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتغير ملفان. لم يتغير شيء بعد."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ستتغير %lld ملفات. لم يتغير شيء بعد."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتغير %lld ملفًا. لم يتغير شيء بعد."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سيتغير %lld ملف. لم يتغير شيء بعد."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld this week": {
       "localizations": {
         "fr": {
@@ -311,6 +377,198 @@
         }
       }
     },
+    "Add action": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une action"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إجراء"
+          }
+        }
+      }
+    },
+    "Add at least one action.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez au moins une action."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف إجراءً واحدًا على الأقل."
+          }
+        }
+      }
+    },
+    "Add at least one condition.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez au moins une condition."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف شرطًا واحدًا على الأقل."
+          }
+        }
+      }
+    },
+    "Add condition": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une condition"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة شرط"
+          }
+        }
+      }
+    },
+    "Add tags": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des tags"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة وسوم"
+          }
+        }
+      }
+    },
+    "All conditions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les conditions"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الشروط"
+          }
+        }
+      }
+    },
+    "Already in place": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà en place"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في مكانه بالفعل"
+          }
+        }
+      }
+    },
+    "Any condition": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au moins une condition"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أي شرط"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les mises à jour…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن تحديثات…"
+          }
+        }
+      }
+    },
+    "Check for updates automatically": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les mises à jour automatiquement"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن التحديثات تلقائيًا"
+          }
+        }
+      }
+    },
+    "Checking files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification des fichiers"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ فحص الملفات"
+          }
+        }
+      }
+    },
     "Copied to %@": {
       "localizations": {
         "fr": {
@@ -327,6 +585,22 @@
         }
       }
     },
+    "Copy to folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier vers un dossier"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ إلى مجلد"
+          }
+        }
+      }
+    },
     "Create rule": {
       "localizations": {
         "fr": {
@@ -339,6 +613,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "إنشاء قاعدة"
+          }
+        }
+      }
+    },
+    "Date to use": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date à utiliser"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ المستخدم"
+          }
+        }
+      }
+    },
+    "Delete rule": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer la règle"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف القاعدة"
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer « %@ » ?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف «%@»؟"
+          }
+        }
+      }
+    },
+    "Describe it": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décrivez-la"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صِفها"
           }
         }
       }
@@ -375,6 +713,54 @@
         }
       }
     },
+    "Document type": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type de document"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع المستند"
+          }
+        }
+      }
+    },
+    "Document type, read by Apple Intelligence": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type de document, lu par Apple Intelligence"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع المستند، بقراءة Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        }
+      }
+    },
     "Downloads": {
       "localizations": {
         "fr": {
@@ -387,6 +773,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "التنزيلات"
+          }
+        }
+      }
+    },
+    "Dry run": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai à blanc"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجربة دون تنفيذ"
+          }
+        }
+      }
+    },
+    "Dry run of “%@”": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai à blanc de « %@ »"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجربة «%@» دون تنفيذ"
+          }
+        }
+      }
+    },
+    "Edit rule": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier la règle"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل القاعدة"
           }
         }
       }
@@ -407,18 +841,114 @@
         }
       }
     },
-    "Extension is dmg or pkg": {
+    "Extension": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’extension est dmg ou pkg"
+            "value": "Extension"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الامتداد dmg أو pkg"
+            "value": "الامتداد"
+          }
+        }
+      }
+    },
+    "Fill in": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplir"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعبئة"
+          }
+        }
+      }
+    },
+    "Fill in every action.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complétez chaque action."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل كل الإجراءات."
+          }
+        }
+      }
+    },
+    "Fill in every condition.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complétez chaque condition."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل كل الشروط."
+          }
+        }
+      }
+    },
+    "From website": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis le site"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من موقع"
+          }
+        }
+      }
+    },
+    "Give the rule a name.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donnez un nom à la règle."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعطِ القاعدة اسمًا."
+          }
+        }
+      }
+    },
+    "If %@, %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si %1$@ : %2$@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا كان %1$@: %2$@."
           }
         }
       }
@@ -439,6 +969,38 @@
         }
       }
     },
+    "If all of these are true": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tout ceci est vrai"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا تحقق كل ما يلي"
+          }
+        }
+      }
+    },
+    "If any of these is true": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si au moins un est vrai"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا تحقق أي مما يلي"
+          }
+        }
+      }
+    },
     "Invoices": {
       "localizations": {
         "fr": {
@@ -455,34 +1017,50 @@
         }
       }
     },
-    "Kind is PDF": {
+    "Is a screenshot": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le type est PDF"
+            "value": "Est une capture d’écran"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "النوع هو PDF"
+            "value": "لقطة شاشة"
           }
         }
       }
     },
-    "Kind is image": {
+    "Kind": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le type est une image"
+            "value": "Type"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "النوع صورة"
+            "value": "النوع"
+          }
+        }
+      }
+    },
+    "Lamlem could not prepare its sample files.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lamlem n’a pas pu préparer ses fichiers d’exemple."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على Lamlem تجهيز ملفاته التجريبية."
           }
         }
       }
@@ -503,6 +1081,102 @@
         }
       }
     },
+    "Larger than": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus grand que"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكبر من"
+          }
+        }
+      }
+    },
+    "Lectures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحاضرات"
+          }
+        }
+      }
+    },
+    "Left alone: Apple Intelligence is needed to read this document.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissé en place : Apple Intelligence est nécessaire pour lire ce document."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُرك كما هو: قراءة هذا المستند تحتاج إلى Apple Intelligence."
+          }
+        }
+      }
+    },
+    "Left alone: no company name was found for {vendor}.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissé en place : aucun nom d’entreprise trouvé pour {vendor}."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُرك كما هو: لم يُعثر على اسم شركة من أجل {vendor}."
+          }
+        }
+      }
+    },
+    "Left alone: the rule is not complete.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissé en place : la règle est incomplète."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُرك كما هو: القاعدة غير مكتملة."
+          }
+        }
+      }
+    },
+    "Left alone: this PDF could not be read.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissé en place : ce PDF est illisible."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُرك كما هو: تعذرت قراءة ملف PDF هذا."
+          }
+        }
+      }
+    },
     "Library": {
       "localizations": {
         "fr": {
@@ -519,50 +1193,66 @@
         }
       }
     },
-    "Move to Archive": {
+    "MB": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déplacer vers Archives"
+            "value": "Mo"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نقل إلى الأرشيف"
+            "value": "م.ب"
           }
         }
       }
     },
-    "Move to Invoices": {
+    "Match": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déplacer vers Factures"
+            "value": "Correspondance"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نقل إلى الفواتير"
+            "value": "المطابقة"
           }
         }
       }
     },
-    "Move to Pictures": {
+    "Move PDF invoices to Documents/Invoices": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déplacer vers Images"
+            "value": "Move PDF invoices to Documents/Invoices"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نقل إلى مجلد الصور"
+            "value": "Move PDF invoices to Documents/Invoices"
+          }
+        }
+      }
+    },
+    "Move down": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendre"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل لأسفل"
           }
         }
       }
@@ -579,6 +1269,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "نقل إلى سلة المهملات"
+          }
+        }
+      }
+    },
+    "Move to Trash has to be the last action.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille doit être la dernière action."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب أن يكون النقل إلى سلة المهملات آخر إجراء."
+          }
+        }
+      }
+    },
+    "Move to folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer vers un dossier"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل إلى مجلد"
+          }
+        }
+      }
+    },
+    "Move up": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monter"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل لأعلى"
           }
         }
       }
@@ -615,82 +1353,50 @@
         }
       }
     },
-    "Moves PDFs with “invoice” in the name to Invoices": {
+    "Name": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déplace vers Factures les PDF dont le nom contient « invoice »"
+            "value": "Nom"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ينقل ملفات PDF التي يحتوي اسمها على «invoice» إلى الفواتير"
+            "value": "الاسم"
           }
         }
       }
     },
-    "Moves disk images older than 14 days to the Trash": {
+    "Name contains": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Place dans la corbeille les images disque de plus de 14 jours"
+            "value": "Le nom contient"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ينقل صور الأقراص الأقدم من 14 يومًا إلى سلة المهملات"
+            "value": "الاسم يحتوي على"
           }
         }
       }
     },
-    "Moves files older than 30 days to Archive": {
+    "Name matches pattern": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Déplace vers Archives les fichiers de plus de 30 jours"
+            "value": "Le nom suit le modèle"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ينقل الملفات الأقدم من 30 يومًا إلى الأرشيف"
-          }
-        }
-      }
-    },
-    "Moves images to Pictures": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Déplace les images vers Images"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ينقل الصور إلى مجلد الصور"
-          }
-        }
-      }
-    },
-    "Name contains “invoice”": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le nom contient « invoice »"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاسم يحتوي على «invoice»"
+            "value": "الاسم يطابق النمط"
           }
         }
       }
@@ -707,6 +1413,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "قاعدة جديدة"
+          }
+        }
+      }
+    },
+    "Newer than": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus récent que"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحدث من"
           }
         }
       }
@@ -887,34 +1609,50 @@
         }
       }
     },
-    "Older than 14 days": {
+    "Older than": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus de 14 jours"
+            "value": "Plus ancien que"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أقدم من 14 يومًا"
+            "value": "أقدم من"
           }
         }
       }
     },
-    "Older than 30 days": {
+    "PDF": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus de 30 jours"
+            "value": "PDF"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أقدم من 30 يومًا"
+            "value": "PDF"
+          }
+        }
+      }
+    },
+    "PDF text contains": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le texte du PDF contient"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص PDF يحتوي على"
           }
         }
       }
@@ -951,18 +1689,66 @@
         }
       }
     },
-    "Rename to {date} {vendor}": {
+    "Redo": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renommer en {date} {vendor}"
+            "value": "Rétablir"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إعادة التسمية إلى ⁦{date} {vendor}⁩"
+            "value": "إعادة"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renommer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة تسمية"
+          }
+        }
+      }
+    },
+    "Rename to": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renommer en"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التسمية إلى"
           }
         }
       }
@@ -983,6 +1769,22 @@
         }
       }
     },
+    "Rule": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règle"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القاعدة"
+          }
+        }
+      }
+    },
     "Sample files. Undo works on them, not on your own files.": {
       "localizations": {
         "fr": {
@@ -995,6 +1797,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ملفات تجريبية. يعمل التراجع عليها وليس على ملفاتك."
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
           }
         }
       }
@@ -1047,6 +1865,70 @@
         }
       }
     },
+    "Since added": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis l’ajout"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منذ الإضافة"
+          }
+        }
+      }
+    },
+    "Since created": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis la création"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منذ الإنشاء"
+          }
+        }
+      }
+    },
+    "Since last changed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis la modification"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منذ آخر تغيير"
+          }
+        }
+      }
+    },
+    "Smaller than": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus petit que"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصغر من"
+          }
+        }
+      }
+    },
     "Some changes could not be undone. Activity shows why.": {
       "localizations": {
         "fr": {
@@ -1079,6 +1961,22 @@
         }
       }
     },
+    "Source link contains": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le lien source contient"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط المصدر يحتوي على"
+          }
+        }
+      }
+    },
     "Tagged %@": {
       "localizations": {
         "fr": {
@@ -1091,6 +1989,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "أُضيف الوسم %@"
+          }
+        }
+      }
+    },
+    "That was not understood. Try naming a kind of file and a folder, or add them below.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phrase non comprise. Indiquez un type de fichier et un dossier, ou ajoutez-les ci-dessous."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تُفهم الجملة. اذكر نوع ملف ومجلدًا، أو أضفهما أدناه."
           }
         }
       }
@@ -1123,6 +2037,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "تعذر استخدام سجل النشاط، لذلك لم يتغير شيء."
+          }
+        }
+      }
+    },
+    "The change could not be saved.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La modification n’a pas pu être enregistrée."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر حفظ التغيير."
+          }
+        }
+      }
+    },
+    "The name pattern is not a valid regular expression.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle de nom n’est pas une expression régulière valide."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمط الاسم ليس تعبيرًا نمطيًا صالحًا."
+          }
+        }
+      }
+    },
+    "The new name can use {name}, {date}, {vendor} and {counter}.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nouveau nom peut utiliser {name}, {date}, {vendor} et {counter}."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن للاسم الجديد استخدام {name} و{date} و{vendor} و{counter}."
+          }
+        }
+      }
+    },
+    "The rule is removed. Files it already sorted stay where they are.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La règle est supprimée. Les fichiers déjà rangés restent en place."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحذف القاعدة، وتبقى الملفات التي رتبتها في مكانها."
           }
         }
       }
@@ -1319,6 +2297,22 @@
         }
       }
     },
+    "Works in English for now. Check the result before saving.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonctionne en anglais pour l’instant. Vérifiez le résultat avant d’enregistrer."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل بالإنجليزية حاليًا. راجع النتيجة قبل الحفظ."
+          }
+        }
+      }
+    },
     "Yesterday": {
       "localizations": {
         "fr": {
@@ -1347,6 +2341,1058 @@
           "stringUnit": {
             "state": "translated",
             "value": "كثيرًا ما تنزّل شرائح باسم «Lecture». هل تريد جمعها معًا؟"
+          }
+        }
+      }
+    },
+    "Your saved rules could not be read. The file was kept, and the starting rules are shown.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos règles enregistrées sont illisibles. Le fichier a été conservé et les règles de départ sont affichées."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت قراءة قواعدك المحفوظة. احتُفظ بالملف وتظهر القواعد الأولية."
+          }
+        }
+      }
+    },
+    "archive": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "archive"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرشيف"
+          }
+        }
+      }
+    },
+    "assignment": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "devoir"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واجب"
+          }
+        }
+      }
+    },
+    "audio": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "audio"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوت"
+          }
+        }
+      }
+    },
+    "bank statement": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "relevé bancaire"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كشف حساب"
+          }
+        }
+      }
+    },
+    "contract": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contrat"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عقد"
+          }
+        }
+      }
+    },
+    "copy to %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "copier vers %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ إلى %@"
+          }
+        }
+      }
+    },
+    "days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jours"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام"
+          }
+        }
+      }
+    },
+    "image": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "image"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة"
+          }
+        }
+      }
+    },
+    "installer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "installateur"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برنامج تثبيت"
+          }
+        }
+      }
+    },
+    "invoice": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "facture"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فاتورة"
+          }
+        }
+      }
+    },
+    "it came from %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il vient de %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصدر %@"
+          }
+        }
+      }
+    },
+    "it is a screenshot": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "c’est une capture d’écran"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملف لقطة شاشة"
+          }
+        }
+      }
+    },
+    "it is larger than %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il dépasse %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحجم أكبر من %@"
+          }
+        }
+      }
+    },
+    "it is smaller than %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il fait moins de %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحجم أصغر من %@"
+          }
+        }
+      }
+    },
+    "it was added in the last %lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was added in the last day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was added in the last %lld days"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été ajouté au cours du dernier jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été ajouté au cours des %lld derniers jours"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف خلال آخر %lld أيام"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف خلال آخر يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف خلال آخر يومين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف خلال آخر %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف خلال آخر %lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف خلال آخر %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "it was added more than %lld days ago": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was added more than %lld day ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was added more than %lld days ago"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été ajouté il y a plus de %lld jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été ajouté il y a plus de %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف قبل أكثر من %lld أيام"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف قبل أكثر من يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف قبل أكثر من يومين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف قبل أكثر من %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف قبل أكثر من %lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُضيف قبل أكثر من %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "it was changed in the last %lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was changed in the last day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was changed in the last %lld days"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été modifié au cours du dernier jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été modifié au cours des %lld derniers jours"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر خلال آخر %lld أيام"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر خلال آخر يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر خلال آخر يومين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر خلال آخر %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر خلال آخر %lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر خلال آخر %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "it was changed more than %lld days ago": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was changed more than %lld day ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was changed more than %lld days ago"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été modifié il y a plus de %lld jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été modifié il y a plus de %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر قبل أكثر من %lld أيام"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر قبل أكثر من يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر قبل أكثر من يومين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر قبل أكثر من %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر قبل أكثر من %lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تغيّر قبل أكثر من %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "it was created in the last %lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was created in the last day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was created in the last %lld days"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été créé au cours du dernier jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été créé au cours des %lld derniers jours"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ خلال آخر %lld أيام"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ خلال آخر يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ خلال آخر يومين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ خلال آخر %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ خلال آخر %lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ خلال آخر %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "it was created more than %lld days ago": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was created more than %lld day ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "it was created more than %lld days ago"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été créé il y a plus de %lld jour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "il a été créé il y a plus de %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ قبل أكثر من %lld أيام"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ قبل أكثر من يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ قبل أكثر من يومين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ قبل أكثر من %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ قبل أكثر من %lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "أُنشئ قبل أكثر من %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lecture slides": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diapos de cours"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شرائح محاضرة"
+          }
+        }
+      }
+    },
+    "move to %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "déplacer vers %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل إلى %@"
+          }
+        }
+      }
+    },
+    "move to the Trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "placer dans la corbeille"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل إلى سلة المهملات"
+          }
+        }
+      }
+    },
+    "other": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "autre"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخرى"
+          }
+        }
+      }
+    },
+    "presentation": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "présentation"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض تقديمي"
+          }
+        }
+      }
+    },
+    "receipt": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reçu"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيصال"
+          }
+        }
+      }
+    },
+    "rename to %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "renommer en %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التسمية إلى %@"
+          }
+        }
+      }
+    },
+    "research paper": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "article de recherche"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورقة بحثية"
+          }
+        }
+      }
+    },
+    "resume": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CV"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيرة ذاتية"
+          }
+        }
+      }
+    },
+    "spreadsheet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "feuille de calcul"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول بيانات"
+          }
+        }
+      }
+    },
+    "tag with %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ajouter le tag %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة الوسم %@"
+          }
+        }
+      }
+    },
+    "text document": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "document texte"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستند نصي"
+          }
+        }
+      }
+    },
+    "the PDF text contains “%@”": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le texte du PDF contient « %@ »"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص PDF يحتوي على «%@»"
+          }
+        }
+      }
+    },
+    "the document type is %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le type de document est %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع المستند %@"
+          }
+        }
+      }
+    },
+    "the extension is %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’extension est %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الامتداد %@"
+          }
+        }
+      }
+    },
+    "the kind is %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le type est %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوع %@"
+          }
+        }
+      }
+    },
+    "the name contains “%@”": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le nom contient « %@ »"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم يحتوي على «%@»"
+          }
+        }
+      }
+    },
+    "the name matches %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le nom suit le modèle %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم يطابق %@"
+          }
+        }
+      }
+    },
+    "the source link contains “%@”": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le lien source contient « %@ »"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط المصدر يحتوي على «%@»"
+          }
+        }
+      }
+    },
+    "video": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vidéo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فيديو"
           }
         }
       }

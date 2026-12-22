@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct FolderHeader: View {
-    let folder: SampleFolder
+    let model: MainModel
+    let folder: WatchedFolder
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
@@ -9,12 +10,12 @@ struct FolderHeader: View {
                 Text(folder.name)
                     .font(TypeStyle.title)
                     .accessibilityAddTraits(.isHeader)
-                Text("\(folder.filesToday) files tucked away today")
+                Text("\(model.filesToday(in: folder)) files tucked away today")
                     .font(TypeStyle.secondary)
                     .foregroundStyle(.secondary)
             }
             if let suggestion = folder.suggestion {
-                SuggestionBanner(message: suggestion)
+                SuggestionBanner(message: suggestion.message) { model.newRule(from: suggestion.rule) }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

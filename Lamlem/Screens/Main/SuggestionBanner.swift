@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SuggestionBanner: View {
     let message: LocalizedStringKey
+    let create: () -> Void
 
     var body: some View {
         HStack(spacing: Spacing.s) {
@@ -13,7 +14,7 @@ struct SuggestionBanner: View {
                 .font(TypeStyle.body)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button("Create rule") {}
+            Button("Create rule", action: create)
                 .buttonStyle(.borderedProminent)
                 .tint(Palette.suggestion)
         }

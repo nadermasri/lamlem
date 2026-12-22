@@ -6,7 +6,9 @@ A Mac app that organizes folders such as Downloads, Desktop and Screenshots usin
 
 ## Status
 
-Steps 1 to 5 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, and undo with an Activity screen. Folders and rules in the window are still sample data. Activity and Undo run the real engine on throwaway files in the app's own temporary folder, recreated at each launch.
+Steps 1 to 6 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, and the rule editor. Updates and Homebrew packaging are set up, but nothing has been released.
+
+The app works on sample files in its own container, recreated at each launch. Rules you make are kept. Your own folders come with folder access in Step 10.
 
 ## Requirements
 
@@ -28,14 +30,15 @@ open build/Build/Products/Debug/Lamlem.app
 
 | Path | Contents |
 |---|---|
-| `Config/` | Display name and bundle identifier |
+| `Config/` | Display name, bundle identifier, update settings and entitlements |
 | `Packages/LamlemCore/` | Rule engine (`LamlemCore`) and on-device AI (`LamlemIntelligence`) |
 | `Design/` | Logo, the source for the app icon sizes |
-| `Lamlem/App/` | App entry point and window state |
+| `Lamlem/App/` | App entry point, menus, window state and updater |
 | `Lamlem/DesignSystem/` | Spacing, radius, color, type and motion tokens |
 | `Lamlem/Resources/` | Asset catalog and String Catalog (English, French, Arabic) |
-| `Lamlem/SampleData/` | Placeholder folders and rules |
-| `Lamlem/Screens/` | Main window and inspector |
+| `Lamlem/SampleData/` | Sample files, folders and starting rules |
+| `Lamlem/Screens/` | Main window, inspector, rule editor and Activity |
+| `Lamlem/Text/` | Rules, plans and activity in plain language |
 | `Lamlem/Previews/` | Preview gallery |
 
 ## Previewing the design
@@ -76,6 +79,15 @@ A rule can ask what a PDF is (invoice, receipt, bank statement, contract, resume
 - Existing files are never replaced: a number is added to the new name.
 - Folders, links and hidden files are ignored.
 
+## Editing rules
+
+- Command-N makes a rule. Double-click a rule, or press Command-E, to edit it. Command-D is a dry run.
+- Drag rules to reorder them, or use Option-Command-Up and Down.
+- The preview shows the files a rule would act on now. Files taken by a rule higher in the list are not shown.
+- "Describe it" fills in the editor from a short English sentence. It looks for keywords and does not use AI.
+- Folders are typed as paths inside the sample files for now. A folder picker comes with folder access.
+- Rules are saved in one JSON file in the app's container. If it cannot be read, it is kept under another name.
+
 ## Watching folders
 
 To try it on a new temporary folder:
@@ -114,11 +126,40 @@ Each change is written to a log (one JSON object per line) before it happens, an
 
 ## Renaming
 
-Change `APP_DISPLAY_NAME` in `Config/App.xcconfig`. Replace the placeholder bundle identifier in the same file before shipping.
+Change `APP_DISPLAY_NAME` in `Config/App.xcconfig`. The bundle identifier in the same file must not change after the first release.
+
+## Security
+
+- The app runs in the App Sandbox with the hardened runtime. It can only reach files the user picks, plus its own container.
+- The app itself has no network access. In builds made by `build.sh`, only Sparkle's separate downloader goes online, in its own sandbox with no access to files outside it.
+- The update feed and each update must be signed with a key that never enters this repository. Changed feeds are refused.
+- Text taken from documents is cleaned before it is used in a file name.
+- Name patterns that would run practically forever are stopped, and the file is left alone.
+- macOS download warnings (quarantine) stay on files that are moved or copied.
+- Without an Apple Developer ID, `build.sh` has to turn off library validation so Sparkle can load. Developer ID builds keep it on.
+
+## Releasing
+
+Not done yet. Before the first release:
+
+1. Run `swift scripts/update-key.swift create` once. Back up `~/.lamlem/sparkle_private_key`: without it, installed copies cannot be updated. Commit the change to `Config/App.xcconfig`.
+2. Choose where release files live. Updates and Homebrew both need public downloads, so a private repository will not work for them.
+3. For a build that opens normally on other Macs, get a Developer ID certificate, then set `SIGN_IDENTITY` and `NOTARY_PROFILE`.
+
+For each release, raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the project and run `./release.sh`. It makes the zip, the signed appcast and the Homebrew cask in `build/release`, and prints the publishing commands. It publishes nothing.
+
+Once published, installing will look like this:
+
+```sh
+brew tap nadermasri/lamlem
+brew install --cask lamlem
+```
+
+Until a build has an update key, it has no "Check for Updates" command.
 
 ## Principles
 
 - Never permanently delete a file.
-- Local by default: no account, no server, no analytics.
-- No third-party dependencies.
+- Local by default: no account, no server, no analytics. Update checks download a file from GitHub, and are automatic only if you agree.
+- One third-party dependency: Sparkle 2.11.0, for updates.
 - Document contents are only read by on-device AI.

@@ -14,3 +14,6 @@ xcuserdata/
 *.mobileprovision
 *.provisionprofile
 *.p8
+
+# Update signing key
+sparkle_private_key*

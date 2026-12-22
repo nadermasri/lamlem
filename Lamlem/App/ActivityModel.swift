@@ -12,9 +12,11 @@ final class ActivityModel {
     private(set) var records: [ActionRecord] = []
     private(set) var problems: [UUID: UndoProblem] = [:]
     private(set) var isBusy = false
+    /// Goes up whenever files may have moved.
+    private(set) var revision = 0
     var notice: Notice?
 
-    private var workspace: DemoWorkspace?
+    private var workspace: Workspace?
 
     /// Can be undone now, or once a later change to the same file is undone.
     var reversible: [ActionRecord] {
@@ -27,18 +29,17 @@ final class ActivityModel {
         ActivityTimeline.days(from: undoableOnly ? reversible : records)
     }
 
-    func load() async {
-        do {
-            if workspace == nil {
-                guard !isBusy else { return }
-                isBusy = true
-                defer { isBusy = false }
-                workspace = try await DemoWorkspace.make()
-            }
-            await refresh()
-        } catch {
-            notice = .logUnavailable
-        }
+    func filesByRule(since date: Date) -> [UUID: Int] {
+        ActivityCounts.filesByRule(in: records, since: date)
+    }
+
+    func files(from folder: URL, since date: Date) -> Int {
+        ActivityCounts.files(from: folder, in: records, since: date)
+    }
+
+    func use(_ workspace: Workspace) async {
+        self.workspace = workspace
+        await refresh()
     }
 
     func undo(change id: UUID) async {
@@ -72,5 +73,6 @@ final class ActivityModel {
         let reasons = await workspace.undoer.problems()
         records = latest
         problems = reasons
+        revision += 1
     }
 }

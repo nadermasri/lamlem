@@ -1,19 +1,36 @@
 import Foundation
 
+/// Counts files, not changes: renaming and moving one file in a run counts once.
 public enum ActivityCounts {
-    /// Files each rule has sorted since a date. Several changes to one file in one run count once.
+    private struct File: Hashable {
+        var run: UUID
+        var path: String
+    }
+
     public static func filesByRule(in records: [ActionRecord], since date: Date) -> [UUID: Int] {
-        struct File: Hashable { var run: UUID, path: String }
-        var origins: [File: String] = [:]
-        var files: [UUID: Set<File>] = [:]
-        for record in records where record.date >= date && record.status == .done {
+        origins(in: records, since: date)
+            .reduce(into: [UUID: Set<File>]()) { $0[$1.rule, default: []].insert($1.file) }
+            .mapValues(\.count)
+    }
+
+    /// Includes files sorted by rules that have since been deleted.
+    public static func files(from folder: URL, in records: [ActionRecord], since date: Date) -> Int {
+        let path = folder.standardizedFileURL.path
+        return Set(origins(in: records, since: date).map(\.file).filter {
+            URL(fileURLWithPath: $0.path).deletingLastPathComponent().standardizedFileURL.path == path
+        }).count
+    }
+
+    /// Follows each file back to where it was when its run started.
+    private static func origins(in records: [ActionRecord], since date: Date) -> [(rule: UUID, file: File)] {
+        var known: [File: String] = [:]
+        return records.filter { $0.date >= date && $0.status == .done }.map { record in
             let source = File(run: record.runID, path: record.source.path)
-            let origin = origins[source] ?? source.path
+            let origin = known[source] ?? source.path
             if record.operation != .copy, let destination = record.destination {
-                origins[File(run: record.runID, path: destination.path)] = origin
+                known[File(run: record.runID, path: destination.path)] = origin
             }
-            files[record.ruleID, default: []].insert(File(run: record.runID, path: origin))
+            return (record.ruleID, File(run: record.runID, path: origin))
         }
-        return files.mapValues(\.count)
     }
 }

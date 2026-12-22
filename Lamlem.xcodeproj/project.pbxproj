@@ -4,6 +4,11 @@
 	classes = {};
 	objectVersion = 77;
 	objects = {
+		A10000000000000000000025 /* Sparkle */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/sparkle-project/Sparkle"; requirement = {kind = exactVersion; version = 2.11.0; }; };
+		A10000000000000000000026 /* Sparkle */ = {isa = XCSwiftPackageProductDependency; package = A10000000000000000000025; productName = Sparkle; };
+		A10000000000000000000027 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000026; };
+		A10000000000000000000023 /* LamlemIntelligence */ = {isa = XCSwiftPackageProductDependency; productName = LamlemIntelligence; };
+		A10000000000000000000024 /* LamlemIntelligence in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000023; };
 		A10000000000000000000020 = {isa = XCLocalSwiftPackageReference; relativePath = Packages/LamlemCore; };
 		A10000000000000000000021 /* LamlemCore */ = {isa = XCSwiftPackageProductDependency; productName = LamlemCore; };
 		A10000000000000000000022 /* LamlemCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000021; };
@@ -14,7 +19,7 @@
 		A10000000000000000000005 /* Products */ = {isa = PBXGroup; children = (A10000000000000000000001); name = Products; sourceTree = "<group>"; };
 		A10000000000000000000006 = {isa = PBXGroup; children = (A10000000000000000000003, A10000000000000000000004, A10000000000000000000005); sourceTree = "<group>"; };
 		A10000000000000000000007 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		A10000000000000000000008 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000022); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000008 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000022, A10000000000000000000024, A10000000000000000000027); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000009 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A1000000000000000000000A /* Lamlem */ = {
 			isa = PBXNativeTarget;
@@ -24,7 +29,7 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (A10000000000000000000003);
 			name = Lamlem;
-			packageProductDependencies = (A10000000000000000000021);
+			packageProductDependencies = (A10000000000000000000021, A10000000000000000000023, A10000000000000000000026);
 			productName = Lamlem;
 			productReference = A10000000000000000000001;
 			productType = "com.apple.product-type.application";
@@ -37,7 +42,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (en, Base, fr, ar);
 			mainGroup = A10000000000000000000006;
-			packageReferences = (A10000000000000000000020);
+			packageReferences = (A10000000000000000000020, A10000000000000000000025);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000005;
 			projectDirPath = "";
@@ -49,15 +54,15 @@
 		A10000000000000000000012 /* Debug */ = {isa = XCBuildConfiguration; baseConfigurationReference = A10000000000000000000002; buildSettings = {
 			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 			ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+			CODE_SIGN_ENTITLEMENTS = Config/Lamlem.entitlements;
 			CODE_SIGN_IDENTITY = "-";
 			CODE_SIGN_STYLE = Automatic;
 			COMBINE_HIDPI_IMAGES = YES;
 			CURRENT_PROJECT_VERSION = 1;
-			ENABLE_APP_SANDBOX = YES;
 			ENABLE_HARDENED_RUNTIME = YES;
 			ENABLE_PREVIEWS = YES;
-			ENABLE_USER_SELECTED_FILES = readwrite;
 			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_FILE = Config/Info.plist;
 			INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
@@ -68,15 +73,15 @@
 		A10000000000000000000013 /* Release */ = {isa = XCBuildConfiguration; baseConfigurationReference = A10000000000000000000002; buildSettings = {
 			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 			ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+			CODE_SIGN_ENTITLEMENTS = Config/Lamlem.entitlements;
 			CODE_SIGN_IDENTITY = "-";
 			CODE_SIGN_STYLE = Automatic;
 			COMBINE_HIDPI_IMAGES = YES;
 			CURRENT_PROJECT_VERSION = 1;
-			ENABLE_APP_SANDBOX = YES;
 			ENABLE_HARDENED_RUNTIME = YES;
 			ENABLE_PREVIEWS = YES;
-			ENABLE_USER_SELECTED_FILES = readwrite;
 			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_FILE = Config/Info.plist;
 			INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");

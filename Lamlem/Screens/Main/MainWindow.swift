@@ -1,8 +1,8 @@
+import LamlemCore
 import SwiftUI
 
 struct MainWindow: View {
     @Bindable var model: MainModel
-    let activity: ActivityModel
 
     var body: some View {
         NavigationSplitView {
@@ -13,12 +13,11 @@ struct MainWindow: View {
                 .frame(minWidth: 400)
                 .navigationTitle(Text(verbatim: AppInfo.displayName))
                 .inspector(isPresented: $model.isInspectorVisible) {
-                    RuleInspector(rule: model.selectedRule)
+                    RuleInspector(model: model)
                         .inspectorColumnWidth(min: 260, ideal: 300, max: 400)
                 }
                 .toolbar {
-                    Button("New rule", systemImage: "plus") {}
-                        .keyboardShortcut("n")
+                    Button("New rule", systemImage: "plus") { model.newRule() }
                         .disabled(model.selectedFolder == nil)
                     Button("Show or hide inspector", systemImage: "sidebar.trailing") {
                         model.isInspectorShown.toggle()
@@ -27,6 +26,10 @@ struct MainWindow: View {
                 }
         }
         .frame(minWidth: 900, minHeight: 520)
+        .task { await model.load() }
+        .sheet(item: $model.editing) { RuleEditor(model: model, editing: $0) }
+        .sheet(item: $model.dryRun) { DryRunView(model: model, rule: $0) }
+        .modifier(MainAlerts(model: model))
     }
 
     @ViewBuilder
@@ -35,7 +38,7 @@ struct MainWindow: View {
             RuleListView(model: model, folder: folder)
         } else {
             let undoableOnly = model.sidebarSelection == .undo
-            ActivityView(model: activity, undoableOnly: undoableOnly)
+            ActivityView(model: model.activity, undoableOnly: undoableOnly)
                 .id(undoableOnly)
         }
     }

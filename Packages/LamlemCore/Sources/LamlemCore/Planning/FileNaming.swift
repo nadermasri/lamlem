@@ -4,8 +4,12 @@ enum FileNaming {
     /// Leaves room for a numeric suffix and an extension within the 255 byte limit.
     private static let maxBytes = 200
 
+    /// Invisible characters that reorder text, which can make a name read as something it is not.
+    private static let directionOverrides = CharacterSet(charactersIn: "\u{202A}"..."\u{202E}")
+        .union(CharacterSet(charactersIn: "\u{2066}"..."\u{2069}"))
+
     static func sanitize(_ name: String) -> String {
-        var clean = String(name.unicodeScalars.map { scalar in
+        var clean = String(name.unicodeScalars.filter { !directionOverrides.contains($0) }.map { scalar in
             scalar == "/" || scalar == ":" || CharacterSet.controlCharacters.contains(scalar) && scalar.value < 0x2000
                 ? "-" : Character(scalar)
         })
