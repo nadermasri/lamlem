@@ -1,0 +1,5 @@
+// The product name is a working title. Change these two lines to rename the app.
+APP_DISPLAY_NAME = Tuck
+
+// Placeholder identifier. Replace with one from a domain you own before shipping.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.tuck
