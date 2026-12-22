@@ -26,6 +26,7 @@ public struct Planner: Sendable {
     /// The first enabled rule that matches wins. A rule that cannot decide holds the file,
     /// so a broader rule further down never moves it by mistake.
     public func plan(file: FileInfo, rules: [Rule], reservations: inout Reservations) async -> FilePlan {
+        let identity = FileIdentity.of(file.url)
         let content = FileContent(file: file, classifier: classifier)
         let evaluator = ConditionEvaluator(file: file, content: content, now: now)
 
@@ -36,11 +37,11 @@ public struct Planner: Sendable {
                 let builder = StepBuilder(file: file, content: content, timeZone: timeZone)
                 let steps = try await builder.steps(for: rule.actions, reservations: &claimed)
                 reservations = claimed
-                return FilePlan(file: file.url, outcome: .planned(ruleID: rule.id, steps: steps))
+                return FilePlan(file: file.url, identity: identity, outcome: .planned(ruleID: rule.id, steps: steps))
             } catch {
-                return FilePlan(file: file.url, outcome: .held(ruleID: rule.id, reason: error.reason))
+                return FilePlan(file: file.url, identity: identity, outcome: .held(ruleID: rule.id, reason: error.reason))
             }
         }
-        return FilePlan(file: file.url, outcome: .noMatch)
+        return FilePlan(file: file.url, identity: identity, outcome: .noMatch)
     }
 }

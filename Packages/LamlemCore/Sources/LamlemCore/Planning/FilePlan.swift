@@ -24,5 +24,7 @@ public struct FilePlan: Sendable, Equatable {
     }
 
     public var file: URL
+    /// The file as it was when planned, so a later change is noticed before acting.
+    public var identity: FileIdentity?
     public var outcome: Outcome
 }

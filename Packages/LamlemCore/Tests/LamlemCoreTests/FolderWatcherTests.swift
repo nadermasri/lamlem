@@ -27,7 +27,7 @@ private func settle() async throws {
     try await Task.sleep(for: .seconds(2))
 }
 
-@Suite(.serialized) struct FolderWatcherTests {
+@Suite struct FolderWatcherTests {
     @Test func reportsOnlyNewFilesOnce() async throws {
         let temp = try TempFolder()
         let old = try temp.file("old.txt")

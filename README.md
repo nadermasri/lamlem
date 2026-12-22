@@ -6,7 +6,7 @@ A Mac app that organizes folders such as Downloads, Desktop and Screenshots usin
 
 ## Status
 
-Steps 1 to 3 of 12 done: the main window with sample data, the rule engine with on-device PDF understanding, and folder watching. The engine is not connected to the app yet. It reads and plans, and never changes a file.
+Steps 1 to 4 of 12 done: the main window with sample data, the rule engine with on-device PDF understanding, folder watching, and safe actions with a log. The engine is not connected to the app yet, so the app itself does not touch files.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ The French and Arabic strings need review by a native speaker before release.
 cd Packages/LamlemCore && swift test
 ```
 
-Tests only use temporary folders. The tests that call Apple's model are skipped on Macs without Apple Intelligence.
+Tests only use temporary folders. One test sends its own small file to the real Trash and takes it back out. The tests that call Apple's model are skipped on Macs without Apple Intelligence.
 
 ## Understanding PDFs
 
@@ -90,6 +90,18 @@ cd Packages/LamlemCore && swift run watch-demo
 - Files already in the folder when watching starts are not reported. This includes files that arrived while the app was closed.
 - A download that stalls under its final name for more than 5 seconds would look finished.
 - Rules based on age will need a periodic check, which comes with background behavior in Step 9.
+
+## Changing files safely
+
+- Every run can be a dry run, which changes and logs nothing.
+- A file that changed or disappeared after planning is left alone.
+- Moves and copies never replace a file, even one that appears at the last moment. A number is added instead.
+- Trash uses the system Trash. Nothing is permanently deleted, except the app's own copy when a copy or a move to another disk fails partway.
+- Moving to another disk copies the file, then puts the original in the Trash.
+- If one step fails, the remaining steps for that file are skipped.
+- Missing destination folders are created.
+
+Each change is written to a log (one JSON object per line) before it happens, and completed afterwards with the file's real location. If the log cannot be written, the change is not made. An entry that was started but never completed means the app stopped midway.
 
 ## Renaming
 
