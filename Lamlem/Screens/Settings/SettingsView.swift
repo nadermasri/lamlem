@@ -16,6 +16,13 @@ struct SettingsView: View {
                     empty: "None yet. Add one from the main window.")
             section("Folders files are moved into", entries.filter { !$0.grant.isWatched },
                     empty: "None yet. Lamlem asks when a rule needs one.")
+            if !model.learned.choices.isEmpty {
+                Section {
+                    LabeledContent("Learned from \(model.learned.choices.count) of your choices") {
+                        Button("Forget") { model.forgetLearned() }
+                    }
+                }
+            }
             Text("Removing access keeps your rules. They wait until you allow the folder again.")
                 .font(TypeStyle.caption)
                 .foregroundStyle(.secondary)

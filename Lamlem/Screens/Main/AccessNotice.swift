@@ -1,15 +1,38 @@
 import LamlemCore
 import SwiftUI
 
-/// Shown while rules move files into a folder that is not allowed yet.
+/// Shown while files are meant for a folder that is not allowed yet.
 struct AccessNotice: View {
     let model: MainModel
-    let rules: [Rule]
+    let destination: URL?
+
+    init(model: MainModel, destination: URL?) {
+        self.model = model
+        self.destination = destination
+    }
+
+    init(model: MainModel, rules: [Rule]) {
+        self.init(model: model, destination: model.missingDestinations(for: rules).first)
+    }
 
     var body: some View {
-        if let destination = model.missingDestinations(for: rules).first {
+        if let destination {
             NoticeRow(text: "Lamlem needs access to \(Destination.path(of: destination, in: model.base)).") {
                 Button("Allow…") { Task { await model.allowDestination(destination) } }
+            }
+        }
+    }
+}
+
+/// Rules do nothing on their own while new files wait to be cleaned up by hand.
+struct WaitingNotice: View {
+    let model: MainModel
+    let folder: WatchedFolder
+
+    var body: some View {
+        if !model.isAutomatic(folder.id), folder.rules.contains(where: \.isEnabled) {
+            NoticeRow(text: "New files wait on the Clean up screen.", symbol: "tray") {
+                Button("Sort them automatically") { model.setAutomatic(folder.id, true) }
             }
         }
     }
@@ -33,11 +56,12 @@ struct FolderProblem: View {
 
 private struct NoticeRow<Actions: View>: View {
     let text: LocalizedStringKey
+    var symbol = "lock"
     @ViewBuilder let actions: Actions
 
     var body: some View {
         HStack(spacing: Spacing.s) {
-            Label(text, systemImage: "lock")
+            Label(text, systemImage: symbol)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             actions

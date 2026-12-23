@@ -25,7 +25,21 @@ struct MainAlerts: ViewModifier {
             } message: { _ in
                 Text("Its rules are deleted. Your files stay where they are.")
             }
-            .alert(title, isPresented: isShown($model.problem)) {}
+    }
+
+    private func isShown<Value>(_ value: Binding<Value?>) -> Binding<Bool> {
+        Binding(get: { value.wrappedValue != nil }, set: { if !$0 { value.wrappedValue = nil } })
+    }
+}
+
+/// Shown in one window at a time.
+struct ProblemAlert: ViewModifier {
+    let model: MainModel
+    let isActive: Bool
+
+    func body(content: Content) -> some View {
+        content.alert(title, isPresented: Binding(
+            get: { isActive && model.problem != nil }, set: { if !$0 { model.problem = nil } })) {}
     }
 
     private var title: LocalizedStringKey {
@@ -38,9 +52,5 @@ struct MainAlerts: ViewModifier {
         case .logNotSaved: "The activity log could not be written, so sorting stopped."
         case .rulesNotSaved, nil: "The change could not be saved."
         }
-    }
-
-    private func isShown<Value>(_ value: Binding<Value?>) -> Binding<Bool> {
-        Binding(get: { value.wrappedValue != nil }, set: { if !$0 { value.wrappedValue = nil } })
     }
 }

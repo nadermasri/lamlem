@@ -1,8 +1,9 @@
 import LamlemCore
 import SwiftUI
 
-struct MainWindow: View {
-    static let id = "main"
+/// Rules and everything else most people never need.
+struct AdvancedWindow: View {
+    static let id = "advanced"
 
     @Bindable var model: MainModel
 
@@ -16,7 +17,7 @@ struct MainWindow: View {
         } detail: {
             detail
                 .frame(minWidth: 400)
-                .navigationTitle(Text(verbatim: AppInfo.displayName))
+                .navigationTitle("Advanced")
                 .inspector(isPresented: $model.isInspectorVisible) {
                     RuleInspector(model: model)
                         .inspectorColumnWidth(min: 260, ideal: 300, max: 400)
@@ -24,9 +25,6 @@ struct MainWindow: View {
                 .toolbar {
                     Button("Starter packs", systemImage: "square.stack.3d.up") { model.isShowingPacks = true }
                         .disabled(model.folders.isEmpty)
-                    Button("Smart sorting", systemImage: "sparkles") { model.choosingSmartFolders = model.selectedFolder }
-                        .help("Let Lamlem look inside each file and pick the folder")
-                        .disabled(model.selectedFolder?.access != .ready)
                     Button("People", systemImage: "person.crop.square") { model.namingPeople = model.selectedFolder }
                         .help("Suggest a folder for photos of people you name")
                         .disabled(model.selectedFolder?.access != .ready)
@@ -43,18 +41,15 @@ struct MainWindow: View {
         }
         .frame(minWidth: 900, minHeight: 520)
         .task { await model.load() }
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            model.refreshFolders()
-        }
+        .onAppear { model.isAdvancedOpen = true }
+        .onDisappear { model.isAdvancedOpen = false }
         .sheet(item: $model.editing) { RuleEditor(model: model, editing: $0) }
         .sheet(item: $model.dryRun) { DryRunView(model: model, rule: $0) }
-        .sheet(item: $model.sorting) { ReviewView(model: model, folder: $0) }
-        .sheet(item: $model.choosingSmartFolders) { SmartSetup(model: model, folder: $0) }
         .sheet(item: $model.namingPeople) { PeopleSetup(model: model, folder: $0) }
         .sheet(item: $model.filing) { FilingSetup(model: model, folder: $0) }
         .sheet(isPresented: $model.isShowingPacks) { PacksSheet(model: model) }
-        .sheet(isPresented: $model.isShowingWelcome) { WelcomeView(model: model) }
         .modifier(MainAlerts(model: model))
+        .modifier(ProblemAlert(model: model, isActive: model.isAdvancedOpen))
     }
 
     @ViewBuilder

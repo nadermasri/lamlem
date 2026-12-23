@@ -13,8 +13,8 @@ struct UndoCommands: Commands {
                     .keyboardShortcut("z", modifiers: [.command, .shift])
             } else {
                 Button("Undo last change") {
-                    // Shows the result, wherever the user was.
-                    if model.selectedFolder != nil { model.sidebarSelection = .activity }
+                    // The Clean up screen shows the files again by itself.
+                    if model.isAdvancedOpen, model.selectedFolder != nil { model.sidebarSelection = .activity }
                     Task { await model.activity.undoLast() }
                 }
                 .keyboardShortcut("z")

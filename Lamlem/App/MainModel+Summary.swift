@@ -25,15 +25,9 @@ extension MainModel {
         await notifications.send(sorted: sorted, waiting: fullest.map { ($0.files, $0.folder.name, $0.folder.id) })
     }
 
-    /// Opens the list of what would be sorted. Nothing moves until the user agrees.
+    /// Shows this folder on the Clean up screen. Nothing moves until the user agrees.
     func cleanUp(_ folderID: String) {
-        guard workspace != nil else {
-            folderToCleanUp = folderID
-            return
-        }
-        folderToCleanUp = nil
-        guard !isShowingSheet, let folder = folders.first(where: { $0.id == folderID }) else { return }
-        sidebarSelection = .folder(folderID)
-        sorting = folder
+        cleaningID = folderID
+        isShowingHistory = false
     }
 }

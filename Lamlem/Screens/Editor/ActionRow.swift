@@ -34,7 +34,7 @@ struct ActionRow: View {
         case .sortByContent(let sorting):
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: LamlemCore.Action.sortByContent(sorting).phrase(base: model.base).startingUppercase)
-                Text("Change this with Smart sorting in the toolbar.")
+                Text("Change this with Folders in the main window.")
                     .font(TypeStyle.caption)
                     .foregroundStyle(.secondary)
             }

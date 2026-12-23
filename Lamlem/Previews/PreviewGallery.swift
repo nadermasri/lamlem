@@ -26,18 +26,23 @@ import SwiftUI
         .environment(\.locale, Locale(identifier: "fr"))
 }
 
+#Preview("Advanced") {
+    AdvancedWindow(model: MainModel())
+        .frame(width: 1100, height: 700)
+}
+
 #Preview("Empty folder") {
-    MainWindow(model: MainModel(selection: .folder("screenshots")))
+    AdvancedWindow(model: MainModel(selection: .folder("screenshots")))
         .frame(width: 1100, height: 700)
 }
 
 #Preview("Activity") {
-    MainWindow(model: MainModel(selection: .activity))
+    AdvancedWindow(model: MainModel(selection: .activity))
         .frame(width: 1100, height: 700)
 }
 
 #Preview("Undo, Arabic") {
-    MainWindow(model: MainModel(selection: .undo))
+    AdvancedWindow(model: MainModel(selection: .undo))
         .frame(width: 1100, height: 700)
         .environment(\.locale, Locale(identifier: "ar"))
         .environment(\.layoutDirection, .rightToLeft)
@@ -45,14 +50,6 @@ import SwiftUI
 
 #Preview("Starter packs") {
     PacksPreview { PacksSheet(model: $0) }
-}
-
-#Preview("Gallery") {
-    PacksPreview { ReviewView(model: $0, folder: $0.folders[0]) }
-}
-
-#Preview("Smart sorting") {
-    PacksPreview { SmartSetup(model: $0, folder: $0.folders[0]) }
 }
 
 #Preview("People") {
@@ -68,7 +65,7 @@ import SwiftUI
 }
 
 #Preview("Welcome") {
-    PacksPreview { WelcomeView(model: $0) }
+    PacksPreview { SetupView(model: $0, isWelcome: true) }
 }
 
 private struct PacksPreview<Content: View>: View {

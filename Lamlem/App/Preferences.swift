@@ -8,6 +8,8 @@ struct Preferences {
     private static let summaryKey = "wantsWeeklySummary"
     private static let lastSummaryKey = "lastWeeklySummary"
 
+    private static let automaticKey = "automaticFolders"
+
     private let defaults: UserDefaults?
 
     var hasFinishedWelcome: Bool {
@@ -31,12 +33,18 @@ struct Preferences {
         didSet { defaults?.set(lastWeeklySummary, forKey: Self.lastSummaryKey) }
     }
 
+    /// Folders where new files are sorted as they arrive. Nil until it was decided for the first time.
+    var automaticFolders: [String]? {
+        didSet { defaults?.set(automaticFolders, forKey: Self.automaticKey) }
+    }
+
     init(isPreview: Bool) {
         defaults = isPreview ? nil : .standard
         hasFinishedWelcome = isPreview || UserDefaults.standard.bool(forKey: Self.welcomeKey)
         pausedUntil = defaults?.object(forKey: Self.pauseKey) as? Date
         dismissedSuggestions = defaults?.dictionary(forKey: Self.dismissedKey) as? [String: [String]] ?? [:]
         wantsWeeklySummary = defaults?.bool(forKey: Self.summaryKey) ?? false
+        automaticFolders = defaults?.stringArray(forKey: Self.automaticKey)
         lastWeeklySummary = defaults?.object(forKey: Self.lastSummaryKey) as? Date
     }
 }

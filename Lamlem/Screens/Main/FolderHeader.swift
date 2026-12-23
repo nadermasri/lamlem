@@ -4,6 +4,8 @@ struct FolderHeader: View {
     let model: MainModel
     let folder: WatchedFolder
 
+    @Environment(\.openWindow) private var openWindow
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(alignment: .top) {
@@ -16,30 +18,20 @@ struct FolderHeader: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button("Sort now") { model.sorting = folder }
-                    .disabled(folder.access != .ready)
-                    .help("Look through the files already here and choose what happens to them.")
+                Button("Clean up") {
+                    model.cleanUp(folder.id)
+                    openWindow(id: MainWindow.id)
+                }
+                .disabled(folder.access != .ready)
+                .help("See what these rules would do with the files already here.")
             }
             if folder.access == .ready {
                 AccessNotice(model: model, rules: folder.rules.filter(\.isEnabled))
+                WaitingNotice(model: model, folder: folder)
             } else {
                 FolderProblem(model: model, folder: folder)
             }
-            if model.shouldOfferSmartSorting(folder) {
-                SuggestionBanner(message: "Lamlem can look inside each file and pick the right folder for it.",
-                                 action: "Set up") {
-                    model.choosingSmartFolders = folder
-                } dismiss: {
-                    model.stopOfferingSmartSorting(folder)
-                }
-            } else if model.shouldAskAboutFiling(folder) {
-                SuggestionBanner(message: "Do you already sort files into your own folders, such as courses or projects?",
-                                 action: "Set up") {
-                    model.filing = folder
-                } dismiss: {
-                    model.stopAskingAboutFiling(folder)
-                }
-            } else if let suggestion = model.suggestion(for: folder) {
+            if let suggestion = model.suggestion(for: folder) {
                 SuggestionBanner(message: suggestion.message) {
                     model.newRule(from: suggestion.rule(in: model.base, name: suggestion.ruleName))
                 } dismiss: {

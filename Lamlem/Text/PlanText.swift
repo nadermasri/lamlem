@@ -36,7 +36,7 @@ extension HoldReason {
         case .suggestsFolder(let folder, isNew: true): String(localized: "New folder “\(folder.lastPathComponent)”?")
         case .suggestsFolder(let folder, isNew: false): String(localized: "Maybe “\(folder.pathComponents.suffix(2).joined(separator: "/"))”?")
         case .notUnderstood: String(localized: "Left alone: Lamlem could not tell what this is.")
-        case .notChecked: String(localized: "Open Sort now to see this one.")
+        case .notChecked: String(localized: "Open Clean up to see this one.")
         case .suggestsPerson(let name, _): String(localized: "Maybe \(name)?")
         case .severalPeople(let names): String(localized: "Maybe \(names.formatted(.list(type: .and))). Choose a folder.")
         case .unknownPerson: String(localized: "Who is this? Choose a folder.")

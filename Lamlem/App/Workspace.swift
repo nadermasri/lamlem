@@ -15,6 +15,7 @@ struct Workspace {
     let classifier: (any DocumentClassifying)?
     let chooser: (any FolderChoosing)?
     let learned: LearnedChoicesStore
+    let kept: KeptFilesStore
     let people: PeopleStore
     let faceModel: FaceModel
 
@@ -29,6 +30,7 @@ struct Workspace {
         classifier = Intelligence.makeClassifier().map(CachingClassifier.init)
         chooser = Intelligence.makeFolderChooser().map(CachingFolderChooser.init)
         learned = LearnedChoicesStore(url: rules.deletingLastPathComponent().appending(path: "learned.json"))
+        kept = KeptFilesStore(url: rules.deletingLastPathComponent().appending(path: "kept.json"))
         people = PeopleStore(url: rules.deletingLastPathComponent().appending(path: "people.json"))
         faceModel = FaceModel(folder: rules.deletingLastPathComponent()
             .appending(path: "Face model", directoryHint: .isDirectory))

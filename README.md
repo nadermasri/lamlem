@@ -6,32 +6,58 @@
 
 **A tidy Downloads folder, without the tidying.**
 
-Lamlem sorts new files on your Mac by rules you choose.<br>
-You see what a rule will do before it runs, and you can undo it after.
+Lamlem looks through a messy folder and shows you where everything should go.<br>
+You accept a group with one click, and you can undo it after.
 
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)](#requirements)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-2dd4bf)](LICENSE)
 
-[How it works](#how-it-works) · [Features](#features) · [Starter packs](#starter-packs) · [Privacy](#privacy) · [Install](#install) · [FAQ](#faq)
+[How it works](#how-it-works) · [Features](#features) · [Privacy](#privacy) · [Install](#install) · [FAQ](#faq)
 
-<img src="docs/images/rules.jpg" width="880" alt="Lamlem showing the rules for the Downloads folder, with a preview of the files they match">
+<img src="docs/images/clean-up.jpg" width="880" alt="Lamlem showing the Downloads folder in groups: files for a course, for Travel and for Nature, and extra copies for the Trash, each with an Accept button">
 
 </div>
 
-> **This is an early version.** Start with a folder you don't mind it rearranging. The French and Arabic still need a check by native speakers.
+> **This is an early version.** Start with a folder you don't mind it rearranging. The Clean up screen described here is coming in version 0.4.0. The French and Arabic still need a check by native speakers.
 
 ## How it works
 
-Think of Lamlem as someone standing next to your Downloads folder with a list of instructions you wrote.
+1. **Answer two questions.** Which folder gets messy? Where do your things live? Pick a few main folders, such as School, Documents and Pictures. That's the whole setup.
+2. **See it sorted into groups.** "6 files to CS 201." "2 extra copies to the Trash." Open a group to see every file in it, and take out any that don't belong.
+3. **Accept.** One group at a time, or all of them. Each one has its own Undo.
+4. **Answer what's left.** When Lamlem isn't sure, it shows you one file at a time, big enough to recognize, with its best guesses as buttons.
 
-1. **A file lands in the folder.** Lamlem waits until it has finished downloading.
-2. **It goes down your rules from the top.** Is it a PDF? Is it from this website? Is it an invoice? The first rule that fits wins, and the rest are skipped.
-3. **It does what that rule says**: move, copy, rename, tag, or send to the Trash.
-4. **It writes down what it did**, so you can undo it.
-
-If no rule fits, or Lamlem can't tell, the file stays where it is.
+Nothing moves until you accept it. If you like the results, turn on **Sort new files automatically**, and Lamlem takes care of new files by itself whenever it is sure.
 
 ## Features
+
+### It looks inside
+`Screenshot 47.png` could be a lecture slide, a receipt or a boarding pass. On Macs with Apple Intelligence, Lamlem looks inside the file and picks the folder that fits, down to the course and the kind of file. If nothing fits, it suggests a new folder, such as Recipes, which is only made if you agree. It can be wrong, which is why you see everything first.
+
+It uses Apple's model on your Mac, so nothing is uploaded. The first look at a full folder takes a few seconds for each file it has to look into.
+
+### It knows your folders
+Already keep folders by semester, course and type, such as `School/Fall 2026/CS 201/Lectures`? Lamlem recognizes that and puts new files in the right place. It looks for the course code or name in the file's name and in the text of PDFs, so this part works without Apple Intelligence.
+
+### It finds the clutter
+Exact copies and installers you downloaded more than two weeks ago are offered for the Trash. Copies are compared by what is in them, not by name, and one of each always stays.
+
+### It learns from you
+Put a file somewhere yourself, and similar ones get the same suggestion next time. Answer for all your screenshots at once, or choose **Keep here** and Lamlem won't ask about that file again.
+
+### In your menu bar
+Close the window and Lamlem keeps working from the menu bar. See what was tidied today, undo any of the last three changes, or pause for 15 minutes, an hour or until tomorrow. It can open by itself when you log in.
+
+### No surprises
+- **Undo**: every change is listed by day in History. Take back one change, or everything from one run.
+- **Nothing is replaced or permanently deleted**: if a name is taken, Lamlem adds a number. Unwanted files go to the Trash.
+
+### At home on your Mac
+Light and dark mode, keyboard shortcuts, and English, French and Arabic, including right-to-left layout.
+
+## Advanced
+
+You don't need any of this, but it's there if you want exact control. Open it with the sliders button in the window.
 
 ### Rules that read like sentences
 "If the kind is PDF and the name contains invoice, move to Documents/Invoices." A rule can look at a file's name, kind, size, age, the website it came from, or the text inside a PDF. It can then move, copy, rename, tag or send the file to the Trash.
@@ -42,43 +68,15 @@ Type *move PDF invoices to Documents/Invoices and rename them with the date*, an
 ### It can tell an invoice from a receipt
 A file called `scan0007.pdf` says nothing about what it is. On Macs with Apple Intelligence, Lamlem can read the document and recognize invoices, receipts, bank statements, contracts, resumes, lecture slides, assignments and research papers. It all happens on your Mac. It can be wrong sometimes, which is why there is a preview.
 
-### New files, sorted as they arrive
-Pick a folder such as Downloads and Lamlem sorts what lands there. You can close the window: it keeps working from the menu bar, and can open by itself when you log in. Files that were already there stay put, unless you click **Sort now** and agree to what it shows.
-
-### In your menu bar
-See what was tidied today, undo any of the last three changes, or pause for 15 minutes, an hour or until tomorrow. Files that arrive during a pause are sorted when it ends.
-
-### No surprises
-- **Live preview**: see which files a rule matches, and what would happen to each, while you write it.
-- **Dry run**: check any rule without changing a thing.
-- **Undo**: every change is listed by day. Take back one change, or everything from one run.
-- **Nothing is replaced or permanently deleted**: if a name is taken, Lamlem adds a number. Unwanted files go to the Trash.
-
-### At home on your Mac
-Light and dark mode, keyboard shortcuts, and English, French and Arabic, including right-to-left layout.
-
-### Smart sorting
-`Screenshot 47.png` could be a lecture slide, a receipt or a boarding pass. Smart sorting looks inside the file and picks the folder that fits, down to the course and the kind of file.
-
-- **Sure?** The file moves, and you can undo it.
-- **Not sure?** The file stays, and **Sort now** shows its best guess for you to accept or change.
-- **Nothing fits?** It suggests a new folder, such as Recipes. You can rename it, and it is only made if you agree.
-- **It remembers** where you put files yourself, and treats similar ones the same way.
-
-It uses Apple's model on your Mac, so nothing is uploaded. It can be wrong, and rules for exact things such as invoices still go first.
+### Test before you trust
+See which files a rule matches, and what would happen to each, while you write it. A dry run checks any rule without changing a thing. The first rule that fits a file wins, and your own exact rules go before Lamlem's guesses.
 
 ### People
 *Coming in the next version.*
 
-Name a person, add a few photos of them, and **Sort now** suggests their folder for new photos: "Maybe Sara?". Nothing moves until you accept. If Lamlem doesn't know someone, or sees several people you named, it asks where the photo should go.
+Name a person, add a few photos of them, and Lamlem suggests their folder for new photos: "Maybe Sara?". Nothing moves until you accept. If Lamlem doesn't know someone, or sees several people you named, it asks where the photo should go.
 
 It is off until you set it up, and needs a separate download. Photos and face data stay on your Mac, and one button deletes all the face data. It can be wrong, so only add people who are okay with it.
-
-### Your own folders
-Already keep folders by semester, course and type, such as `School/Fall 2026/CS 201/Lectures`? Show Lamlem the main folder. It works out what each level means, you correct anything it got wrong, and new files go to the right place. It looks for the course code or name in the file's name and, for PDFs, in the text. If it isn't sure, the file stays and you choose.
-
-### See before you sort
-**Sort now** is a gallery with a picture of every file and where it will go. Press Space to look inside one, so `Screenshot 47.png` is no longer a mystery. For any file you can choose something else: leave it, move it to another folder, or send it to the Trash.
 
 ### Suggestions
 
@@ -88,9 +86,9 @@ Suggestions only look at file names, dates and download addresses, and all of it
 
 You can also turn on a **weekly summary** in Settings: a notification on Mondays with what was sorted and what is ready to clean up.
 
-## Starter packs
+### Starter packs
 
-Ready-made rules, so you don't have to start from a blank page. Each pack shows exactly what it will do before you turn it on.
+Ready-made rules, for common things. Each pack shows exactly what it will do before you turn it on.
 
 | Pack | What it does |
 |---|---|
@@ -114,7 +112,7 @@ Ready-made rules, so you don't have to start from a blank page. Each pack shows 
 ## Requirements
 
 - macOS 14 or newer. So far it has only been tested on macOS 27.
-- Recognizing documents by their contents and Smart sorting need macOS 26 or newer with Apple Intelligence turned on. Smart sorting understands pictures best on macOS 27. Everything else works without it.
+- Looking inside files needs macOS 26 or newer with Apple Intelligence turned on, and works best with pictures on macOS 27. Without it, Lamlem goes by names and your rules, and asks you more often.
 
 ## Install
 
@@ -145,13 +143,13 @@ Lamlem is not notarized by Apple yet, so macOS blocks it at first:
 ## FAQ
 
 **Will it touch the files I already have?**<br>
-Not by itself. Lamlem only sorts files that arrive while it is running, in folders you added, by rules you turned on. For older files there is **Sort now**, which shows the full list and waits for your OK.
+Only when you click **Accept** or answer a question about them. Sorting automatically is off until you turn it on, and then only covers files that arrive while Lamlem is running.
 
-**What if a rule does something I didn't want?**<br>
-Press Command-Z, or open Activity and undo that change or the whole run. If a file has been moved or replaced since, Lamlem leaves it alone and tells you why.
+**What if it does something I didn't want?**<br>
+Press Command-Z, or open History and undo that change or the whole run. If a file has been moved or replaced since, Lamlem leaves it alone and tells you why.
 
 **Does closing the window stop it?**<br>
-No, it stays in the menu bar. Quit it from there to stop sorting.
+No, it stays in the menu bar. Quit it from there to stop it completely.
 
 **What if two rules match the same file?**<br>
 The one higher in the list wins. Drag rules to change their order.

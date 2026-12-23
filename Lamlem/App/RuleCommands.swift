@@ -5,15 +5,23 @@ import SwiftUI
 struct RuleCommands: Commands {
     let model: MainModel
 
+    @Environment(\.openWindow) private var openWindow
+
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
-            Button("New rule") { model.newRule() }
+            Button("New rule") {
+                openWindow(id: AdvancedWindow.id)
+                model.newRule()
+            }
                 .keyboardShortcut("n")
                 .disabled(model.selectedFolder == nil || model.isShowingSheet)
             Button("Add folder") { Task { await model.addFolder() } }
                 .keyboardShortcut("o")
                 .disabled(model.library == nil || model.isShowingSheet)
-            Button("Starter packs") { model.isShowingPacks = true }
+            Button("Starter packs") {
+                openWindow(id: AdvancedWindow.id)
+                model.isShowingPacks = true
+            }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
                 .disabled(model.folders.isEmpty || model.isShowingSheet)
         }
@@ -22,7 +30,7 @@ struct RuleCommands: Commands {
                 .disabled(model.isShowingSheet)
         }
         CommandMenu("Rule") {
-            let rule = model.isShowingSheet ? nil : model.selectedRule
+            let rule = model.isShowingSheet || !model.isAdvancedOpen ? nil : model.selectedRule
             Group {
                 Button("Edit rule") { if let rule { model.edit(rule) } }
                     .keyboardShortcut("e")

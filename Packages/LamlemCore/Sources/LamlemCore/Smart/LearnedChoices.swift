@@ -22,6 +22,15 @@ public struct LearnedChoices: Codable, Sendable, Equatable {
         choices = choices.suffix(Self.limit)
     }
 
+    /// Folders the user chose for files that share a word with this one.
+    public func folders(like text: String, count: Int) -> [URL] {
+        let words = Self.words(text)
+        var seen: Set<URL> = []
+        return nearest(to: text, count: choices.count)
+            .filter { !Self.words($0.about).isDisjoint(with: words) }
+            .map(\.folder).filter { seen.insert($0).inserted }.prefix(count).map(\.self)
+    }
+
     /// The choices most like a file, then the latest ones.
     func nearest(to text: String, count: Int) -> [Choice] {
         let words = Self.words(text)

@@ -39,14 +39,20 @@ final class MainModel {
     var deleting: Rule?
     var isShowingPacks = false
     var isShowingWelcome = false
-    var sorting: WatchedFolder?
+    var isChoosingPlaces = false
+    var isShowingHistory = false
+    /// The rules window. While it is open, messages appear there.
+    var isAdvancedOpen = false
+    var cleaningID: String?
     var filing: WatchedFolder?
-    var choosingSmartFolders: WatchedFolder?
     var learned = LearnedChoices()
     var namingPeople: WatchedFolder?
     var people = PeopleBook()
     /// Nil until the user adds the face model.
     var faceReader: (any FaceReading)?
+    var tidies: [String: Tidy] = [:]
+    var kept = KeptFiles()
+    var recentFolders: [URL] = []
     var filingChoices: [String: [FilingGroup]] = [:]
     var removing: WatchedFolder?
     var problem: Problem?
@@ -68,8 +74,6 @@ final class MainModel {
     var preferences: Preferences
     var suggestions: [String: [Suggestion]] = [:]
     var suggestionSearch: Task<Void, Never>?
-    /// A folder to clean up, asked for before loading was done.
-    var folderToCleanUp: String?
 
     init(selection: SidebarItem? = nil, mode: Mode = .preview) {
         sidebarSelection = selection
@@ -104,14 +108,15 @@ final class MainModel {
             // Without it, nothing is lost but the examples.
             if mode != .preview { learned = (try? workspace.learned.load()) ?? LearnedChoices() }
             if mode != .preview { loadPeople(from: workspace) }
+            if mode != .preview { kept = (try? workspace.kept.load()) ?? KeptFiles() }
             activity.allowed = { [weak self] in self?.library?.allowed ?? .all }
             activity.allow = { [weak self] in await self?.allowDestination($0) }
             await activity.use(workspace)
             foldersChanged()
+            keepSortingAutomatically()
             setPause(until: preferences.pausedUntil)
             if mode != .preview { checkHourly() }
             isShowingWelcome = !preferences.hasFinishedWelcome
-            if let folderToCleanUp { cleanUp(folderToCleanUp) }
         } catch {
             problem = .notReady
         }
@@ -152,7 +157,7 @@ final class MainModel {
         do { try library.load() } catch { problem = .foldersNotRead }
         self.library = library
         let store = WaitingStore(url: support.appending(path: "waiting.json"))
-        // A damaged list only means those files wait for Sort now.
+        // A damaged list only means those files wait on the Clean up screen.
         savedWaiting = (try? store.load()) ?? WaitingFiles()
         waiting = savedWaiting
         waitingStore = store
@@ -212,7 +217,7 @@ final class MainModel {
 
     var isShowingSheet: Bool {
         editing != nil || dryRun != nil || deleting != nil || isShowingPacks || isShowingWelcome
-            || sorting != nil || filing != nil || choosingSmartFolders != nil || namingPeople != nil || removing != nil
+            || isChoosingPlaces || filing != nil || namingPeople != nil || removing != nil
     }
 
     var selectedFolder: WatchedFolder? {
@@ -316,9 +321,12 @@ final class MainModel {
     }
 
     func removePeopleRules() {
-        for folder in folders where folder.rules.contains(where: { $0.peopleSorting != nil }) {
-            _ = change(folder.id) { $0.removeAll { $0.peopleSorting != nil } }
-        }
+        for folder in folders { removeRules(in: folder.id) { $0.peopleSorting != nil } }
+    }
+
+    func removeRules(in folderID: String, where isRemoved: (Rule) -> Bool) {
+        guard folders.first(where: { $0.id == folderID })?.rules.contains(where: isRemoved) ?? false else { return }
+        _ = change(folderID) { $0.removeAll(where: isRemoved) }
         if selectedRule == nil { selectedRuleID = selectedFolder?.rules.first?.id }
     }
 

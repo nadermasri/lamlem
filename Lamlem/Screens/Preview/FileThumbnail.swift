@@ -14,6 +14,10 @@ struct FileThumbnail: View {
             .resizable()
             .aspectRatio(contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: image == nil ? 0 : Radius.small / 2))
+            .overlay {
+                // White pages would have no edge otherwise.
+                if image != nil { RoundedRectangle(cornerRadius: Radius.small / 2).strokeBorder(Palette.separator) }
+            }
             .frame(width: size, height: size)
             .task(id: url) {
                 image = nil

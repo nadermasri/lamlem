@@ -7,9 +7,9 @@ struct NoFoldersView: View {
         ContentUnavailableView {
             Label("No folders yet", systemImage: "folder.badge.plus")
         } description: {
-            Text("Choose a folder, such as Downloads, and Lamlem will sort what arrives there.")
+            Text("Choose a folder that gets messy, such as Downloads, and Lamlem shows you how it would tidy it.")
         } actions: {
-            Button("Add folder") { Task { await model.addFolder() } }
+            Button("Get started") { model.isChoosingPlaces = true }
                 .buttonStyle(.borderedProminent)
         }
     }

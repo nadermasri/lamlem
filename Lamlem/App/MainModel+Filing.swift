@@ -18,21 +18,8 @@ extension MainModel {
         var name: String { url.lastPathComponent }
     }
 
-    static let filingKey = "filing"
-
     func filingRule(in folderID: String) -> Rule? {
         folders.first { $0.id == folderID }?.rules.first { $0.filingSystem != nil }
-    }
-
-    /// Asks once, in the folder where downloads arrive, whether the user keeps their own folders.
-    func shouldAskAboutFiling(_ folder: WatchedFolder) -> Bool {
-        folder.access == .ready && folder.url.lastPathComponent == "Downloads"
-            && !(preferences.dismissedSuggestions[folder.id] ?? []).contains(Self.filingKey)
-            && !folders.contains { filingRule(in: $0.id) != nil || smartRule(in: $0.id) != nil }
-    }
-
-    func stopAskingAboutFiling(_ folder: WatchedFolder) {
-        preferences.dismissedSuggestions[folder.id, default: []].append(Self.filingKey)
     }
 
     func rule(filingInto system: FilingSystem, in folderID: String) -> Rule {

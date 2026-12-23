@@ -5,6 +5,7 @@ extension MainModel {
     /// Sorts files that just arrived. Files Lamlem put there itself are left alone.
     func sortNew(_ files: [URL], in folderID: String) async {
         activity.filesArrived()
+        guard isAutomatic(folderID) else { return findSuggestions() }
         await sort(files, in: folderID, ageRules: nil)
         saveWaiting()
         findSuggestions()
@@ -26,7 +27,7 @@ extension MainModel {
     private func retryWaiting() async {
         guard workspace != nil, !isPaused, !waiting.entries.isEmpty else { return }
         waiting.keepFolders(Set(folders.map(\.id)))
-        for folder in folders where folder.access == .ready {
+        for folder in folders where folder.access == .ready && isAutomatic(folder.id) {
             waiting.tidy(folder.id, rules: folder.rules)
             let entries = waiting.entries.filter { $0.folderID == folder.id }
             for (ageRules, group) in Dictionary(grouping: entries, by: \.ageRules) {
@@ -83,20 +84,25 @@ extension MainModel {
     }
 
     /// Carries out exactly the plans that were shown. Files that changed since are skipped.
-    func sort(_ plans: [FilePlan], in folderID: String) async {
-        guard let workspace, let folder = readyFolder(folderID), allowsAll(plans) else { return }
+    /// Returns nil when nothing was done.
+    func sort(_ plans: [FilePlan], in folderID: String) async -> RunReport? {
+        guard let workspace, let folder = readyFolder(folderID), allowsAll(plans) else { return nil }
         let byHand = Rule.byHand(name: String(localized: "Chosen by you"))
-        await run(plans, rules: folder.rules + [byHand], in: workspace)
+        let report = await run(plans, rules: folder.rules + [byHand], in: workspace)
         findSuggestions()
+        return report
     }
 
-    private func run(_ plans: [FilePlan], rules: [Rule], in workspace: Workspace) async {
+    @discardableResult
+    private func run(_ plans: [FilePlan], rules: [Rule], in workspace: Workspace) async -> RunReport? {
+        var report: RunReport?
         do {
-            _ = try await workspace.executor.run(plans, rules: rules, mode: .live)
+            report = try await workspace.executor.run(plans, rules: rules, mode: .live)
         } catch {
             problem = .logNotSaved
         }
         await activity.refresh()
+        return report
     }
 
     func planner(in workspace: Workspace, isPreview: Bool = false) -> Planner {

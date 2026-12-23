@@ -1,7 +1,7 @@
 import Foundation
 
 /// Tells whether a path still holds the same, unmodified file.
-public struct FileIdentity: Codable, Sendable, Equatable {
+public struct FileIdentity: Codable, Sendable, Hashable {
     public var device: Int64
     public var inode: UInt64
     public var size: Int64

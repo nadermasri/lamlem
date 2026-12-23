@@ -9,12 +9,16 @@ extension MainModel {
             startingAt: url ?? base,
             message: String(localized: "Choose a folder for Lamlem to watch."))
         else { return nil }
-        return attempt {
+        let places = places
+        let id = attempt {
             let entry = try library.allow(chosen, isWatched: true)
             foldersChanged()
             sidebarSelection = .folder(entry.id.uuidString)
+            cleaningID = entry.id.uuidString
             return entry.id.uuidString
         }
+        if id != nil, !places.isEmpty { await setPlaces(places) }
+        return id
     }
 
     func chooseAgain(_ id: UUID) async {
@@ -72,6 +76,8 @@ extension MainModel {
             try library?.forget(id)
             deleteRules(in: id.uuidString)
             preferences.dismissedSuggestions[id.uuidString] = nil
+            setAutomatic(id.uuidString, false)
+            tidies[id.uuidString] = nil
             foldersChanged()
         }
     }

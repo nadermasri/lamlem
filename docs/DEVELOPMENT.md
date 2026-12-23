@@ -4,7 +4,7 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Also done: suggesting people's folders for photos, smart sorting by content, a gallery for Sort now, file previews, and sorting into the user's own folder structure. The latest release is 0.3.0, on GitHub and Homebrew. It is not notarized.
+Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Also done: suggesting people's folders for photos, smart sorting by content, the Clean up screen, file previews, and sorting into the user's own folder structure. The latest release is 0.3.0, on GitHub and Homebrew. It is not notarized.
 
 The app works on folders the user picks. Previews use sample files, recreated each time.
 
@@ -35,7 +35,7 @@ open build/Build/Products/Debug/Lamlem.app
 | `Lamlem/DesignSystem/` | Spacing, radius, color, type and motion tokens |
 | `Lamlem/Resources/` | Asset catalog and String Catalog (English, French, Arabic) |
 | `Lamlem/SampleData/` | Sample files, folders and starting rules |
-| `Lamlem/Screens/` | Main window, inspector, rule editor, starter packs, welcome, Activity and the menu bar |
+| `Lamlem/Screens/` | Clean up (the main window), setup, the Advanced window with rules, the editor and packs, Activity and the menu bar |
 | `Lamlem/Text/` | Rules, plans, packs and activity in plain language |
 | `Lamlem/Previews/` | Preview gallery |
 
@@ -91,13 +91,13 @@ A rule can ask what a PDF is (invoice, receipt, bank statement, contract, resume
 - A new install has no rules. The packs are defined in `StarterPack.swift` and add ordinary rules to a folder.
 - Rules already in a folder come first and win. The screenshot rules always go ahead of the photo rules, since a screenshot is also an image.
 - Without Apple Intelligence, packs recognize documents by words in the file name.
-- The welcome screens show once. Help > Welcome to Lamlem opens them again. To force them: `open -n Lamlem.app --args -hasFinishedSetup NO`.
+- The setup screen shows once. Help > Welcome to Lamlem opens them again. To force them: `open -n Lamlem.app --args -hasFinishedSetup NO`.
 
 ## Folder access
 
 - Folders come from the system's folder picker. `FolderLibrary` keeps a security-scoped bookmark for each one in `folders.json`, in the app's container, readable only by the user.
 - `AllowedFolders` is the single check for what may be used. The planner holds a file if its destination is not allowed, and new files held that way are tried again once it is.
-- Only files that arrive while the app is running are sorted. **Sort now** covers the rest, and runs exactly the plans it showed.
+- Only files that arrive while the app is running are sorted. **Clean up** covers the rest, and runs exactly the plans it showed.
 - Files that Lamlem placed itself, by a rule or an undo, are never treated as new (`PlacedFiles`).
 - Undo from the Trash works in the sandbox, also after a relaunch. Tested on macOS 27 only.
 - To work on sample files instead, in a debug build: `open -n Lamlem.app --args -sampleFiles YES`.
@@ -123,8 +123,8 @@ cd Packages/LamlemCore && swift run watch-demo
 - Folder changes come from macOS (FSEvents), so nothing polls while folders are quiet.
 - New files that cannot be sorted yet are kept in `waiting.json` in the app's container, so they survive a quit: files that arrived during a pause, files whose destination is not allowed, and files that a rule will take once they are older.
 - Waiting files are tried again at launch, when a pause ends, when a folder is allowed, and about once an hour.
-- A file waiting for its age can only be taken by an age rule that was on when it arrived. Files that were already in the folder still need **Sort now**.
-- Files that arrive while the app is not running are not noticed. **Sort now** covers them.
+- A file waiting for its age can only be taken by an age rule that was on when it arrived. Files that were already in the folder still need **Clean up**.
+- Files that arrive while the app is not running are not noticed. **Clean up** covers them.
 
 ## Changing files safely
 
@@ -167,7 +167,7 @@ Change `APP_DISPLAY_NAME` in `Config/App.xcconfig`. The bundle identifier in the
 
 - Rules that read documents are not run while looking, to save power. If such a rule's name contains the suggested word, the suggestion is dropped.
 - Searches run in the background after files arrive, rules change or the app comes to the front.
-- The weekly summary is off until it is turned on, because macOS has to ask for permission. **Clean up…** opens the Sort now list, so nothing moves without a look first.
+- The weekly summary is off until it is turned on, because macOS has to ask for permission. **Clean up…** opens the Clean up screen, so nothing moves without a look first.
 
 ## The user's own folders
 
@@ -189,7 +189,7 @@ One ordinary rule with the action `.sortByContent(SmartSorting)`. New ones go ah
 
 - Past semesters are left out when the folder names show which one is current.
 - New folders are suggestions (`HoldReason.suggestsFolder`). Automatic sorting never makes them.
-- Choices made in Sort now are kept in `learned.json` in the app's container: a short description and the folder. **Forget** in the setup screen empties it.
+- Choices made in Clean up are kept in `learned.json` in the app's container: a short description and the folder. **Forget** in Settings empties it.
 - Pictures need macOS 27. On macOS 26, or when the model refuses a picture, text recognition and image labels are used instead. The first such picture after a launch took about 40 seconds in testing.
 - Live previews and the weekly summary do not run it, since it takes 2 to 3 seconds for each file.
 - If Apple Intelligence is not available, the other rules take over.
@@ -206,13 +206,19 @@ A rule with the action `.sortByPerson(PeopleSorting)`. It goes ahead of Smart so
 - The model is AuraFace v1 by fal (Apache 2.0), converted by `scripts/face-model.py`. macOS finds faces but does not say whose they are, and apps cannot read the names in Photos.
 - The app has no network access, so the user downloads the model in the browser and adds the file. `FaceModel` accepts only the file with the checksum it was tested with.
 - To publish it, make a GitHub release with the tag `face-model-1` and attach `Lamlem-face-model-1.aar`. Mark it as not the latest release, since the update feed is read from the latest one. This has to happen before an app version with People is released.
-- Face data is in `people.json` in the app's container, readable only by the user's account. Photos the user puts in a person's folder in Sort now are added as examples if they show exactly one face. **Delete all face data** removes the file, any damaged copies and the rules.
+- Face data is in `people.json` in the app's container, readable only by the user's account. Photos the user puts in a person's folder in Clean up are added as examples if they show exactly one face. **Delete all face data** removes the file, any damaged copies and the rules.
 - Tried on 18 photos with 22 faces of what appear to be four people. Different people scored up to 0.41 and the same person from 0.47. Many photos were near copies, so this says little about relatives, side views or larger groups. The threshold needs a larger test before photos are ever moved without asking.
 - The makers of the model say it was trained on commercial data, without naming the sources, and that it may work less well for some ethnicities. Face data also has special privacy laws in some places. Both need a lawyer's look before the app is sold.
 
-## Sort now and previews
+## Clean up and previews
 
-- `ReviewView` lists every file at once and fills in the plans one by one, since reading documents takes time. It runs exactly the plans it shows.
+- `Tidy` holds one folder's files and what could happen to each. `TidyKind` puts the plans in groups; lectures and assignments of one course are one group. Accepting runs exactly the plans shown, as one run in the log, so each group has its own undo.
+- It looks twice: first by rules, copies and age, then inside the files that need it. It starts over whenever files moved, rules changed or a folder was allowed. Answers already found are kept.
+- Copies (`CopyFinder`) are compared byte by byte, and again right before one goes to the Trash, against wherever the original is by then. Files that are only in iCloud are skipped, so nothing is downloaded.
+- A new folder for one file is asked about. For two or more it is a group.
+- Files kept with **Keep here** are in `kept.json` in the app's container.
+- The folders chosen in the setup become an ordinary Smart sorting rule in every folder being cleaned up, and a My folders rule if they are clearly sorted by semester or kind of file. Both can be changed in the Advanced window.
+- New files are only sorted on arrival in folders listed under `automaticFolders` in the app's settings. Folders that already had rules before 0.4.0 are added on the first launch.
 - Choices made by hand are logged under one rule, "Chosen by you", and can be undone like any other change.
 - Thumbnails come from Quick Look (`ThumbnailLoader`) and are kept in memory only.
 - `FolderPicker` opens one picker at a time. In 0.1.0, extra clicks while macOS was slow to show the picker opened more of them, and each froze the app for a minute.

@@ -30,7 +30,7 @@ struct LamlemApp: App {
         Window(Text(verbatim: AppInfo.displayName), id: MainWindow.id) {
             MainWindow(model: model)
         }
-        .defaultSize(width: 1100, height: 700)
+        .defaultSize(width: 760, height: 680)
         .commands {
             SidebarCommands()
             InspectorCommands()
@@ -38,6 +38,10 @@ struct LamlemApp: App {
             UndoCommands(model: model)
             UpdateCommands(updater: updater)
         }
+        Window("Advanced", id: AdvancedWindow.id) {
+            AdvancedWindow(model: model)
+        }
+        .defaultSize(width: 1100, height: 700)
         Settings {
             SettingsView(model: model, loginItem: loginItem, notifications: notifications)
         }

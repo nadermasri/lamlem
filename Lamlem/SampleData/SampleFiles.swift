@@ -17,6 +17,9 @@ enum SampleFiles {
         for (number, topic) in [(4, "Linked Lists"), (5, "Stacks"), (6, "Queues"), (7, "Binary Search Trees")] {
             try pdf("Lecture \(number).pdf", "CS 201 Data Structures\nLecture \(number): \(topic)", in: downloads)
         }
+        for name in ["Lecture 4", "Lecture 5"] {
+            try FileManager.default.copyItem(at: downloads.appending(path: name + ".pdf"), to: downloads.appending(path: name + " (1).pdf"))
+        }
         try pdf("scan0012.pdf", "Assignment 2\nMATH 218 Linear Algebra\nDue Friday", in: downloads)
         try pdf("cs201 midterm 2024.pdf", "CS 201 Data Structures\nMidterm Exam\nAnswer all questions.", in: downloads)
         try pdf("CS 201 stuff.pdf", "CS 201 Data Structures\nPlease keep this.", in: downloads)
