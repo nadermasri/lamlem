@@ -4,7 +4,7 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Also done: smart sorting by content, a gallery for Sort now, file previews, and sorting into the user's own folder structure. The latest release is 0.3.0, on GitHub and Homebrew. It is not notarized.
+Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Also done: suggesting people's folders for photos, smart sorting by content, a gallery for Sort now, file previews, and sorting into the user's own folder structure. The latest release is 0.3.0, on GitHub and Homebrew. It is not notarized.
 
 The app works on folders the user picks. Previews use sample files, recreated each time.
 
@@ -194,6 +194,21 @@ One ordinary rule with the action `.sortByContent(SmartSorting)`. New ones go ah
 - Live previews and the weekly summary do not run it, since it takes 2 to 3 seconds for each file.
 - If Apple Intelligence is not available, the other rules take over.
 - Tried on 32 made-up files and system pictures while it was being tuned. It moved none to a wrong folder and asked about the ones it was unsure of. That is a small set, so expect mistakes with real files.
+
+## People
+
+A rule with the action `.sortByPerson(PeopleSorting)`. It goes ahead of Smart sorting and broad rules, and behind exact ones.
+
+1. `OnDeviceFaceReader` finds faces with Vision, puts each one upright (`FaceAlignment`) and turns it into 512 numbers with the face model. Faces much smaller than the largest one are left out.
+2. `PeopleFinder` compares them with the examples of each named person. Below 0.45, or with two people within 0.05 of each other, nobody is named.
+3. The rule only ever holds a file (`.suggestsPerson`, `.severalPeople`, `.unknownPerson`), so there is no way for it to move a photo by itself. Pictures without a face go on to the next rule.
+
+- The model is AuraFace v1 by fal (Apache 2.0), converted by `scripts/face-model.py`. macOS finds faces but does not say whose they are, and apps cannot read the names in Photos.
+- The app has no network access, so the user downloads the model in the browser and adds the file. `FaceModel` accepts only the file with the checksum it was tested with.
+- To publish it, make a GitHub release with the tag `face-model-1` and attach `Lamlem-face-model-1.aar`. Mark it as not the latest release, since the update feed is read from the latest one. This has to happen before an app version with People is released.
+- Face data is in `people.json` in the app's container, readable only by the user's account. Photos the user puts in a person's folder in Sort now are added as examples if they show exactly one face. **Delete all face data** removes the file, any damaged copies and the rules.
+- Tried on 18 photos with 22 faces of what appear to be four people. Different people scored up to 0.41 and the same person from 0.47. Many photos were near copies, so this says little about relatives, side views or larger groups. The threshold needs a larger test before photos are ever moved without asking.
+- The makers of the model say it was trained on commercial data, without naming the sources, and that it may work less well for some ethnicities. Face data also has special privacy laws in some places. Both need a lawyer's look before the app is sold.
 
 ## Sort now and previews
 

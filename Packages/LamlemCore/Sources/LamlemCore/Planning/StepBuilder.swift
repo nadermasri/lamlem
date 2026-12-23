@@ -7,6 +7,7 @@ struct StepBuilder {
     let allowed: AllowedFolders
     let folders: FolderIndex
     let smart: SmartFiler?
+    let people: PeopleFinder?
     let isPreview: Bool
 
     func steps(for actions: [Action], reservations: inout Reservations) async throws(HoldError) -> [PlannedStep] {
@@ -39,6 +40,8 @@ struct StepBuilder {
                     steps.append(.move(from: current, to: target))
                     current = target
                 }
+            case .sortByPerson(let sorting):
+                throw HoldError(reason: await question(aboutPeople: sorting))
             case .copy(let folder):
                 let target = try destination(in: folder, for: current, reservations: &reservations)
                 if target != current {

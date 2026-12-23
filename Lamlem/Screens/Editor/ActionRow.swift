@@ -38,6 +38,13 @@ struct ActionRow: View {
                     .font(TypeStyle.caption)
                     .foregroundStyle(.secondary)
             }
+        case .sortByPerson(let sorting):
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: LamlemCore.Action.sortByPerson(sorting).phrase(base: model.base).startingUppercase)
+                Text("Change this with People in the toolbar.")
+                    .font(TypeStyle.caption)
+                    .foregroundStyle(.secondary)
+            }
         case .file(let system):
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("File into my folders in \(Destination.path(of: system.root, in: model.base))")

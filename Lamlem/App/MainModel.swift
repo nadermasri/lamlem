@@ -43,6 +43,10 @@ final class MainModel {
     var filing: WatchedFolder?
     var choosingSmartFolders: WatchedFolder?
     var learned = LearnedChoices()
+    var namingPeople: WatchedFolder?
+    var people = PeopleBook()
+    /// Nil until the user adds the face model.
+    var faceReader: (any FaceReading)?
     var filingChoices: [String: [FilingGroup]] = [:]
     var removing: WatchedFolder?
     var problem: Problem?
@@ -99,6 +103,7 @@ final class MainModel {
             self.workspace = workspace
             // Without it, nothing is lost but the examples.
             if mode != .preview { learned = (try? workspace.learned.load()) ?? LearnedChoices() }
+            if mode != .preview { loadPeople(from: workspace) }
             activity.allowed = { [weak self] in self?.library?.allowed ?? .all }
             activity.allow = { [weak self] in await self?.allowDestination($0) }
             await activity.use(workspace)
@@ -207,7 +212,7 @@ final class MainModel {
 
     var isShowingSheet: Bool {
         editing != nil || dryRun != nil || deleting != nil || isShowingPacks || isShowingWelcome
-            || sorting != nil || filing != nil || choosingSmartFolders != nil || removing != nil
+            || sorting != nil || filing != nil || choosingSmartFolders != nil || namingPeople != nil || removing != nil
     }
 
     var selectedFolder: WatchedFolder? {
@@ -271,7 +276,7 @@ final class MainModel {
     private static func adding(_ new: [Rule], to rules: [Rule]) -> [Rule] {
         guard let first = new.first else { return rules }
         if first.filingSystem != nil { return new + rules }
-        if first.isSmart { return Rule.adding(smart: first, to: rules) }
+        if first.looksInside { return Rule.adding(smart: first, to: rules) }
         return StarterPack.adding(new, to: rules)
     }
 
@@ -307,6 +312,13 @@ final class MainModel {
 
     func delete(_ rule: Rule) {
         changeSelected { $0.removeAll { $0.id == rule.id } }
+        if selectedRule == nil { selectedRuleID = selectedFolder?.rules.first?.id }
+    }
+
+    func removePeopleRules() {
+        for folder in folders where folder.rules.contains(where: { $0.peopleSorting != nil }) {
+            _ = change(folder.id) { $0.removeAll { $0.peopleSorting != nil } }
+        }
         if selectedRule == nil { selectedRuleID = selectedFolder?.rules.first?.id }
     }
 
@@ -364,8 +376,8 @@ final class MainModel {
         let new = tested.filter { rule in !rules.contains { $0.id == rule.id } }
         rules = Self.adding(new, to: rules)
         let ids = Set(tested.map(\.id))
-        // Looking inside every file takes too long here, so files a smart rule would look at are left out.
-        let planner = Planner(classifier: workspace.classifier, isPreview: workspace.chooser != nil)
+        // Looking inside every file takes too long here, so files such a rule would look at are left out.
+        let planner = Planner(classifier: workspace.classifier, chooser: workspace.chooser, people: peopleFinder, isPreview: true)
         let plans = try? await planner.plan(folder: folder.url, rules: rules)
         return (plans ?? []).filter { $0.ruleID.map(ids.contains) ?? false }
     }

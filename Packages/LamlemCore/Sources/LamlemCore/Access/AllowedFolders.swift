@@ -31,6 +31,8 @@ public struct AllowedFolders: Sendable, Equatable {
                 if !contains(system.root), !missing.contains(system.root) { missing.append(system.root) }
             case .sortByContent(let sorting):
                 missing += sorting.roots.filter { !contains($0) && !missing.contains($0) }
+            case .sortByPerson(let sorting):
+                if !contains(sorting.root), !missing.contains(sorting.root) { missing.append(sorting.root) }
             case .rename, .addTags, .moveToTrash: break
             }
         }

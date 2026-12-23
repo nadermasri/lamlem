@@ -10,7 +10,7 @@ extension Suggester {
     public func suggestions(for folder: URL, rules: [Rule], base: URL, now: Date = .now) async throws -> [Suggestion] {
         let cheap = rules.filter { rule in
             // Filing looks at nearly every file but takes only those that fit.
-            !rule.conditions.contains(where: \.needsContent) && !rule.isSmart
+            !rule.conditions.contains(where: \.needsContent) && !rule.looksInside
                 && !rule.actions.contains { if case .file = $0 { true } else { false } }
         }
         var left: [FileInfo] = []

@@ -27,6 +27,9 @@ struct MainWindow: View {
                     Button("Smart sorting", systemImage: "sparkles") { model.choosingSmartFolders = model.selectedFolder }
                         .help("Let Lamlem look inside each file and pick the folder")
                         .disabled(model.selectedFolder?.access != .ready)
+                    Button("People", systemImage: "person.crop.square") { model.namingPeople = model.selectedFolder }
+                        .help("Suggest a folder for photos of people you name")
+                        .disabled(model.selectedFolder?.access != .ready)
                     Button("My folders", systemImage: "folder.badge.gearshape") { model.filing = model.selectedFolder }
                         .help("Tell Lamlem how you organize your files")
                         .disabled(model.selectedFolder?.access != .ready)
@@ -47,6 +50,7 @@ struct MainWindow: View {
         .sheet(item: $model.dryRun) { DryRunView(model: model, rule: $0) }
         .sheet(item: $model.sorting) { ReviewView(model: model, folder: $0) }
         .sheet(item: $model.choosingSmartFolders) { SmartSetup(model: model, folder: $0) }
+        .sheet(item: $model.namingPeople) { PeopleSetup(model: model, folder: $0) }
         .sheet(item: $model.filing) { FilingSetup(model: model, folder: $0) }
         .sheet(isPresented: $model.isShowingPacks) { PacksSheet(model: model) }
         .sheet(isPresented: $model.isShowingWelcome) { WelcomeView(model: model) }

@@ -68,7 +68,7 @@ private extension Action {
         case .addTags(let tags): tags.isEmpty ? .emptyAction : nil
         case .file(let system): system.isComplete ? nil : .emptyAction
         case .sortByContent(let sorting): sorting.roots.isEmpty ? .emptyAction : nil
-        case .move, .copy, .moveToTrash: nil
+        case .move, .copy, .moveToTrash, .sortByPerson: nil
         }
     }
 }

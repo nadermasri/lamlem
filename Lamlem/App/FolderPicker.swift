@@ -1,4 +1,5 @@
 import AppKit
+import UniformTypeIdentifiers
 
 /// The system's folder picker. Choosing a folder there is what lets the app use it.
 @MainActor
@@ -9,9 +10,28 @@ enum FolderPicker {
     /// Opens at most one picker. A second one while the first is open freezes the app for a minute,
     /// which used to happen when clicks piled up while macOS was slow to show it.
     static func choose(startingAt url: URL?, message: String) async -> URL? {
+        await open { panel in
+            panel.canChooseDirectories = true
+            panel.canChooseFiles = false
+            panel.canCreateDirectories = true
+            panel.directoryURL = url
+            panel.message = message
+            panel.prompt = String(localized: "Allow")
+        }.first
+    }
+
+    static func chooseFiles(_ types: [UTType], many: Bool, message: String) async -> [URL] {
+        await open { panel in
+            panel.allowedContentTypes = types
+            panel.allowsMultipleSelection = many
+            panel.message = message
+        }
+    }
+
+    private static func open(_ setUp: (NSOpenPanel) -> Void) async -> [URL] {
         guard !isOpening else {
             openPanel?.makeKeyAndOrderFront(nil)
-            return nil
+            return []
         }
         isOpening = true
         defer {
@@ -20,12 +40,7 @@ enum FolderPicker {
         }
         let panel = NSOpenPanel()
         openPanel = panel
-        panel.canChooseDirectories = true
-        panel.canChooseFiles = false
-        panel.canCreateDirectories = true
-        panel.directoryURL = url
-        panel.message = message
-        panel.prompt = String(localized: "Allow")
-        return await panel.begin() == .OK ? panel.url : nil
+        setUp(panel)
+        return await panel.begin() == .OK ? panel.urls : []
     }
 }

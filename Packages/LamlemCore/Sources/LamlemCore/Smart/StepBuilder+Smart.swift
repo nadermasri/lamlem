@@ -11,8 +11,8 @@ extension Rule {
     /// Looks only at the kind of file, so it would take files that have a better place.
     /// Study documents count too, since they usually belong to a course.
     private var isBroad: Bool {
-        // My folders looks at every kind too, but takes only files that name a course.
-        if actions.contains(where: { if case .file = $0 { true } else { false } }) { return false }
+        // My folders takes only files that name a course, and People only photos with a face.
+        if peopleSorting != nil || actions.contains(where: { if case .file = $0 { true } else { false } }) { return false }
         return conditions.allSatisfy { condition in
             switch condition {
             case .kind, .fileExtension, .isScreenshot: true
@@ -32,9 +32,9 @@ extension Rule {
 
 extension StepBuilder {
     func place(byContent sorting: SmartSorting) async throws(HoldError) -> URL {
-        if isPreview { throw HoldError(reason: .notChecked) }
         // Without the model, the other rules take over.
         guard let smart else { throw HoldError(reason: .noPlace) }
+        if isPreview { throw HoldError(reason: .notChecked) }
         let roots = sorting.roots.filter(allowed.contains)
         if roots.isEmpty {
             throw HoldError(reason: sorting.roots.first.map { .folderNotAllowed($0) } ?? .invalidRule)

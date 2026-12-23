@@ -35,7 +35,7 @@ struct PlanList: View {
     }
 
     var body: some View {
-        if rules.contains(where: \.isSmart) {
+        if rules.contains(where: \.looksInside) {
             Text("Open Sort now to see where each file would go.")
                 .foregroundStyle(.secondary)
         } else {

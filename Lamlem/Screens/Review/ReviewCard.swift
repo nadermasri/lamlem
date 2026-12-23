@@ -76,7 +76,7 @@ struct ReviewCard: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                     .frame(maxHeight: .infinity, alignment: .top)
-            case .held(_, let reason): Text(reason.note).foregroundStyle(.orange).help(reason.note)
+            case .held(_, let reason): Text(reason.note).foregroundStyle(item.isAsking ? Palette.suggestion : .orange).help(reason.note)
             default: Text("Stays here").foregroundStyle(.secondary)
             }
         } else {

@@ -25,9 +25,31 @@ final class Review {
 
         /// A folder the user is asked about.
         var suggestion: (folder: URL, isNew: Bool)? {
-            guard !isLeft, choice == nil, case .held(_, .suggestsFolder(let folder, let isNew)) = plan?.outcome else { return nil }
-            return (folder, isNew)
+            guard !isLeft, choice == nil, case .held(_, let reason) = plan?.outcome else { return nil }
+            return switch reason {
+            case .suggestsFolder(let folder, let isNew): (folder, isNew)
+            case .suggestsPerson(_, let folder): (folder, false)
+            default: nil
+            }
         }
+
+        /// Shows someone, so the user decides.
+        var isAboutPeople: Bool {
+            guard case .held(_, let reason) = plan?.outcome else { return false }
+            return switch reason {
+            case .suggestsPerson, .severalPeople, .unknownPerson: true
+            default: false
+            }
+        }
+
+        /// Where the user is moving it themselves.
+        var chosenFolder: URL? {
+            guard !isLeft, case .planned(_, let steps) = choice?.outcome, case .move(_, let target) = steps.last
+            else { return nil }
+            return target.deletingLastPathComponent()
+        }
+
+        var isAsking: Bool { suggestion != nil || !isLeft && choice == nil && isAboutPeople }
 
         var goesToTrash: Bool {
             guard case .planned(_, let steps) = change?.outcome else { return false }
@@ -59,8 +81,8 @@ final class Review {
             let fits = switch filter {
             case .all: true
             case .changing: item.change != nil
-            case .asking: item.suggestion != nil
-            case .staying: item.change == nil && item.suggestion == nil
+            case .asking: item.isAsking
+            case .staying: item.change == nil && !item.isAsking
             }
             return fits && (search.isEmpty || item.url.lastPathComponent.localizedStandardContains(search))
         }
@@ -126,11 +148,14 @@ final class Review {
     /// Where the user put files themselves, for next time.
     var lessons: [(about: String, folder: URL)] {
         items.compactMap { item in
-            guard let choice = item.choice, item.change != nil, case .planned(_, let steps) = choice.outcome,
-                  case .move(_, let target) = steps.last else { return nil }
-            let about = item.plan?.about ?? item.url.deletingPathExtension().lastPathComponent
-            return (about, target.deletingLastPathComponent())
+            // Who is in a photo says nothing about where similar photos go.
+            guard !item.isAboutPeople, let folder = item.chosenFolder else { return nil }
+            return (item.plan?.about ?? item.url.deletingPathExtension().lastPathComponent, folder)
         }
+    }
+
+    var placedPhotos: [(photo: URL, folder: URL)] {
+        items.compactMap { item in item.isAboutPeople ? item.chosenFolder.map { (item.url, $0) } : nil }
     }
 
     private func update(_ urls: Set<URL>, _ change: (inout Item) -> Void) {

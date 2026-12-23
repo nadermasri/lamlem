@@ -128,6 +128,8 @@ struct ReviewView: View {
             Button("Sort \(review.changes.count) files") {
                 isSorting = true
                 Task {
+                    // First, since the photos are somewhere else afterwards.
+                    await model.learnFaces(review.placedPhotos, in: folder.id)
                     await model.sort(review.changes, in: folder.id)
                     model.learn(review.lessons)
                     dismiss()

@@ -2,6 +2,10 @@
 
 Lamlem includes the following open-source software.
 
+## AuraFace
+
+The face model that can be added to Lamlem, AuraFace v1 by fal (https://huggingface.co/fal/AuraFace-v1), under the Apache License 2.0. It is a separate download, which includes the license. It was converted to Core ML with its weights stored as 8-bit numbers.
+
 ## Sparkle
 
 The software update framework (https://sparkle-project.org), version 2.11.0.

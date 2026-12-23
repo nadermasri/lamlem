@@ -68,7 +68,7 @@ extension MainModel {
         }
     }
 
-    /// What sorting the files already in the folder would do, without looking inside for a smart rule. Changes nothing.
+    /// What sorting the files already in the folder would do, without looking inside for Smart sorting or People. Changes nothing.
     func plansForSorting(_ folderID: String) async -> [FilePlan] {
         guard let workspace, let folder = readyFolder(folderID) else { return [] }
         let placed = PlacedFiles(records: await workspace.log.records, includingUndone: false)
@@ -101,7 +101,11 @@ extension MainModel {
 
     func planner(in workspace: Workspace, isPreview: Bool = false) -> Planner {
         Planner(classifier: workspace.classifier, allowed: library?.allowed ?? .all, chooser: workspace.chooser,
-                learned: learned, isPreview: isPreview && workspace.chooser != nil)
+                learned: learned, people: peopleFinder, isPreview: isPreview)
+    }
+
+    var peopleFinder: PeopleFinder? {
+        faceReader.map { PeopleFinder(book: people, reader: $0) }
     }
 
     func readyFolder(_ id: String) -> WatchedFolder? {

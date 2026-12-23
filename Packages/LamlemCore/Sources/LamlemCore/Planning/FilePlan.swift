@@ -23,6 +23,10 @@ public enum HoldReason: Sendable, Equatable {
     /// A folder that may fit. A new one is only made once the user agrees.
     case suggestsFolder(URL, isNew: Bool)
     case notUnderstood
+    case suggestsPerson(String, folder: URL)
+    case severalPeople([String])
+    /// There is a face, but not of anyone the user named.
+    case unknownPerson
     /// Looking inside takes too long for this preview.
     case notChecked
 }

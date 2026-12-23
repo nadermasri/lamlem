@@ -243,7 +243,7 @@ struct FolderChooserTests {
     }
 }
 
-private extension FilePlan.Outcome {
+extension FilePlan.Outcome {
     var reason: HoldReason? {
         if case .held(_, let reason) = self { reason } else { nil }
     }

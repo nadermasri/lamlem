@@ -165,6 +165,88 @@
         }
       }
     },
+    "%lld example photos": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld example photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld example photos"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photo d’exemple"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photos d’exemple"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا صور أمثلة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صورة مثال واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صورتا مثال"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صور أمثلة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة مثال"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة مثال"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld files go to the Trash. You can undo it afterwards.": {
       "localizations": {
         "en": {
@@ -1017,6 +1099,54 @@
         }
       }
     },
+    "1. Download the face model (59 MB)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Télécharger le modèle de visages (59 Mo)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. تنزيل نموذج الوجوه (59 م.ب.)"
+          }
+        }
+      }
+    },
+    "2. Add the file you downloaded": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Ajouter le fichier téléchargé"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. إضافة الملف الذي نزّلته"
+          }
+        }
+      }
+    },
+    "3 to 10 different photos of each person work best, with nobody else in them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’idéal : 3 à 10 photos différentes de chaque personne, sans personne d’autre."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأفضل من 3 إلى 10 صور مختلفة لكل شخص، دون وجود أحد غيره فيها."
+          }
+        }
+      }
+    },
     "A macOS window opens with the folder already selected. Click Allow to let Lamlem use it.": {
       "localizations": {
         "fr": {
@@ -1237,6 +1367,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "إضافة مجلد"
+          }
+        }
+      }
+    },
+    "Add photos…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des photos…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة صور…"
           }
         }
       }
@@ -1513,6 +1659,22 @@
         }
       }
     },
+    "Change this with People in the toolbar.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifiez ceci avec Personnes dans la barre d’outils."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غيّر هذا من «الأشخاص» في شريط الأدوات."
+          }
+        }
+      }
+    },
     "Change this with Smart sorting in the toolbar.": {
       "localizations": {
         "fr": {
@@ -1657,6 +1819,22 @@
         }
       }
     },
+    "Choose a folder, such as Pictures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un dossier, par exemple Images"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مجلدًا، مثل الصور"
+          }
+        }
+      }
+    },
     "Choose again…": {
       "localizations": {
         "fr": {
@@ -1669,6 +1847,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختيار مجددًا…"
+          }
+        }
+      }
+    },
+    "Choose file…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir le fichier…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار الملف…"
+          }
+        }
+      }
+    },
+    "Choose photos with one clear face.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez des photos avec un seul visage bien visible."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر صورًا فيها وجه واحد واضح."
+          }
+        }
+      }
+    },
+    "Choose photos…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir des photos…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار الصور…"
+          }
+        }
+      }
+    },
+    "Choose the file you downloaded: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez le fichier téléchargé : %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر الملف الذي نزّلته: %@"
           }
         }
       }
@@ -1913,6 +2155,54 @@
         }
       }
     },
+    "Delete all face data?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer toutes les données de visages ?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف كل بيانات الوجوه؟"
+          }
+        }
+      }
+    },
+    "Delete all face data…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer toutes les données de visages…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف كل بيانات الوجوه…"
+          }
+        }
+      }
+    },
+    "Delete face data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer les données"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف بيانات الوجوه"
+          }
+        }
+      }
+    },
     "Delete rule": {
       "localizations": {
         "fr": {
@@ -2133,6 +2423,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "تجربة «%@» دون تنفيذ"
+          }
+        }
+      }
+    },
+    "Each person gets a folder in it, made when you accept the first photo.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque personne y a son dossier, créé quand vous acceptez la première photo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لكل شخص مجلد داخله، يُنشأ عند قبولك أول صورة."
           }
         }
       }
@@ -2485,6 +2791,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "نسيان"
+          }
+        }
+      }
+    },
+    "Forget %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oublier %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسيان %@"
           }
         }
       }
@@ -2873,6 +3195,22 @@
         }
       }
     },
+    "Lamlem forgets everyone you named and stops suggesting people. Your photos and folders stay. This can't be undone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lamlem oublie toutes les personnes nommées et ne suggère plus personne. Vos photos et dossiers restent. Cette action est irréversible."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينسى Lamlem كل من سمّيتهم ويتوقف عن اقتراح الأشخاص. تبقى صورك ومجلداتك. لا يمكن التراجع عن هذا."
+          }
+        }
+      }
+    },
     "Lamlem has no access to this folder. Its rules are waiting.": {
       "localizations": {
         "fr": {
@@ -2965,6 +3303,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "يحتاج Lamlem إلى إذن الوصول إلى %@."
+          }
+        }
+      }
+    },
+    "Lamlem never goes online for this, so your browser does the download. The model is AuraFace by fal, under the Apache 2.0 license.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lamlem ne se connecte jamais à Internet pour cela : c’est votre navigateur qui télécharge. Le modèle est AuraFace de fal, sous licence Apache 2.0."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يتصل Lamlem بالإنترنت لهذا الغرض، لذلك يتولى متصفحك التنزيل. النموذج هو AuraFace من fal، بترخيص Apache 2.0."
           }
         }
       }
@@ -3339,6 +3693,38 @@
         }
       }
     },
+    "Maybe %@. Choose a folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peut-être %@. Choisissez un dossier."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ربما %@. اختر مجلدًا."
+          }
+        }
+      }
+    },
+    "Maybe %@?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peut-être %@ ?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ربما %@؟"
+          }
+        }
+      }
+    },
     "Maybe “%@”?": {
       "localizations": {
         "fr": {
@@ -3563,6 +3949,22 @@
         }
       }
     },
+    "Name a person and Lamlem suggests their folder for new photos of them in “%@”. Nothing moves until you accept.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nommez une personne et Lamlem suggère son dossier pour ses nouvelles photos dans « %@ ». Rien ne bouge sans votre accord."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سمِّ شخصًا وسيقترح Lamlem مجلده لصوره الجديدة في «%@». لا يُنقل شيء حتى تقبل."
+          }
+        }
+      }
+    },
     "Name contains": {
       "localizations": {
         "fr": {
@@ -3591,6 +3993,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "الاسم يطابق النمط"
+          }
+        }
+      }
+    },
+    "Name of a person": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom d’une personne"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم شخص"
           }
         }
       }
@@ -4059,6 +4477,22 @@
         }
       }
     },
+    "Only add people who are okay with it. Lamlem can be wrong, above all with relatives, side views and old photos.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N’ajoutez que des personnes d’accord. Lamlem peut se tromper, surtout avec les proches, les profils et les vieilles photos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف فقط من يوافق على ذلك. قد يخطئ Lamlem، خصوصًا مع الأقارب والصور الجانبية والقديمة."
+          }
+        }
+      }
+    },
     "Only new files are sorted. What is there now stays put.": {
       "localizations": {
         "fr": {
@@ -4107,6 +4541,22 @@
         }
       }
     },
+    "Open Sort now to see this one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Ranger maintenant pour voir celui-ci."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح «ترتيب الآن» لترى هذا الملف."
+          }
+        }
+      }
+    },
     "Open Sort now to see where each file would go.": {
       "localizations": {
         "fr": {
@@ -4135,6 +4585,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "فتح إعدادات النظام"
+          }
+        }
+      }
+    },
+    "Open in browser": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans le navigateur"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في المتصفح"
           }
         }
       }
@@ -4219,6 +4685,22 @@
         }
       }
     },
+    "People": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personnes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأشخاص"
+          }
+        }
+      }
+    },
     "Photos": {
       "localizations": {
         "fr": {
@@ -4235,6 +4717,22 @@
         }
       }
     },
+    "Photos and face data stay on this Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos et les données de visages restent sur ce Mac."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى الصور وبيانات الوجوه على جهاز Mac هذا."
+          }
+        }
+      }
+    },
     "Photos and videos": {
       "localizations": {
         "fr": {
@@ -4247,6 +4745,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "الصور والفيديوهات"
+          }
+        }
+      }
+    },
+    "Photos you accept help Lamlem recognize that person.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos que vous acceptez aident Lamlem à reconnaître cette personne."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصور التي تقبلها تساعد Lamlem على التعرف على ذلك الشخص."
           }
         }
       }
@@ -4279,6 +4793,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "معاينة"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentialité"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية"
           }
         }
       }
@@ -4907,22 +5437,6 @@
         }
       }
     },
-    "Smart sorting decides this one.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le tri intelligent décide pour ce fichier."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يقرر الترتيب الذكي بشأن هذا الملف."
-          }
-        }
-      }
-    },
     "Some changes could not be undone. Activity shows why.": {
       "localizations": {
         "fr": {
@@ -5229,6 +5743,22 @@
         }
       }
     },
+    "Suggest a folder for photos of people you name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggérer un dossier pour les photos des personnes que vous nommez"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقتراح مجلد لصور الأشخاص الذين تسميهم"
+          }
+        }
+      }
+    },
     "Tagged %@": {
       "localizations": {
         "fr": {
@@ -5501,6 +6031,22 @@
         }
       }
     },
+    "This is not the right file, or the download is damaged. Try downloading it again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce n’est pas le bon fichier, ou le téléchargement est endommagé. Réessayez de le télécharger."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ليس الملف الصحيح، أو أن التنزيل تالف. حاول تنزيله مرة أخرى."
+          }
+        }
+      }
+    },
     "This needs macOS 26 or newer with Apple Intelligence turned on. Until then, your other rules do the sorting.": {
       "localizations": {
         "fr": {
@@ -5529,6 +6075,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ترتيب الملفات القديمة"
+          }
+        }
+      }
+    },
+    "To get started": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour commencer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للبدء"
           }
         }
       }
@@ -5705,6 +6267,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "استخدام هذا الاسم"
+          }
+        }
+      }
+    },
+    "Used %lld of %lld. The others did not show exactly one clear face.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur %2$lld utilisées. Les autres ne montraient pas un seul visage bien visible."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُخدم %1$lld من أصل %2$lld. لم تُظهر الصور الأخرى وجهًا واحدًا واضحًا."
           }
         }
       }
@@ -5919,6 +6497,22 @@
         }
       }
     },
+    "Where their photos go": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où vont leurs photos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أين تذهب صورهم"
+          }
+        }
+      }
+    },
     "Which folders should Lamlem watch?": {
       "localizations": {
         "fr": {
@@ -5931,6 +6525,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "ما المجلدات التي يراقبها Lamlem؟"
+          }
+        }
+      }
+    },
+    "Who is this? Choose a folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui est-ce ? Choisissez un dossier."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من هذا؟ اختر مجلدًا."
+          }
+        }
+      }
+    },
+    "Who to look for": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui reconnaître"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من تبحث عنهم"
           }
         }
       }
@@ -7063,6 +7689,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "جدول بيانات"
+          }
+        }
+      }
+    },
+    "suggest a person’s folder in %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "suggérer le dossier d’une personne dans %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقتراح مجلد شخص في %@"
           }
         }
       }

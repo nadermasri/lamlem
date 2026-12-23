@@ -8,16 +8,18 @@ public struct Planner: Sendable {
     let allowed: AllowedFolders
     let folders = FolderIndex()
     let smart: SmartFiler?
+    let people: PeopleFinder?
     let isPreview: Bool
 
     public init(classifier: (any DocumentClassifying)? = nil, now: Date = .now, timeZone: TimeZone = .current,
                 allowed: AllowedFolders = .all, chooser: (any FolderChoosing)? = nil,
-                learned: LearnedChoices = LearnedChoices(), isPreview: Bool = false) {
+                learned: LearnedChoices = LearnedChoices(), people: PeopleFinder? = nil, isPreview: Bool = false) {
         self.classifier = classifier
         self.now = now
         self.timeZone = timeZone
         self.allowed = allowed
         smart = chooser.map { SmartFiler(chooser: $0, learned: learned) }
+        self.people = people
         self.isPreview = isPreview
     }
 
@@ -50,7 +52,7 @@ public struct Planner: Sendable {
                 guard try await evaluator.matches(rule) else { continue }
                 var claimed = reservations
                 let builder = StepBuilder(file: file, content: content, timeZone: timeZone, allowed: allowed,
-                                          folders: folders, smart: smart, isPreview: isPreview)
+                                          folders: folders, smart: smart, people: people, isPreview: isPreview)
                 let steps = try await builder.steps(for: rule.actions, reservations: &claimed)
                 reservations = claimed
                 return FilePlan(file: file.url, identity: identity, outcome: .planned(ruleID: rule.id, steps: steps),

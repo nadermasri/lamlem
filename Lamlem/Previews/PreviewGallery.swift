@@ -55,6 +55,10 @@ import SwiftUI
     PacksPreview { SmartSetup(model: $0, folder: $0.folders[0]) }
 }
 
+#Preview("People") {
+    PacksPreview { PeopleSetup(model: $0, folder: $0.folders[0]) }
+}
+
 #Preview("My folders") {
     PacksPreview { FilingSetup(model: $0, folder: $0.folders[0]) }
 }

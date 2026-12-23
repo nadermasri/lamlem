@@ -67,6 +67,14 @@ struct MoveMenu: View {
 
     var body: some View {
         Menu("Move to") {
+            let people = model.peopleFolders(for: folder.id)
+            if !people.isEmpty {
+                Menu("People") {
+                    ForEach(people, id: \.url) { person in
+                        Button { move(to: person.url) } label: { Text(verbatim: person.name) }
+                    }
+                }
+            }
             ForEach(model.filingChoices[folder.id] ?? []) { group in
                 Menu {
                     Button { move(to: group.url) } label: { Text(verbatim: group.name) }

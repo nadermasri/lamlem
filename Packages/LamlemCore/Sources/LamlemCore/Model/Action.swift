@@ -11,4 +11,6 @@ public enum Action: Codable, Sendable, Equatable {
     case file(FilingSystem)
     /// Picks a folder by looking at what is in the file.
     case sortByContent(SmartSorting)
+    /// Suggests a person's folder for photos of them.
+    case sortByPerson(PeopleSorting)
 }

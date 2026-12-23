@@ -59,6 +59,8 @@ extension LamlemCore.Action {
         case .addTags(let tags): String(localized: "tag with \(tags.joined(separator: ", "))")
         case .moveToTrash: String(localized: "move to the Trash")
         case .file(let system): String(localized: "file into the right folder in \(Destination.path(of: system.root, in: base))")
+        case .sortByPerson(let sorting):
+            String(localized: "suggest a person’s folder in \(Destination.path(of: sorting.root, in: base))")
         case .sortByContent(let sorting):
             String(localized: "look inside and pick a folder in \(sorting.roots.map { Destination.path(of: $0, in: base) }.formatted(.list(type: .or)))")
         }
@@ -67,6 +69,7 @@ extension LamlemCore.Action {
     var symbol: String {
         switch self {
         case .sortByContent: "sparkles"
+        case .sortByPerson: "person.crop.square"
         case .move: "folder"
         case .copy: "doc.on.doc"
         case .rename: "pencil"

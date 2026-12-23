@@ -65,7 +65,14 @@ Light and dark mode, keyboard shortcuts, and English, French and Arabic, includi
 - **Nothing fits?** It suggests a new folder, such as Recipes. You can rename it, and it is only made if you agree.
 - **It remembers** where you put files yourself, and treats similar ones the same way.
 
-It uses Apple's model on your Mac, so nothing is uploaded. It can be wrong, and rules for exact things such as invoices still go first. It does not recognize who is in a photo.
+It uses Apple's model on your Mac, so nothing is uploaded. It can be wrong, and rules for exact things such as invoices still go first.
+
+### People
+*Coming in the next version.*
+
+Name a person, add a few photos of them, and **Sort now** suggests their folder for new photos: "Maybe Sara?". Nothing moves until you accept. If Lamlem doesn't know someone, or sees several people you named, it asks where the photo should go.
+
+It is off until you set it up, and needs a separate download. Photos and face data stay on your Mac, and one button deletes all the face data. It can be wrong, so only add people who are okay with it.
 
 ### Your own folders
 Already keep folders by semester, course and type, such as `School/Fall 2026/CS 201/Lectures`? Show Lamlem the main folder. It works out what each level means, you correct anything it got wrong, and new files go to the right place. It looks for the course code or name in the file's name and, for PDFs, in the text. If it isn't sure, the file stays and you choose.
