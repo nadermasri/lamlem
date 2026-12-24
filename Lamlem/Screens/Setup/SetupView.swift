@@ -37,19 +37,14 @@ struct SetupView: View {
                                 .help("Stop using this folder. Its files stay where they are.")
                         }
                     }
-                    ForEach(suggested, id: \.self) { url in
-                        row(FileManager.default.displayName(atPath: url.path), symbol: "folder") {
-                            Button("Choose…") { add { await model.addPlace(startingAt: url) } }
-                        }
-                    }
-                    if model.library != nil {
-                        Button("Another folder…") { add { await model.addPlace(startingAt: nil) } }
+                    if model.library != nil || model.places.isEmpty {
+                        Button(model.places.isEmpty ? "Choose folders…" : "Another folder…") { add { await model.addPlaces() } }
                     }
                 } header: {
                     Text("Where do your things live?")
                 } footer: {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text("Choose the main folders, such as School or Documents. Lamlem also uses the folders inside them.")
+                        Text("Choose the main folders, such as School or Documents. You can choose several at once, and Lamlem also uses the folders inside them.")
                         if !model.canSortByContent {
                             Text("Looking inside files needs macOS 26 or newer with Apple Intelligence turned on. Without it, Lamlem goes by names and asks you more often.")
                         }
@@ -103,14 +98,6 @@ struct SetupView: View {
         Image(systemName: "checkmark.circle.fill")
             .foregroundStyle(Palette.accent)
             .accessibilityLabel("Chosen")
-    }
-
-    /// Folders most people have, until they are chosen.
-    private var suggested: [URL] {
-        let names = model.library == nil ? ["School", "Documents", "Pictures"] : ["Documents", "Pictures"]
-        let taken = Set((model.places + model.folders.map(\.url)).map(\.standardizedFileURL.path))
-        return names.map { model.base.appending(path: $0, directoryHint: .isDirectory) }
-            .filter { !taken.contains($0.standardizedFileURL.path) }
     }
 
     private func row(_ name: String, symbol: String, @ViewBuilder trailing: () -> some View) -> some View {

@@ -21,6 +21,10 @@ actor SmartFiler {
     private let chooser: any FolderChoosing
     private let learned: LearnedChoices
     private var suggested: [URL] = []
+    /// One folder for all of these, or every shop would get its own.
+    private static let moneyKinds: Set<String> = ["receipt", "invoice"]
+    /// Translated by the app.
+    private static var moneyFolder: String { Bundle.main.localizedString(forKey: "Invoices and receipts", value: nil, table: nil) }
 
     init(chooser: any FolderChoosing, learned: LearnedChoices) {
         self.chooser = chooser
@@ -42,12 +46,12 @@ actor SmartFiler {
             // Too many to compare at once, so first the area, then what is in it.
             let areas = Self.areas(of: topics)
             let answer = try await ask(file, name, areas, examples, folders)
-            guard case .option(let path) = answer.pick else { return suggestion(for: answer, in: folders) }
+            guard case .option(let path) = answer.pick else { return suggestion(for: answer, kind: file.kind, in: folders) }
             options = topics.filter { $0.starts(with: path.components(separatedBy: "/")) }
             options = Self.shorten(options, near: words)
         }
         let answer = try await ask(file, name, options, examples, folders)
-        guard case .option(let path) = answer.pick else { return suggestion(for: answer, in: folders) }
+        guard case .option(let path) = answer.pick else { return suggestion(for: answer, kind: file.kind, in: folders) }
         let topic = path.components(separatedBy: "/")
         guard options.contains(topic) else { return .none }
         return place(file, glimpse, in: topic, isSure: answer.isSure, folders)
@@ -96,10 +100,11 @@ actor SmartFiler {
     }
 
     /// A new folder goes beside the user's others, at the top of a chosen folder.
-    private func suggestion(for answer: FolderAnswer, in folders: SmartFolders) -> Place {
+    private func suggestion(for answer: FolderAnswer, kind: String, in folders: SmartFolders) -> Place {
         guard case .new(let name) = answer.pick else { return .none }
         let parts = name.components(separatedBy: "/")
-        guard let last = parts.last.map(FileNaming.sanitize), !last.isEmpty else { return .none }
+        let wanted = Self.moneyKinds.contains(kind) ? Self.moneyFolder : parts.last
+        guard let last = wanted.map(FileNaming.sanitize), !last.isEmpty else { return .none }
         // "CS 201" is not a new folder when there is a "CS 201 Data Structures".
         let words = FilingText(last)
         if let existing = folders.topics.first(where: { FilingText($0.last ?? "").contains(words) }),

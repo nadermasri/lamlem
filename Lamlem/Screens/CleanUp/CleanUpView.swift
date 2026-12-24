@@ -34,7 +34,8 @@ struct CleanUpView: View {
                 if let item = tidy.question {
                     QuestionCard(model: model, tidy: tidy, item: item) { previewed = $0 }
                 }
-                if groups.isEmpty, tidy.question == nil, !tidy.isChecking, folder.access == .ready {
+                if !tidy.unplaced.isEmpty { UnplacedCard(model: model, tidy: tidy) }
+                if groups.isEmpty, tidy.question == nil, tidy.unplaced.isEmpty, !tidy.isChecking, folder.access == .ready {
                     ContentUnavailableView("All tidy", systemImage: "checkmark.circle",
                                            description: Text("New files will show up here."))
                         .padding(.vertical, Spacing.l)

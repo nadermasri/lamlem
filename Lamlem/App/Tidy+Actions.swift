@@ -131,6 +131,8 @@ extension Tidy {
 }
 
 extension Tidy.Item {
+    var isWorthAsking: Bool { suggestion != nil || isLeftOut || isFamiliar || isAboutPeople }
+
     /// Shows someone, so the user decides.
     var isAboutPeople: Bool {
         guard case .held(_, let reason) = plan?.outcome else { return false }

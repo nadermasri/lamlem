@@ -8,14 +8,23 @@ struct DoneList: View {
 
     var body: some View {
         let undoable = Set(model.activity.records.filter { model.activity.problems[$0.id] == nil }.map(\.runID))
-        let done = tidy.done.filter { undoable.contains($0.id) || $0.count == 0 && $0.failures > 0 }.prefix(5)
+        let done = tidy.done.filter { undoable.contains($0.id) || $0.count == 0 && $0.failures > 0 }
         if !done.isEmpty {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("Done")
-                    .font(TypeStyle.sectionHeader)
-                    .foregroundStyle(.secondary)
-                    .accessibilityAddTraits(.isHeader)
-                ForEach(done) { group in
+                HStack {
+                    Text("Done")
+                        .font(TypeStyle.sectionHeader)
+                        .foregroundStyle(.secondary)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    let runs = done.filter { $0.count > 0 }.map(\.id)
+                    if runs.count > 1 {
+                        Button("Undo all") { Task { await model.activity.undo(runs: runs) } }
+                            .controlSize(.small)
+                            .help("Take back everything accepted since you opened Lamlem")
+                    }
+                }
+                ForEach(done.prefix(5)) { group in
                     HStack(spacing: Spacing.xs) {
                         Image(systemName: group.count > 0 ? "checkmark.circle.fill" : "exclamationmark.triangle")
                             .foregroundStyle(group.count > 0 ? AnyShapeStyle(.green) : AnyShapeStyle(.orange))

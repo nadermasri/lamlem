@@ -25,6 +25,8 @@ final class Tidy {
         var original: URL?
         /// The user took it out of its group.
         var isLeftOut = false
+        /// The user put something like it away before.
+        var isFamiliar = false
 
         var id: URL { file.url }
 
@@ -73,6 +75,8 @@ final class Tidy {
     /// The unsure file on screen, and those to come back to later.
     var askedAbout: URL?
     var skipped: [URL] = []
+    /// Ask about every file, also those Lamlem has no idea about.
+    var isGoingThroughAll = false
 
     private var rules: [Rule] = []
     private var generation = 0
@@ -118,10 +122,15 @@ final class Tidy {
         return open.enumerated().sorted { (rank($0.element), $0.offset) < (rank($1.element), $1.offset) }.map(\.element)
     }
 
+    /// Only files with something to go on are worth a question. The others can simply stay.
+    var questions: [Item] { asking.filter { isGoingThroughAll || $0.isWorthAsking } }
+
+    var unplaced: [Item] { isGoingThroughAll ? [] : asking.filter { !$0.isWorthAsking } }
+
     /// Stays the same while more files are checked, unless it has no guess and another one does.
     var question: Item? {
-        let asking = asking
-        return asking.first { $0.id == askedAbout && $0.suggestion != nil } ?? asking.first
+        let questions = questions
+        return questions.first { $0.id == askedAbout && $0.suggestion != nil } ?? questions.first
     }
 
     var blockedFolder: URL? {
@@ -161,6 +170,7 @@ final class Tidy {
             rules = folder.rules
             askedAbout = nil
             skipped = []
+            isGoingThroughAll = false
         }
         model.tidyKept(in: folder.url, present: files.map(\.info.url))
         merge(files, isSettled: { model.kept.contains($0) || placed?.contains($0) ?? false })
@@ -169,7 +179,9 @@ final class Tidy {
         await check(from: model, lookingInside: false, isCurrent: { isCurrent })
         guard isCurrent else { return }
         await check(from: model, lookingInside: true, isCurrent: { isCurrent })
-        if isCurrent { isChecking = false }
+        guard isCurrent else { return }
+        isChecking = false
+        if asking.allSatisfy(\.isWorthAsking) { isGoingThroughAll = false }
     }
 
     private typealias Listed = (info: FileInfo, identity: FileIdentity?)
@@ -234,7 +246,11 @@ final class Tidy {
                 state = .ready(.installers, trash)
             }
             guard isCurrent() else { return }
-            update(item.id) { $0.state = state }
+            let isFamiliar = !model.learned.folders(like: [item.file.baseName, plan.about ?? ""].joined(separator: " "), count: 1).isEmpty
+            update(item.id) {
+                $0.state = state
+                $0.isFamiliar = isFamiliar
+            }
         }
     }
 

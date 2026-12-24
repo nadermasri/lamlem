@@ -4,7 +4,7 @@ How the app is built, tested and released. For what it does, see the [README](..
 
 ## Status
 
-Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Also done: suggesting people's folders for photos, smart sorting by content, the Clean up screen, file previews, and sorting into the user's own folder structure. The latest release is 0.3.0, on GitHub and Homebrew. It is not notarized.
+Steps 1 to 10 of 12 done: the main window, the rule engine with on-device PDF understanding, folder watching, safe actions with a log, undo with an Activity screen, the rule editor, starter packs with the welcome screens, access to real folders, the menu bar, and suggestions with a weekly summary. Also done: smart sorting by content, the Clean up screen, file previews, and sorting into the user's own folder structure. The latest release is 0.4.0, on GitHub and Homebrew. It is not notarized.
 
 The app works on folders the user picks. Previews use sample files, recreated each time.
 
@@ -197,6 +197,8 @@ One ordinary rule with the action `.sortByContent(SmartSorting)`. New ones go ah
 
 ## People
 
+Not released yet. `MainModel.offersPeople` hides it until the face model can be downloaded.
+
 A rule with the action `.sortByPerson(PeopleSorting)`. It goes ahead of Smart sorting and broad rules, and behind exact ones.
 
 1. `OnDeviceFaceReader` finds faces with Vision, puts each one upright (`FaceAlignment`) and turns it into 512 numbers with the face model. Faces much smaller than the largest one are left out.
@@ -215,6 +217,8 @@ A rule with the action `.sortByPerson(PeopleSorting)`. It goes ahead of Smart so
 - `Tidy` holds one folder's files and what could happen to each. `TidyKind` puts the plans in groups; lectures and assignments of one course are one group. Accepting runs exactly the plans shown, as one run in the log, so each group has its own undo.
 - It looks twice: first by rules, copies and age, then inside the files that need it. It starts over whenever files moved, rules changed or a folder was allowed. Answers already found are kept.
 - Copies (`CopyFinder`) are compared byte by byte, and again right before one goes to the Trash, against wherever the original is by then. Files that are only in iCloud are skipped, so nothing is downloaded.
+- Only files with something to go on become questions (`isWorthAsking`): a suggested folder, a similar file put away before, or one the user took out of its group. The rest are listed together and can be gone through one by one.
+- Receipts and invoices always share one new folder, since the model names one after each shop.
 - A new folder for one file is asked about. For two or more it is a group.
 - Files kept with **Keep here** are in `kept.json` in the app's container.
 - The folders chosen in the setup become an ordinary Smart sorting rule in every folder being cleaned up, and a My folders rule if they are clearly sorted by semester or kind of file. Both can be changed in the Advanced window.

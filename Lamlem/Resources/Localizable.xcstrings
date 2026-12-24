@@ -1231,6 +1231,88 @@
         }
       }
     },
+    "%lld files without a clear place": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file without a clear place"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files without a clear place"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier sans place évidente"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers sans place évidente"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا ملفات بلا مكان واضح"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ملف واحد بلا مكان واضح"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ملفان بلا مكان واضح"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفات بلا مكان واضح"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملفًا بلا مكان واضح"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ملف بلا مكان واضح"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld files would change. Nothing has been changed.": {
       "localizations": {
         "en": {
@@ -2441,22 +2523,6 @@
         }
       }
     },
-    "Choose a folder where your things live.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez un dossier où vous rangez vos affaires."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر مجلدًا تحفظ فيه ملفاتك."
-          }
-        }
-      }
-    },
     "Choose a folder, such as Pictures": {
       "localizations": {
         "fr": {
@@ -2585,18 +2651,34 @@
         }
       }
     },
-    "Choose the main folders, such as School or Documents. Lamlem also uses the folders inside them.": {
+    "Choose the folders where your things live. Hold Command to choose several.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez les dossiers principaux, comme École ou Documents. Lamlem utilise aussi les dossiers qu’ils contiennent."
+            "value": "Choisissez les dossiers où vous rangez vos affaires. Maintenez Commande pour en choisir plusieurs."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اختر المجلدات الرئيسية، مثل الدراسة أو المستندات. يستخدم Lamlem المجلدات الموجودة داخلها أيضًا."
+            "value": "اختر المجلدات التي تحفظ فيها ملفاتك. اضغط باستمرار على Command لاختيار أكثر من مجلد."
+          }
+        }
+      }
+    },
+    "Choose the main folders, such as School or Documents. You can choose several at once, and Lamlem also uses the folders inside them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez les dossiers principaux, comme École ou Documents. Vous pouvez en choisir plusieurs à la fois, et Lamlem utilise aussi les dossiers qu’ils contiennent."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر المجلدات الرئيسية، مثل الدراسة أو المستندات. يمكنك اختيار عدة مجلدات معًا، ويستخدم Lamlem المجلدات الموجودة داخلها أيضًا."
           }
         }
       }
@@ -3677,6 +3759,22 @@
         }
       }
     },
+    "Go through them": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les passer en revue"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعتها"
+          }
+        }
+      }
+    },
     "Hide": {
       "localizations": {
         "fr": {
@@ -4379,6 +4477,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "المكتبة"
+          }
+        }
+      }
+    },
+    "Look at these files one by one": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir ces fichiers un par un"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رؤية هذه الملفات واحدًا تلو الآخر"
           }
         }
       }
@@ -6463,6 +6577,22 @@
         }
       }
     },
+    "Take back everything accepted since you opened Lamlem": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler tout ce qui a été accepté depuis l’ouverture de Lamlem"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التراجع عن كل ما قُبل منذ فتح Lamlem"
+          }
+        }
+      }
+    },
     "Take this file out of the group": {
       "localizations": {
         "fr": {
@@ -6687,6 +6817,22 @@
         }
       }
     },
+    "They stay here unless you choose a folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils restent ici, sauf si vous choisissez un dossier."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى هنا ما لم تختر مجلدًا."
+          }
+        }
+      }
+    },
     "This file has changed or been replaced since.": {
       "localizations": {
         "fr": {
@@ -6827,6 +6973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "تراجع"
+          }
+        }
+      }
+    },
+    "Undo all": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout annuler"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التراجع عن الكل"
           }
         }
       }

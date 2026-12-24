@@ -25,9 +25,11 @@ struct AdvancedWindow: View {
                 .toolbar {
                     Button("Starter packs", systemImage: "square.stack.3d.up") { model.isShowingPacks = true }
                         .disabled(model.folders.isEmpty)
-                    Button("People", systemImage: "person.crop.square") { model.namingPeople = model.selectedFolder }
-                        .help("Suggest a folder for photos of people you name")
-                        .disabled(model.selectedFolder?.access != .ready)
+                    if MainModel.offersPeople {
+                        Button("People", systemImage: "person.crop.square") { model.namingPeople = model.selectedFolder }
+                            .help("Suggest a folder for photos of people you name")
+                            .disabled(model.selectedFolder?.access != .ready)
+                    }
                     Button("My folders", systemImage: "folder.badge.gearshape") { model.filing = model.selectedFolder }
                         .help("Tell Lamlem how you organize your files")
                         .disabled(model.selectedFolder?.access != .ready)

@@ -74,6 +74,14 @@ final class ActivityModel {
         await perform { try await $0.undo(run: id) }
     }
 
+    /// Newest first. Stops when something could not be undone, so the message about it stays.
+    func undo(runs: [UUID]) async {
+        for run in runs {
+            await undo(run: run)
+            if notice != nil { return }
+        }
+    }
+
     func undoLast() async {
         guard let id = latestUndoable?.id else { return }
         await undo(change: id)

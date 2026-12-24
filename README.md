@@ -18,14 +18,14 @@ You accept a group with one click, and you can undo it after.
 
 </div>
 
-> **This is an early version.** Start with a folder you don't mind it rearranging. The Clean up screen described here is coming in version 0.4.0. The French and Arabic still need a check by native speakers.
+> **This is an early version.** Start with a folder you don't mind it rearranging. The French and Arabic still need a check by native speakers.
 
 ## How it works
 
-1. **Answer two questions.** Which folder gets messy? Where do your things live? Pick a few main folders, such as School, Documents and Pictures. That's the whole setup.
+1. **Answer two questions.** Which folder gets messy? Where do your things live? Pick your main folders, such as School, Documents and Pictures, all at once. That's the whole setup.
 2. **See it sorted into groups.** "6 files to CS 201." "2 extra copies to the Trash." Open a group to see every file in it, and take out any that don't belong.
 3. **Accept.** One group at a time, or all of them. Each one has its own Undo.
-4. **Answer what's left.** When Lamlem isn't sure, it shows you one file at a time, big enough to recognize, with its best guesses as buttons.
+4. **Answer what's left.** When Lamlem isn't sure, it shows you one file at a time, big enough to recognize, with its best guess one press of Return away. Files it has no idea about don't become questions. They just stay where they are, unless you want to go through them.
 
 Nothing moves until you accept it. If you like the results, turn on **Sort new files automatically**, and Lamlem takes care of new files by itself whenever it is sure.
 
@@ -49,7 +49,7 @@ Put a file somewhere yourself, and similar ones get the same suggestion next tim
 Close the window and Lamlem keeps working from the menu bar. See what was tidied today, undo any of the last three changes, or pause for 15 minutes, an hour or until tomorrow. It can open by itself when you log in.
 
 ### No surprises
-- **Undo**: every change is listed by day in History. Take back one change, or everything from one run.
+- **Undo**: every change is listed by day in History. Take back one change, one group, or everything you just accepted.
 - **Nothing is replaced or permanently deleted**: if a name is taken, Lamlem adds a number. Unwanted files go to the Trash.
 
 ### At home on your Mac
@@ -72,7 +72,7 @@ A file called `scan0007.pdf` says nothing about what it is. On Macs with Apple I
 See which files a rule matches, and what would happen to each, while you write it. A dry run checks any rule without changing a thing. The first rule that fits a file wins, and your own exact rules go before Lamlem's guesses.
 
 ### People
-*Coming in the next version.*
+*Planned for a later version.*
 
 Name a person, add a few photos of them, and Lamlem suggests their folder for new photos: "Maybe Sara?". Nothing moves until you accept. If Lamlem doesn't know someone, or sees several people you named, it asks where the photo should go.
 

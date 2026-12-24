@@ -53,7 +53,7 @@ struct CleanUpHeader: View {
         if folder.access != .ready { return "" }
         if tidy.isChecking { return String(localized: "Looked at \(tidy.checkedCount) of \(tidy.items.count)") }
         let ready = groups.reduce(0) { $0 + $1.items.count }
-        let unsure = tidy.asking.count
+        let unsure = tidy.questions.count
         var parts: [String] = []
         if ready > 0 { parts.append(String(localized: "\(ready) files ready to tidy")) }
         if unsure > 0 { parts.append(String(localized: "\(unsure) questions for you")) }

@@ -17,19 +17,20 @@ extension MainModel {
         folders.first { $0.id == folderID }?.rules.first(where: \.isSmart)
     }
 
-    /// Asks macOS for the folder. Sample folders need no permission.
-    func addPlace(startingAt url: URL?) async {
-        var chosen = url
-        if let library {
-            chosen = await FolderPicker.choose(startingAt: url ?? base, message: String(localized: "Choose a folder where your things live."))
-            guard let chosen else { return }
-            if !library.allowed.contains(chosen) {
-                do { try library.allow(chosen, isWatched: false) } catch { return problem = .folderNotSaved }
-                foldersChanged()
-            }
+    /// Asks macOS once for all of them. Sample folders need no permission.
+    func addPlaces() async {
+        guard let library else {
+            return await setPlaces(["School", "Documents", "Pictures"].map { base.appending(path: $0, directoryHint: .isDirectory) })
         }
-        guard let chosen else { return }
-        await setPlaces(places + [chosen])
+        let chosen = await FolderPicker.chooseSeveral(
+            startingAt: base, message: String(localized: "Choose the folders where your things live. Hold Command to choose several."))
+        guard !chosen.isEmpty else { return }
+        for folder in chosen where !library.allowed.contains(folder) {
+            do { try library.allow(folder, isWatched: false) } catch { return problem = .folderNotSaved }
+        }
+        foldersChanged()
+        let known = places
+        await setPlaces(known + chosen.filter { new in !known.contains { $0.standardizedFileURL.path == new.standardizedFileURL.path } })
     }
 
     func removePlace(_ url: URL) async {

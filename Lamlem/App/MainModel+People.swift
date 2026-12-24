@@ -4,6 +4,9 @@ import LamlemIntelligence
 import UniformTypeIdentifiers
 
 extension MainModel {
+    /// Off until the face model can be downloaded.
+    static let offersPeople = false
+
     /// Where the face model can be downloaded, in the browser. Lamlem itself never goes online.
     static let faceModelPage = URL(string: "https://github.com/nadermasri/lamlem/releases/tag/face-model-1")!
 

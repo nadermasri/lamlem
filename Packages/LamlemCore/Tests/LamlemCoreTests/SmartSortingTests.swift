@@ -73,6 +73,18 @@ private actor FakeChooser: FolderChoosing {
         }
     }
 
+    @Test func receiptsAndInvoicesShareOneNewFolder() async throws {
+        let setup = try Setup()
+        _ = try setup.temp.folder("Docs/Travel")
+        let rule = try rule(setup, "Docs")
+        for kind in ["receipt", "invoice"] {
+            let chooser = FakeChooser(FileDescription(about: "x", kind: kind)) { _ in FolderAnswer(.new(name: "Docs/Some shop \(kind)")) }
+            guard case .suggestsFolder(let url, isNew: true)? = try await outcome(setup, [rule], file: "\(kind).txt", chooser)?.reason
+            else { return #expect(Bool(false)) }
+            #expect(url.lastPathComponent == "Invoices and receipts")
+        }
+    }
+
     @Test func aNewFolderIsNotSuggestedBesideTheSameCourse() async throws {
         let setup = try Setup()
         _ = try setup.temp.folder("School/CS 201 Data Structures")

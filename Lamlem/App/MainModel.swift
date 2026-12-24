@@ -107,7 +107,7 @@ final class MainModel {
             self.workspace = workspace
             // Without it, nothing is lost but the examples.
             if mode != .preview { learned = (try? workspace.learned.load()) ?? LearnedChoices() }
-            if mode != .preview { loadPeople(from: workspace) }
+            if mode != .preview, Self.offersPeople { loadPeople(from: workspace) }
             if mode != .preview { kept = (try? workspace.kept.load()) ?? KeptFiles() }
             activity.allowed = { [weak self] in self?.library?.allowed ?? .all }
             activity.allow = { [weak self] in await self?.allowDestination($0) }

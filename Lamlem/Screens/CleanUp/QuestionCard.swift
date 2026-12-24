@@ -11,7 +11,7 @@ struct QuestionCard: View {
     @State private var includesSimilar = false
 
     var body: some View {
-        let asking = tidy.asking
+        let asking = tidy.questions
         let similar = tidy.similar(to: item)
         TidyCard {
             HStack {
@@ -83,7 +83,8 @@ struct QuestionCard: View {
                         Image(systemName: guess.isNew ? "folder.badge.plus" : "folder")
                     }
                 }
-                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
+                .keyboardShortcut(index == 0 && item.suggestion != nil
+                    ? .defaultAction : KeyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command))
                 .help(Destination.path(of: guess.folder, in: model.base))
             }
             FolderMenu(title: guesses.isEmpty ? "Choose a folder" : "Another folder", model: model, folderID: tidy.folderID) { move(to: $0, similar) }

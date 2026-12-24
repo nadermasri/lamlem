@@ -10,14 +10,23 @@ enum FolderPicker {
     /// Opens at most one picker. A second one while the first is open freezes the app for a minute,
     /// which used to happen when clicks piled up while macOS was slow to show it.
     static func choose(startingAt url: URL?, message: String) async -> URL? {
+        await chooseFolders(startingAt: url, many: false, message: message).first
+    }
+
+    static func chooseSeveral(startingAt url: URL?, message: String) async -> [URL] {
+        await chooseFolders(startingAt: url, many: true, message: message)
+    }
+
+    private static func chooseFolders(startingAt url: URL?, many: Bool, message: String) async -> [URL] {
         await open { panel in
             panel.canChooseDirectories = true
             panel.canChooseFiles = false
             panel.canCreateDirectories = true
+            panel.allowsMultipleSelection = many
             panel.directoryURL = url
             panel.message = message
             panel.prompt = String(localized: "Allow")
-        }.first
+        }
     }
 
     static func chooseFiles(_ types: [UTType], many: Bool, message: String) async -> [URL] {
